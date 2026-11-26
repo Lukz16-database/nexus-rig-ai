@@ -36,7 +36,8 @@ LAST_QUOTA_TELEMETRY = {
     "reset_tokens": None,
     "reset_requests": None,
     "last_used_tokens": 0,
-    "model": "openai/gpt-oss-120b",
+    "model": "llama-3.3-70b-versatile",
+    "api_key_configured": bool(DEFAULT_GROQ_API_KEY),
 }
 
 SHARED_HTTP_CLIENT: httpx.AsyncClient | None = None
@@ -61,9 +62,9 @@ def get_http_client() -> httpx.AsyncClient:
 
 
 GROQ_MODELS = [
+    "llama-3.3-70b-versatile",
     "openai/gpt-oss-120b",
-    "qwen/qwen3.8-27b",
-    "openai/gpt-oss-20b"
+    "llama-3.1-8b-instant",
 ]
 
 FORBIDDEN_PATTERNS = [
@@ -292,6 +293,7 @@ async def root_endpoint():
 
 
 @app.get("/api/health")
+@app.get("/health")
 async def health_check():
     return {
         "status": "online",
@@ -302,8 +304,10 @@ async def health_check():
 
 
 @app.get("/api/quota")
+@app.get("/quota")
 async def get_ai_quota():
     api_key = DEFAULT_GROQ_API_KEY
+    LAST_QUOTA_TELEMETRY["api_key_configured"] = bool(api_key)
     if not api_key:
         return LAST_QUOTA_TELEMETRY
     if LAST_QUOTA_TELEMETRY["remaining_tokens"] is not None:
@@ -311,23 +315,25 @@ async def get_ai_quota():
 
     try:
         client = get_http_client()
-        probe_resp = await client.post(
-            GROQ_API_URL,
-            timeout=10.0,
-            headers={
-                "Authorization": f"Bearer {api_key}",
-                "Content-Type": "application/json",
-            },
-            json={
-                "model": GROQ_MODELS[0],
-                "messages": [{"role": "user", "content": "ping"}],
-                "max_tokens": 1,
-                "temperature": 0,
-            },
-        )
-        if probe_resp.status_code == 200:
-            data = probe_resp.json()
-            return extract_quota_from_response(probe_resp, data.get("usage"), GROQ_MODELS[0])
+        models_to_probe = await resolve_available_models(client, api_key)
+        for probe_model in models_to_probe[:3]:
+            probe_resp = await client.post(
+                GROQ_API_URL,
+                timeout=10.0,
+                headers={
+                    "Authorization": f"Bearer {api_key}",
+                    "Content-Type": "application/json",
+                },
+                json={
+                    "model": probe_model,
+                    "messages": [{"role": "user", "content": "ping"}],
+                    "max_tokens": 1,
+                    "temperature": 0,
+                },
+            )
+            if probe_resp.status_code == 200:
+                data = probe_resp.json()
+                return extract_quota_from_response(probe_resp, data.get("usage"), probe_model)
     except Exception:
         pass
 
@@ -365,6 +371,7 @@ async def resolve_available_models(client: httpx.AsyncClient, api_key: str) -> l
 
 
 @app.post("/api/analyze")
+@app.post("/analyze")
 async def analyze_hardware(request: AnalyzeRequest):
     api_key = DEFAULT_GROQ_API_KEY
     if not api_key:
