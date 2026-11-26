@@ -47,9 +47,9 @@
         }
         
         ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #0d0d11; }
-        ::-webkit-scrollbar-thumb { background: #3f1215; border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
+        ::-webkit-scrollbar-track { background: var(--scrollbar-track, #0d0d11); }
+        ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb, #3f1215); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover, #dc2626); }
 
         .glow-red { box-shadow: 0 0 25px -5px rgba(220, 38, 38, 0.35); }
         .cyber-grid {
@@ -62,18 +62,26 @@
             --xyz-outline-strong: rgba(239, 68, 68, 0.75);
             --xyz-outline-mid: rgba(239, 68, 68, 0.55);
             --xyz-outline-soft: rgba(239, 68, 68, 0.25);
+            --scrollbar-track: #0d0d11;
+            --scrollbar-thumb: #3f1215;
+            --scrollbar-thumb-hover: #dc2626;
         }
 
         html.light {
             --xyz-outline-strong: rgba(14, 165, 233, 0.85);
             --xyz-outline-mid: rgba(14, 165, 233, 0.6);
             --xyz-outline-soft: rgba(14, 165, 233, 0.3);
+            --scrollbar-track: #e0f2fe;
+            --scrollbar-thumb: #7dd3fc;
+            --scrollbar-thumb-hover: #0284c7;
         }
 
         html.custom-accent {
             --xyz-outline-strong: rgba(var(--accent-rgb), 0.85);
             --xyz-outline-mid: rgba(var(--accent-rgb), 0.6);
             --xyz-outline-soft: rgba(var(--accent-rgb), 0.3);
+            --scrollbar-thumb: rgba(var(--accent-rgb), 0.45);
+            --scrollbar-thumb-hover: var(--accent-hex);
         }
 
         @keyframes gizmoScaleBoot {
@@ -311,6 +319,9 @@
         html.light .to-zinc-950\/95 { --tw-gradient-to: #ffffff var(--tw-gradient-to-position); }
         html.light .from-emerald-950\/15 { --tw-gradient-from: rgba(209, 250, 229, 0.65) var(--tw-gradient-from-position); --tw-gradient-to: rgba(255, 255, 255, 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
         html.light .glow-red { box-shadow: 0 0 25px -5px rgba(14, 165, 233, 0.32); }
+        html.light .shadow-red-600\/30 { --tw-shadow-color: rgba(14, 165, 233, 0.35); --tw-shadow: var(--tw-shadow-colored); }
+        html.light .shadow-red-900\/30 { --tw-shadow-color: rgba(2, 132, 199, 0.3); --tw-shadow: var(--tw-shadow-colored); }
+        html.light .shadow-red-950\/50 { --tw-shadow-color: rgba(14, 165, 233, 0.25); --tw-shadow: var(--tw-shadow-colored); }
         html.light .game-bar-fill { background-image: repeating-linear-gradient(90deg, #0ea5e9 0px, #0ea5e9 10px, #0284c7 10px, #0284c7 13px); box-shadow: 0 0 12px rgba(14, 165, 233, 0.6); }
         html.light .typing-cursor::after { color: #0284c7; }
         html.light #flashlight-aura { background: radial-gradient(145px circle at var(--mouse-x, -500px) var(--mouse-y, -500px), rgba(56, 189, 248, 0.24), rgba(14, 165, 233, 0.1) 45%, transparent 75%); }
@@ -345,6 +356,9 @@
         html.custom-accent .to-red-700, html.custom-accent .to-red-900, html.custom-accent .to-rose-600, html.custom-accent .hover\:to-red-600:hover { --tw-gradient-to: var(--accent-dark) var(--tw-gradient-to-position) !important; }
         html.custom-accent .from-red-950\/20 { --tw-gradient-from: rgba(var(--accent-rgb), 0.18) var(--tw-gradient-from-position) !important; --tw-gradient-to: rgba(var(--accent-rgb), 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
         html.custom-accent .glow-red { box-shadow: 0 0 25px -5px rgba(var(--accent-rgb), 0.38) !important; }
+        html.custom-accent .shadow-red-600\/30 { --tw-shadow-color: rgba(var(--accent-rgb), 0.38) !important; --tw-shadow: var(--tw-shadow-colored) !important; }
+        html.custom-accent .shadow-red-900\/30 { --tw-shadow-color: rgba(var(--accent-rgb), 0.32) !important; --tw-shadow: var(--tw-shadow-colored) !important; }
+        html.custom-accent .shadow-red-950\/50 { --tw-shadow-color: rgba(var(--accent-rgb), 0.35) !important; --tw-shadow: var(--tw-shadow-colored) !important; }
         html.custom-accent #flashlight-aura { background: radial-gradient(145px circle at var(--mouse-x, -500px) var(--mouse-y, -500px), rgba(var(--accent-rgb), 0.22), rgba(var(--accent-rgb), 0.08) 45%, transparent 75%) !important; }
         html.custom-accent .game-bar-fill { background-image: repeating-linear-gradient(90deg, var(--accent-hex) 0px, var(--accent-hex) 10px, var(--accent-dark) 10px, var(--accent-dark) 13px) !important; }
         html.custom-accent .typing-cursor::after { color: var(--accent-hex) !important; }
