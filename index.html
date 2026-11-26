@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Cg fill='none' stroke='%23ef4444' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3Cpath d='M32 10v6M32 48v6M10 32h6M48 32h6M16.4 16.4l4.3 4.3M43.3 43.3l4.3 4.3M47.6 16.4l-4.3 4.3M20.7 43.3l-4.3 4.3'/%3E%3Ccircle cx='32' cy='32' r='17' stroke-dasharray='7 5.5'/%3E%3C/g%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Tipografias principais carregadas imediatamente; fontes extras carregadas sob demanda -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -46,24 +46,12 @@
                 radial-gradient(circle at 85% 80%, rgba(185, 28, 28, 0.10) 0%, transparent 45%);
         }
         
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0d0d11;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #3f1215;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #dc2626;
-        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0d0d11; }
+        ::-webkit-scrollbar-thumb { background: #3f1215; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
 
-        .glow-red {
-            box-shadow: 0 0 25px -5px rgba(220, 38, 38, 0.35);
-        }
+        .glow-red { box-shadow: 0 0 25px -5px rgba(220, 38, 38, 0.35); }
         .cyber-grid {
             background-size: 40px 40px;
             background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
@@ -281,29 +269,6 @@
             animation: terminalCursorBlink 0.65s infinite;
         }
 
-        @keyframes cursorShockwaveRipple {
-            0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.25); }
-            100% { opacity: 0; transform: translate(-50%, -50%) scale(1.45); }
-        }
-
-        @keyframes cursorBoltArc {
-            0% { opacity: 1; stroke-dashoffset: 18; }
-            70% { opacity: 0.9; stroke-dashoffset: 0; }
-            100% { opacity: 0; stroke-dashoffset: -10; }
-        }
-
-        .cursor-electric-spark {
-            position: fixed;
-            pointer-events: none;
-            z-index: 60;
-            width: 44px;
-            height: 44px;
-            animation: cursorShockwaveRipple 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.85));
-        }
-
-        .cursor-electric-spark path { stroke-dasharray: 18; animation: cursorBoltArc 0.44s ease-out forwards; }
-
         /* === MODO CLARO === */
         html.light body {
             background-color: #f0f7ff;
@@ -357,7 +322,6 @@
         html.light #nexus-bot-companion { filter: drop-shadow(0 0 16px rgba(14, 165, 233, 0.55)); }
         html.light #nexus-bot-bubble { background-color: rgba(255, 255, 255, 0.98); color: #0f172a; border-color: rgba(14, 165, 233, 0.6); }
         html.light .bot-pulse-ring { border-color: #38bdf8; box-shadow: 0 0 12px rgba(56, 189, 248, 0.65); }
-        html.light .cursor-electric-spark circle, html.light .cursor-electric-spark path { stroke: #0ea5e9; }
         html.light #nexus-bot-svg [stroke="#ef4444"], html.light #nexus-bot-svg [stroke="#991b1b"] { stroke: #0ea5e9; }
         html.light #nexus-bot-svg [stroke="#fca5a5"], html.light #nexus-bot-svg [stroke="#fecaca"] { stroke: #bae6fd; }
         html.light #nexus-bot-svg [fill="#ff3b3b"], html.light #nexus-bot-svg [fill="#ef4444"], html.light #nexus-bot-svg [fill="#ff2a2a"] { fill: #38bdf8; }
@@ -387,7 +351,6 @@
         html.custom-accent #nexus-bot-companion { filter: drop-shadow(0 0 16px rgba(var(--accent-rgb), 0.58)) !important; }
         html.custom-accent #nexus-bot-bubble { border-color: rgba(var(--accent-rgb), 0.6) !important; }
         html.custom-accent .bot-pulse-ring { border-color: var(--accent-hex) !important; }
-        html.custom-accent .cursor-electric-spark circle, html.custom-accent .cursor-electric-spark path { stroke: var(--accent-hex) !important; }
         html.custom-accent #nexus-bot-svg [stroke="#ef4444"], html.custom-accent #nexus-bot-svg [stroke="#991b1b"], html.custom-accent #nexus-bot-svg #bot-happy-left, html.custom-accent #nexus-bot-svg #bot-happy-right { stroke: var(--accent-hex) !important; }
         html.custom-accent #nexus-bot-svg [stroke="#fca5a5"], html.custom-accent #nexus-bot-svg [stroke="#fecaca"] { stroke: var(--accent-light) !important; }
         html.custom-accent #nexus-bot-svg [fill="#ff3b3b"], html.custom-accent #nexus-bot-svg [fill="#ef4444"], html.custom-accent #nexus-bot-svg [fill="#ff2a2a"] { fill: var(--accent-hex) !important; }
@@ -402,6 +365,12 @@
         body, header, main, footer, button, input, select, h1, h2, h3, h4, p, span, label, kbd { font-family: var(--site-font-family); }
         #user-input, .user-msg-font, .user-msg-font * { font-family: var(--user-font-family) !important; }
         .bot-msg-font, .bot-msg-font *, #nexus-bot-bubble, #nexus-bot-bubble *, #nexus-bot-speech { font-family: var(--bot-font-family) !important; }
+
+        .bot-msg-font, .user-msg-font {
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            max-width: 100%;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col cyber-grid selection:bg-red-600 selection:text-white relative overflow-x-hidden">
@@ -777,60 +746,56 @@
         </div>
 
         <div id="nexus-bot-bounce-wrapper" class="relative inline-flex items-center justify-center w-[108px] h-[122px]">
-            <div id="bot-sleep-zzz" class="bot-zzz-anim absolute -top-1 right-2 font-mono text-[11px] font-bold text-red-400/80 tracking-widest pointer-events-none select-none">
-                zZz
-            </div>
-            <div id="nexus-bot-body-wrapper" class="bot-float-wrapper relative flex items-center justify-center">
-                <svg id="nexus-bot-svg" width="108" height="122" viewBox="0 0 120 136" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <filter id="neonRedGlow" x="-30%" y="-30%" width="160%" height="160%">
-                            <feGaussianBlur stdDeviation="3.2" result="blur" />
-                            <feMerge>
-                                <feMergeNode in="blur" />
-                                <feMergeNode in="SourceGraphic" />
-                            </feMerge>
-                        </filter>
-                        <linearGradient id="botArmorGrad" x1="25" y1="20" x2="95" y2="115" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#1f1f26" />
-                            <stop offset="55%" stop-color="#0d0d12" />
-                            <stop offset="100%" stop-color="#27090c" />
-                        </linearGradient>
-                        <linearGradient id="visorGrad" x1="34" y1="42" x2="86" y2="68" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#1a0406" />
-                            <stop offset="100%" stop-color="#070709" />
-                        </linearGradient>
-                    </defs>
+            <span id="bot-sleep-zzz" class="bot-zzz-anim absolute -top-2 right-2 text-[11px] font-mono font-bold text-red-400/80 select-none pointer-events-none">zZz</span>
+            <svg id="nexus-bot-svg" class="bot-float-wrapper w-[94px] h-[110px]" viewBox="0 0 120 135" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Propulsor inferior -->
+                <ellipse class="bot-thruster-ring" cx="60" cy="121" rx="22" ry="6" fill="rgba(239, 68, 68, 0.18)" stroke="#ef4444" stroke-width="1.5"/>
+                <path d="M47 104 L53 116 L67 116 L73 104 Z" fill="#18181b" stroke="#ef4444" stroke-width="2"/>
+                <polygon points="55,116 60,127 65,116" fill="#ff3b3b" opacity="0.9"/>
 
-                    <ellipse class="bot-thruster-ring" cx="60" cy="123" rx="22" ry="5.5" stroke="#ef4444" stroke-width="2" fill="rgba(239, 68, 68, 0.18)" filter="url(#neonRedGlow)"/>
-                    <ellipse cx="60" cy="123" rx="11" ry="2.8" fill="#ff3b3b" filter="url(#neonRedGlow)"/>
-                    <path d="M39 79 C39 74, 81 74, 81 79 L76 108 C75 113, 45 113, 44 108 Z" fill="url(#botArmorGrad)" stroke="#ef4444" stroke-width="2" filter="url(#neonRedGlow)"/>
-                    <circle id="bot-core-reactor" cx="60" cy="94" r="6.5" fill="#ef4444" stroke="#fca5a5" stroke-width="1.5" filter="url(#neonRedGlow)"/>
-                    <rect id="bot-arm-left" x="23" y="81" width="9" height="22" rx="4.5" fill="#141419" stroke="#ef4444" stroke-width="1.8" filter="url(#neonRedGlow)"/>
-                    <rect id="bot-arm-right" x="88" y="81" width="9" height="22" rx="4.5" fill="#141419" stroke="#ef4444" stroke-width="1.8" filter="url(#neonRedGlow)"/>
+                <!-- Corpo / Torso -->
+                <rect x="36" y="72" width="48" height="33" rx="11" fill="#09090b" stroke="#ef4444" stroke-width="2.5"/>
+                <circle cx="60" cy="88" r="7.5" fill="#18181b" stroke="#fca5a5" stroke-width="1.8"/>
+                <circle id="bot-core-reactor" cx="60" cy="88" r="4" fill="#ef4444"/>
 
-                    <g id="bot-head-group">
-                        <line x1="60" y1="24" x2="60" y2="11" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round" filter="url(#neonRedGlow)"/>
-                        <circle id="bot-antenna-tip" cx="60" cy="9" r="4" fill="#ff3b3b" stroke="#fecaca" stroke-width="1.2" filter="url(#neonRedGlow)"/>
-                        <rect x="20" y="44" width="7" height="22" rx="3.5" fill="#18181b" stroke="#ef4444" stroke-width="1.8" filter="url(#neonRedGlow)"/>
-                        <rect x="93" y="44" width="7" height="22" rx="3.5" fill="#18181b" stroke="#ef4444" stroke-width="1.8" filter="url(#neonRedGlow)"/>
-                        <rect x="27" y="24" width="66" height="52" rx="18" fill="url(#botArmorGrad)" stroke="#ef4444" stroke-width="2.3" filter="url(#neonRedGlow)"/>
-                        <rect x="34" y="37" width="52" height="30" rx="11" fill="url(#visorGrad)" stroke="#991b1b" stroke-width="1.4"/>
-                        <line class="bot-visor-scan" x1="38" y1="50" x2="82" y2="50" stroke="#ef4444" stroke-width="1" stroke-dasharray="3 2"/>
+                <!-- Braço Esquerdo -->
+                <g id="bot-arm-left">
+                    <rect x="20" y="75" width="12" height="24" rx="6" fill="#09090b" stroke="#ef4444" stroke-width="2.2"/>
+                    <circle cx="26" cy="101" r="4" fill="#18181b" stroke="#fca5a5" stroke-width="1.5"/>
+                </g>
 
-                        <g id="bot-eyes-track">
-                            <g id="bot-eyes-group" class="bot-eyes-blink">
-                                <rect id="bot-eye-left" x="42" y="47" width="11" height="11" rx="4" fill="#ff2a2a" filter="url(#neonRedGlow)"/>
-                                <circle id="bot-pupil-left" cx="47.5" cy="52.5" r="2.4" fill="#ffffff"/>
-                                <path id="bot-happy-left" d="M42 54 Q47.5 46 53 54" stroke="#ff2a2a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="0" filter="url(#neonRedGlow)"/>
+                <!-- Braço Direito (Acena) -->
+                <g id="bot-arm-right">
+                    <rect x="88" y="75" width="12" height="24" rx="6" fill="#09090b" stroke="#ef4444" stroke-width="2.2"/>
+                    <circle cx="94" cy="101" r="4" fill="#18181b" stroke="#fca5a5" stroke-width="1.5"/>
+                </g>
 
-                                <rect id="bot-eye-right" x="67" y="47" width="11" height="11" rx="4" fill="#ff2a2a" filter="url(#neonRedGlow)"/>
-                                <circle id="bot-pupil-right" cx="72.5" cy="52.5" r="2.4" fill="#ffffff"/>
-                                <path id="bot-happy-right" d="M67 54 Q72.5 46 78 54" stroke="#ff2a2a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="0" filter="url(#neonRedGlow)"/>
-                            </g>
-                        </g>
-                    </g>
-                </svg>
-            </div>
+                <!-- Antena -->
+                <line x1="60" y1="26" x2="60" y2="13" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+                <circle id="bot-antenna-tip" cx="60" cy="10" r="4.5" fill="#ff2a2a" stroke="#fecaca" stroke-width="1.5"/>
+
+                <!-- Cabeça -->
+                <rect x="26" y="26" width="68" height="44" rx="16" fill="#09090b" stroke="#ef4444" stroke-width="2.8"/>
+                <!-- Orelhas / Sensores laterais -->
+                <rect x="19" y="41" width="6" height="15" rx="3" fill="#18181b" stroke="#ef4444" stroke-width="2"/>
+                <rect x="95" y="41" width="6" height="15" rx="3" fill="#18181b" stroke="#ef4444" stroke-width="2"/>
+
+                <!-- Visor -->
+                <rect x="33" y="34" width="54" height="28" rx="10" fill="#121217" stroke="#991b1b" stroke-width="1.6"/>
+
+                <!-- Olhos rastreadores -->
+                <g id="bot-eyes-track">
+                    <rect id="bot-eye-left" x="42" y="47" width="11" height="11" rx="4" fill="#ff2a2a"/>
+                    <circle id="bot-pupil-left" cx="47.5" cy="52.5" r="2.2" fill="#ffffff"/>
+
+                    <rect id="bot-eye-right" x="67" y="47" width="11" height="11" rx="4" fill="#ff2a2a"/>
+                    <circle id="bot-pupil-right" cx="72.5" cy="52.5" r="2.2" fill="#ffffff"/>
+
+                    <!-- Olhos felizes (^ ^) ao acenar -->
+                    <path id="bot-happy-left" d="M42 52 Q47.5 44 53 52" stroke="#ff2a2a" stroke-width="3" stroke-linecap="round" fill="none" opacity="0"/>
+                    <path id="bot-happy-right" d="M67 52 Q72.5 44 78 52" stroke="#ff2a2a" stroke-width="3" stroke-linecap="round" fill="none" opacity="0"/>
+                </g>
+            </svg>
         </div>
     </div>
 
@@ -841,16 +806,18 @@
             extraFontsLoaded = true;
             const link = document.createElement('link');
             link.rel = 'stylesheet';
-            link.href = 'https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Orbitron:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap';
+            link.href = 'https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Orbitron:wght@500;700;800&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap';
             document.head.appendChild(link);
         }
 
-        lucide.createIcons();
-
-        // === MOTOR DE EFEITOS SONOROS (WEB AUDIO API) ===
+        // === MOTOR DE EFEITOS SONOROS & TRILHA AMBIENTE (WEB AUDIO API) ===
         const NexusAudio = (function initNexusAudio() {
             let ctx = null;
             let isMuted = false;
+            let bgmStarted = false;
+            let bgmMasterGain = null;
+            let bgmInterval = null;
+            let bgmStep = 0;
 
             function ensureContext() {
                 if (isMuted) return null;
@@ -862,8 +829,71 @@
                 if (ctx.state === 'suspended') {
                     ctx.resume().catch(() => {});
                 }
+                if (!bgmStarted) {
+                    startAmbientMusic();
+                }
                 return ctx;
             }
+
+            function startAmbientMusic() {
+                if (bgmStarted || !ctx) return;
+                bgmStarted = true;
+
+                bgmMasterGain = ctx.createGain();
+                bgmMasterGain.gain.setValueAtTime(isMuted ? 0.0001 : 0.055, ctx.currentTime);
+                bgmMasterGain.connect(ctx.destination);
+
+                const padFilter = ctx.createBiquadFilter();
+                padFilter.type = 'lowpass';
+                padFilter.frequency.setValueAtTime(220, ctx.currentTime);
+                padFilter.connect(bgmMasterGain);
+
+                [73.42, 110.0].forEach((freq) => {
+                    const osc = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                    g.gain.setValueAtTime(0.18, ctx.currentTime);
+                    osc.connect(g);
+                    g.connect(padFilter);
+                    osc.start();
+                });
+
+                const arpNotes = [293.66, 349.23, 440.0, 523.25, 440.0, 349.23, 329.63, 440.0];
+                bgmInterval = setInterval(() => {
+                    if (isMuted || !ctx || ctx.state !== 'running' || !bgmMasterGain) return;
+                    const now = ctx.currentTime;
+                    const freq = arpNotes[bgmStep % arpNotes.length];
+                    bgmStep++;
+
+                    const osc = ctx.createOscillator();
+                    const noteGain = ctx.createGain();
+                    const filter = ctx.createBiquadFilter();
+
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(780, now);
+
+                    noteGain.gain.setValueAtTime(0.0001, now);
+                    noteGain.gain.linearRampToValueAtTime(0.22, now + 0.06);
+                    noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
+
+                    osc.connect(filter);
+                    filter.connect(noteGain);
+                    noteGain.connect(bgmMasterGain);
+
+                    osc.start(now);
+                    osc.stop(now + 0.76);
+                }, 460);
+            }
+
+            ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
+                window.addEventListener(evt, () => {
+                    if (!isMuted) ensureContext();
+                }, { once: true, passive: true });
+            });
 
             function playButtonZap() {
                 const audio = ensureContext();
@@ -981,11 +1011,17 @@
                     iconEl.setAttribute('data-lucide', isMuted ? 'volume-x' : 'volume-2');
                     iconEl.className = isMuted ? 'w-4 h-4 text-zinc-500' : 'w-4 h-4 text-red-400';
                     btnEl.title = isMuted
-                        ? (currentLang === 'en' ? 'Sound muted' : 'Som silenciado')
-                        : (currentLang === 'en' ? 'Sound enabled' : 'Som ativado');
+                        ? (currentLang === 'en' ? 'Sound & ambient music muted' : 'Som e música de fundo silenciados')
+                        : (currentLang === 'en' ? 'Sound & ambient music enabled' : 'Som e música de fundo ativados');
                     lucide.createIcons();
                 }
-                if (!isMuted) playButtonZap();
+                if (ctx && bgmMasterGain) {
+                    bgmMasterGain.gain.setTargetAtTime(isMuted ? 0.0001 : 0.055, ctx.currentTime, 0.08);
+                }
+                if (!isMuted) {
+                    ensureContext();
+                    playButtonZap();
+                }
             }
 
             return {
@@ -1283,8 +1319,10 @@
                         : formatCompactNumber(remTok);
                 } else if (lastQuotaInfo.mode === 'offline') {
                     valEl.textContent = 'Demo';
+                } else if (lastQuotaInfo.mode === 'unconfigured') {
+                    valEl.textContent = 'Sem Key';
                 } else {
-                    valEl.textContent = '--';
+                    valEl.textContent = 'Ativo';
                 }
             }
 
@@ -1328,13 +1366,22 @@
                 const resp = await fetch('/api/quota');
                 if (resp.ok) {
                     const qData = await resp.json();
-                    updateQuotaUI({ ...qData, mode: 'live' });
+                    const mode = qData.api_key_configured === false ? 'unconfigured' : 'live';
+                    updateQuotaUI({ ...qData, mode });
                     if (notifyUser) {
-                        const rem = qData.remaining_tokens ?? '--';
-                        showToast(currentLang === 'en'
-                            ? `AI Quota synced: ${rem} tokens remaining.`
-                            : `Cota da IA atualizada: ${rem} tokens restantes.`);
+                        if (mode === 'unconfigured') {
+                            showToast(currentLang === 'en'
+                                ? 'GROQ_API_KEY not configured on server.'
+                                : 'Variável GROQ_API_KEY não configurada no servidor.');
+                        } else {
+                            const rem = qData.remaining_tokens ?? 'Ativo';
+                            showToast(currentLang === 'en'
+                                ? `AI Quota synced: ${rem} tokens remaining.`
+                                : `Cota da IA atualizada: ${rem} tokens restantes.`);
+                        }
                     }
+                } else {
+                    updateQuotaUI({ mode: 'offline' });
                 }
             } catch (_) {
                 updateQuotaUI({ mode: 'offline' });
@@ -2049,7 +2096,7 @@
             };
         })();
 
-        // === BARRAMENTOS DE CIRCUITO REDSTONE + LANTERNA DO CURSOR (OTIMIZADO) ===
+        // === BARRAMENTOS DE CIRCUITO REDSTONE + LANTERNA DO CURSOR ===
         (function initRedstoneCircuits() {
             const canvas = document.getElementById('circuit-canvas');
             const aura = document.getElementById('flashlight-aura');
@@ -2284,7 +2331,7 @@
                         <div class="w-8 h-8 rounded-lg bg-red-600/20 border border-red-500/40 flex items-center justify-center shrink-0 mt-0.5">
                             <i data-lucide="bot" class="w-4 h-4 text-red-500"></i>
                         </div>
-                        <div class="flex-1 space-y-2">
+                        <div class="flex-1 min-w-0 space-y-2">
                             <div class="flex items-center gap-2">
                                 <span class="text-xs font-bold text-red-400 font-mono">NEXUS-01</span>
                                 <span class="text-[10px] text-zinc-500">${escapeHTML(t('time_now'))}</span>
@@ -2301,7 +2348,7 @@
                         <div class="w-8 h-8 rounded-lg bg-red-600/20 border border-red-500/40 flex items-center justify-center shrink-0 mt-0.5">
                             <i data-lucide="bot" class="w-4 h-4 text-red-500"></i>
                         </div>
-                        <div class="flex-1 space-y-2">
+                        <div class="flex-1 min-w-0 space-y-2">
                             <div class="flex items-center gap-2">
                                 <span class="text-xs font-bold text-red-400 font-mono">NEXUS-01</span>
                                 <span class="text-[10px] text-zinc-500">${escapeHTML(t('time_now'))}</span>
@@ -2360,7 +2407,7 @@
             msgDiv.className = 'flex items-start justify-end gap-3.5';
             const senderLabel = getActiveChatUserLabel();
             msgDiv.innerHTML = `
-                <div class="max-w-[85%] space-y-1.5 text-right">
+                <div class="max-w-[85%] min-w-0 space-y-1.5 text-right">
                     <div class="flex items-center justify-end gap-2">
                         <span class="text-[10px] text-zinc-500">${escapeHTML(t('you_label'))}</span>
                         <span class="text-xs font-bold text-zinc-300 font-mono">${escapeHTML(senderLabel)}</span>
@@ -2481,11 +2528,20 @@
                 throw new Error('NO_HTTP_SERVER');
             }
 
-            const response = await fetch('/api/analyze', {
+            const payload = JSON.stringify({ prompt: promptText, lang: currentLang });
+            let response = await fetch('/api/analyze', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ prompt: promptText, lang: currentLang })
+                body: payload
             });
+
+            if (response.status === 404) {
+                response = await fetch('/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: payload
+                });
+            }
 
             if (!response.ok) {
                 const errData = await response.json().catch(() => ({}));
@@ -2812,7 +2868,7 @@
                     <div class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0 mt-0.5">
                         <i data-lucide="shield-alert" class="w-4 h-4 text-amber-400"></i>
                     </div>
-                    <div class="flex-1 space-y-2">
+                    <div class="flex-1 min-w-0 space-y-2">
                         <div class="flex items-center gap-2">
                             <span class="text-xs font-bold text-amber-400 font-mono">NEXUS-02</span>
                             <span class="text-[10px] text-zinc-500">${escapeHTML(t('guardrail_sub'))}</span>
@@ -2910,7 +2966,7 @@
                 <div class="w-8 h-8 rounded-lg bg-red-600/20 border border-red-500/40 flex items-center justify-center shrink-0 mt-0.5">
                     <i data-lucide="bot" class="w-4 h-4 text-red-500"></i>
                 </div>
-                <div class="flex-1 space-y-3">
+                <div class="flex-1 min-w-0 space-y-3">
                     <div class="flex items-center gap-2">
                         <span class="text-xs font-bold text-red-400 font-mono">NEXUS-01</span>
                         <span class="text-[10px] text-zinc-500">${escapeHTML(t('diag_verified'))}</span>
@@ -2957,7 +3013,7 @@
                 <div class="w-8 h-8 rounded-lg bg-red-900/40 border border-red-500/50 flex items-center justify-center shrink-0 mt-0.5">
                     <i data-lucide="x-circle" class="w-4 h-4 text-red-500"></i>
                 </div>
-                <div class="flex-1 p-4 rounded-2xl rounded-tl-none bg-red-950/30 border border-red-800/60 text-xs text-red-300 font-mono">
+                <div class="flex-1 min-w-0 p-4 rounded-2xl rounded-tl-none bg-red-950/30 border border-red-800/60 text-xs text-red-300 font-mono">
                     ${escapeHTML(message)}
                 </div>
             `;
@@ -3016,6 +3072,8 @@
 
                 if (resultData && resultData.quota_info) {
                     updateQuotaUI({ ...resultData.quota_info, mode: 'live' });
+                } else {
+                    refreshQuotaStatus(false);
                 }
 
                 await loaderCtrl.completeAndLaunch();
@@ -3055,6 +3113,7 @@
                 }
             } catch (_) {}
 
+            lucide.createIcons();
             refreshQuotaStatus(false);
         })();
     </script>
