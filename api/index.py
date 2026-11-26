@@ -6,12 +6,14 @@ import traceback
 import httpx
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 
 # Inicializa a aplicação FastAPI como Serverless Function para a Vercel
 app = FastAPI(title="NEXUS RIG AI - Vercel Serverless API")
 
-# Configura CORS para permitir requisições do frontend
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -275,6 +277,18 @@ def extract_json_payload(raw_text: str) -> dict:
         if match:
             return json.loads(match.group(0))
         raise
+
+
+@app.get("/")
+@app.get("/api")
+async def root_endpoint():
+    index_path = os.path.join(BASE_DIR, "index.html")
+    if os.path.exists(index_path):
+        return FileResponse(index_path, media_type="text/html")
+    return JSONResponse({
+        "status": "online",
+        "message": "NEXUS RIG AI API está rodando! Certifique-se de que o arquivo index.html está na raiz do repositório GitHub."
+    })
 
 
 @app.get("/api/health")
