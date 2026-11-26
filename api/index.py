@@ -271,12 +271,28 @@ def extract_json_payload(raw_text: str) -> dict:
         cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
         cleaned = re.sub(r"\s*```$", "", cleaned)
 
+    # Remove eventuais vírgulas sobrando antes de } ou ]
+    sanitized = re.sub(r",\s*([\}\]])", r"\1", cleaned)
+
     try:
-        return json.loads(cleaned)
+        return json.loads(sanitized)
     except json.JSONDecodeError:
-        match = re.search(r"\{.*\}", cleaned, re.DOTALL)
+        match = re.search(r"\{.*\}", sanitized, re.DOTALL)
         if match:
-            return json.loads(match.group(0))
+            candidate = re.sub(r",\s*([\}\]])", r"\1", match.group(0))
+            try:
+                return json.loads(candidate)
+            except json.JSONDecodeError:
+                # Tenta fechar chaves/colchetes caso a resposta tenha sido truncada
+                repaired = candidate.rstrip(", \n\r\t")
+                open_braces = repaired.count("{") - repaired.count("}")
+                open_brackets = repaired.count("[") - repaired.count("]")
+                if open_brackets > 0:
+                    repaired += "]" * open_brackets
+                if open_braces > 0:
+                    repaired += "}" * open_braces
+                repaired = re.sub(r",\s*([\}\]])", r"\1", repaired)
+                return json.loads(repaired)
         raise
 
 
@@ -428,22 +444,36 @@ async def analyze_hardware(request: AnalyzeRequest):
 
         used_model = models_to_try[0] if models_to_try else GROQ_MODELS[0]
         for model_id in models_to_try:
+            payload = {
+                "model": model_id,
+                "messages": [
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": enriched_user_message},
+                ],
+                "temperature": 0.15,
+                "max_tokens": 4096,
+                "response_format": {"type": "json_object"},
+            }
             resp = await client.post(
                 GROQ_API_URL,
                 headers={
                     "Authorization": f"Bearer {api_key}",
                     "Content-Type": "application/json",
                 },
-                json={
-                    "model": model_id,
-                    "messages": [
-                        {"role": "system", "content": SYSTEM_PROMPT},
-                        {"role": "user", "content": enriched_user_message},
-                    ],
-                    "temperature": 0.15,
-                    "max_tokens": 2200,
-                },
+                json=payload,
             )
+
+            # Fallback caso algum modelo específico não suporte response_format json_object
+            if resp.status_code == 400 and "response_format" in resp.text:
+                payload.pop("response_format", None)
+                resp = await client.post(
+                    GROQ_API_URL,
+                    headers={
+                        "Authorization": f"Bearer {api_key}",
+                        "Content-Type": "application/json",
+                    },
+                    json=payload,
+                )
 
             if resp.status_code == 200:
                 groq_response = resp
