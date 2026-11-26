@@ -4,12 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEXUS RIG AI — Consultor Inteligente de Hardware & IA</title>
+    <!-- Favicon: Engrenagem Vermelha -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Cg fill='none' stroke='%23ef4444' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3Cpath d='M32 10v6M32 48v6M10 32h6M48 32h6M16.4 16.4l4.3 4.3M43.3 43.3l4.3 4.3M47.6 16.4l-4.3 4.3M20.7 43.3l-4.3 4.3'/%3E%3Ccircle cx='32' cy='32' r='17' stroke-dasharray='7 5.5'/%3E%3C/g%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Grande variedade de tipografias -->
+    <!-- Google Fonts: Tipografias principais carregadas imediatamente; fontes extras carregadas sob demanda -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Audiowide&family=Bebas+Neue&family=Caveat:wght@500;700&family=Chakra+Petch:wght@400;500;600;700&family=Cinzel:wght@500;600;700&family=Courier+Prime:wght@400;700&family=DM+Sans:wght@400;500;700&family=Electrolize&family=Exo+2:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Inconsolata:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@400;500;600;700&family=Lora:wght@400;500;600&family=Merriweather:wght@400;700&family=Michroma&family=Montserrat:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Orbitron:wght@500;600;700&family=Oswald:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Oxanium:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&family=Roboto+Mono:wght@400;500;600&family=Rubik:wght@400;500;600&family=Russo+One&family=Share+Tech+Mono&family=Silkscreen:wght@400;700&family=Sora:wght@400;500;600;700&family=Source+Code+Pro:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;500;600&family=Syne:wght@500;600;700&family=Ubuntu+Mono:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     
@@ -44,7 +46,6 @@
                 radial-gradient(circle at 85% 80%, rgba(185, 28, 28, 0.10) 0%, transparent 45%);
         }
         
-        /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -63,30 +64,28 @@
         .glow-red {
             box-shadow: 0 0 25px -5px rgba(220, 38, 38, 0.35);
         }
-        .glow-red-subtle {
-            box-shadow: 0 0 15px -3px rgba(220, 38, 38, 0.15);
-        }
         .cyber-grid {
             background-size: 40px 40px;
             background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
                               linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
         }
 
-        /* === EFEITO DE REDIMENSIONAMENTO 3D COM ALÇAS X, Y, Z NA ENTRADA === */
         :root {
             --xyz-outline-strong: rgba(239, 68, 68, 0.75);
             --xyz-outline-mid: rgba(239, 68, 68, 0.55);
             --xyz-outline-soft: rgba(239, 68, 68, 0.25);
         }
+
         html.light {
-            --xyz-outline-strong: rgba(14, 165, 233, 0.78);
-            --xyz-outline-mid: rgba(14, 165, 233, 0.55);
-            --xyz-outline-soft: rgba(14, 165, 233, 0.25);
+            --xyz-outline-strong: rgba(14, 165, 233, 0.85);
+            --xyz-outline-mid: rgba(14, 165, 233, 0.6);
+            --xyz-outline-soft: rgba(14, 165, 233, 0.3);
         }
+
         html.custom-accent {
-            --xyz-outline-strong: rgba(var(--accent-rgb), 0.78);
-            --xyz-outline-mid: rgba(var(--accent-rgb), 0.55);
-            --xyz-outline-soft: rgba(var(--accent-rgb), 0.25);
+            --xyz-outline-strong: rgba(var(--accent-rgb), 0.85);
+            --xyz-outline-mid: rgba(var(--accent-rgb), 0.6);
+            --xyz-outline-soft: rgba(var(--accent-rgb), 0.3);
         }
 
         @keyframes gizmoScaleBoot {
@@ -117,22 +116,10 @@
         }
 
         @keyframes gizmoHandlesFade {
-            0% {
-                opacity: 0;
-                transform: scale(0.5);
-            }
-            20% {
-                opacity: 1;
-                transform: scale(1);
-            }
-            80% {
-                opacity: 0.95;
-                transform: scale(1);
-            }
-            100% {
-                opacity: 0;
-                transform: scale(1.15);
-            }
+            0% { opacity: 0; transform: scale(0.5); }
+            20% { opacity: 1; transform: scale(1); }
+            80% { opacity: 0.95; transform: scale(1); }
+            100% { opacity: 0; transform: scale(1.15); }
         }
 
         .xyz-enter {
@@ -153,7 +140,6 @@
             animation-delay: var(--enter-delay, 0ms);
         }
 
-        /* Aura compacta da lanterna seguindo o ponteiro */
         #flashlight-aura {
             position: fixed;
             inset: 0;
@@ -168,43 +154,21 @@
             transition: opacity 0.25s ease;
         }
 
-        /* === LOADING VIDEOGAME -> LÂMPADA FOGUETE === */
         @keyframes pixelBarGlow {
             0%, 100% { box-shadow: 0 0 10px rgba(239, 68, 68, 0.6); }
             50% { box-shadow: 0 0 20px rgba(255, 80, 80, 0.95); }
         }
 
         @keyframes bulbIgnite {
-            0% {
-                transform: scale(0.4) rotate(-8deg);
-                opacity: 0;
-                filter: drop-shadow(0 0 0px rgba(250, 204, 21, 0));
-            }
-            50% {
-                transform: scale(1.18) rotate(3deg);
-                opacity: 1;
-                filter: drop-shadow(0 0 22px rgba(250, 204, 21, 0.95));
-            }
-            100% {
-                transform: scale(1) rotate(0deg);
-                opacity: 1;
-                filter: drop-shadow(0 0 16px rgba(239, 68, 68, 0.85));
-            }
+            0% { transform: scale(0.4) rotate(-8deg); opacity: 0; filter: drop-shadow(0 0 0px rgba(250, 204, 21, 0)); }
+            50% { transform: scale(1.18) rotate(3deg); opacity: 1; filter: drop-shadow(0 0 22px rgba(250, 204, 21, 0.95)); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; filter: drop-shadow(0 0 16px rgba(239, 68, 68, 0.85)); }
         }
 
         @keyframes rocketLaunchUp {
-            0% {
-                transform: translateY(0) scale(1);
-                opacity: 1;
-            }
-            22% {
-                transform: translateY(6px) scale(0.96, 1.06);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-130px) scale(0.75, 1.25);
-                opacity: 0;
-            }
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            22% { transform: translateY(6px) scale(0.96, 1.06); opacity: 1; }
+            100% { transform: translateY(-130px) scale(0.75, 1.25); opacity: 0; }
         }
 
         @keyframes thrusterFlame {
@@ -213,30 +177,14 @@
         }
 
         .game-bar-fill {
-            background-image: repeating-linear-gradient(
-                90deg,
-                #ef4444 0px,
-                #ef4444 10px,
-                #991b1b 10px,
-                #991b1b 13px
-            );
+            background-image: repeating-linear-gradient(90deg, #ef4444 0px, #ef4444 10px, #991b1b 10px, #991b1b 13px);
             animation: pixelBarGlow 0.9s infinite;
         }
 
-        .bulb-morph-in {
-            animation: bulbIgnite 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
+        .bulb-morph-in { animation: bulbIgnite 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+        .rocket-launch { animation: rocketLaunchUp 0.65s cubic-bezier(0.55, 0.05, 0.68, 0.19) forwards; }
+        .flame-flicker { transform-origin: top center; animation: thrusterFlame 0.14s infinite; }
 
-        .rocket-launch {
-            animation: rocketLaunchUp 0.65s cubic-bezier(0.55, 0.05, 0.68, 0.19) forwards;
-        }
-
-        .flame-flicker {
-            transform-origin: top center;
-            animation: thrusterFlame 0.14s infinite;
-        }
-
-        /* === MASCOTE ROBÔ NEXUS NEON === */
         @keyframes botHoverFloat {
             0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
             50% { transform: translateY(-9px) rotate(1.5deg); }
@@ -247,47 +195,21 @@
             50% { opacity: 0.9; transform: scale(1.06); }
         }
 
-        @keyframes botEyeBlink {
-            0%, 92%, 100% { transform: scaleY(1); }
-            96% { transform: scaleY(0.08); }
-        }
-
         @keyframes botClickBounce {
-            0% {
-                transform: translateY(0) scale(1, 1);
-            }
-            20% {
-                transform: translateY(3px) scale(1.06, 0.94);
-            }
-            48% {
-                transform: translateY(-11px) scale(0.96, 1.04);
-            }
-            72% {
-                transform: translateY(2px) scale(1.03, 0.97);
-            }
-            88% {
-                transform: translateY(-4px) scale(0.99, 1.01);
-            }
-            100% {
-                transform: translateY(0) scale(1, 1);
-            }
+            0% { transform: translateY(0) scale(1, 1); }
+            20% { transform: translateY(3px) scale(1.06, 0.94); }
+            48% { transform: translateY(-11px) scale(0.96, 1.04); }
+            72% { transform: translateY(2px) scale(1.03, 0.97); }
+            88% { transform: translateY(-4px) scale(0.99, 1.01); }
+            100% { transform: translateY(0) scale(1, 1); }
         }
 
         @keyframes botShockwave {
-            0% {
-                transform: translate(-50%, -50%) scale(0.45);
-                opacity: 0.85;
-            }
-            100% {
-                transform: translate(-50%, -50%) scale(1.35);
-                opacity: 0;
-            }
+            0% { transform: translate(-50%, -50%) scale(0.45); opacity: 0.85; }
+            100% { transform: translate(-50%, -50%) scale(1.35); opacity: 0; }
         }
 
-        .bot-click-anim {
-            transform-origin: bottom center;
-            animation: botClickBounce 0.58s cubic-bezier(0.28, 0.84, 0.42, 1) forwards;
-        }
+        .bot-click-anim { transform-origin: bottom center; animation: botClickBounce 0.58s cubic-bezier(0.28, 0.84, 0.42, 1) forwards; }
 
         .bot-pulse-ring {
             position: absolute;
@@ -306,7 +228,7 @@
             position: fixed;
             bottom: 24px;
             right: 24px;
-            z-index: 45;
+            z-index: 40;
             user-select: none;
             transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
             filter: drop-shadow(0 0 18px rgba(239, 68, 68, 0.55));
@@ -321,23 +243,15 @@
             }
         }
 
-        .bot-float-wrapper {
-            animation: botHoverFloat 3.4s ease-in-out infinite;
-        }
-
-        .bot-sleeping .bot-float-wrapper {
-            animation: botHoverFloat 6.2s ease-in-out infinite;
-            opacity: 0.86;
-        }
+        .bot-float-wrapper { animation: botHoverFloat 3.4s ease-in-out infinite; }
+        .bot-sleeping .bot-float-wrapper { animation: botHoverFloat 6.2s ease-in-out infinite; opacity: 0.86; }
 
         @keyframes botZzzFloat {
             0%, 100% { transform: translateY(0px); opacity: 0.45; }
             50% { transform: translateY(-4px); opacity: 0.95; }
         }
 
-        .bot-zzz-anim {
-            animation: botZzzFloat 2.4s ease-in-out infinite;
-        }
+        .bot-zzz-anim { animation: botZzzFloat 2.4s ease-in-out infinite; }
 
         @keyframes botWaveArm {
             0% { transform: rotate(0deg); }
@@ -349,18 +263,9 @@
             100% { transform: rotate(0deg); }
         }
 
-        .bot-arm-waving {
-            transform-box: fill-box;
-            transform-origin: 50% 15%;
-            animation: botWaveArm 2.1s ease-in-out forwards;
-        }
+        .bot-arm-waving { transform-box: fill-box; transform-origin: 50% 15%; animation: botWaveArm 2.1s ease-in-out forwards; }
+        .bot-thruster-ring { transform-origin: center; animation: botRingPulse 1.8s ease-in-out infinite; }
 
-        .bot-thruster-ring {
-            transform-origin: center;
-            animation: botRingPulse 1.8s ease-in-out infinite;
-        }
-
-        /* === CURSOR DE DIGITAÇÃO EM TEMPO REAL (N1, N2 E N3) === */
         @keyframes terminalCursorBlink {
             0%, 49% { opacity: 1; }
             50%, 100% { opacity: 0; }
@@ -376,31 +281,15 @@
             animation: terminalCursorBlink 0.65s infinite;
         }
 
-        /* === ONDA DE CHOQUE CIRCULAR COM DETALHES ELÉTRICOS NO CLIQUE === */
         @keyframes cursorShockwaveRipple {
-            0% {
-                opacity: 0.95;
-                transform: translate(-50%, -50%) scale(0.25);
-            }
-            100% {
-                opacity: 0;
-                transform: translate(-50%, -50%) scale(1.45);
-            }
+            0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.25); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1.45); }
         }
 
         @keyframes cursorBoltArc {
-            0% {
-                opacity: 1;
-                stroke-dashoffset: 18;
-            }
-            70% {
-                opacity: 0.9;
-                stroke-dashoffset: 0;
-            }
-            100% {
-                opacity: 0;
-                stroke-dashoffset: -10;
-            }
+            0% { opacity: 1; stroke-dashoffset: 18; }
+            70% { opacity: 0.9; stroke-dashoffset: 0; }
+            100% { opacity: 0; stroke-dashoffset: -10; }
         }
 
         .cursor-electric-spark {
@@ -413,12 +302,9 @@
             filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.85));
         }
 
-        .cursor-electric-spark path {
-            stroke-dasharray: 18;
-            animation: cursorBoltArc 0.44s ease-out forwards;
-        }
+        .cursor-electric-spark path { stroke-dasharray: 18; animation: cursorBoltArc 0.44s ease-out forwards; }
 
-        /* === MODO CLARO (ATIVADO APENAS QUANDO html.light ESTÁ PRESENTE) === */
+        /* === MODO CLARO === */
         html.light body {
             background-color: #f0f7ff;
             color: #0f172a;
@@ -430,465 +316,92 @@
             background-image: linear-gradient(to right, rgba(2, 132, 199, 0.06) 1px, transparent 1px),
                               linear-gradient(to bottom, rgba(2, 132, 199, 0.06) 1px, transparent 1px);
         }
-        html.light header {
-            background-color: rgba(255, 255, 255, 0.92);
-            border-bottom-color: rgba(14, 165, 233, 0.28);
-        }
-        html.light footer {
-            background-color: rgba(255, 255, 255, 0.92);
-            border-top-color: #bae6fd;
-        }
-        html.light .bg-zinc-950\/90,
-        html.light .bg-zinc-950\/95,
-        html.light .bg-zinc-950 {
-            background-color: rgba(255, 255, 255, 0.96);
-        }
-        html.light .bg-zinc-900\/90,
-        html.light .bg-zinc-900\/80,
-        html.light .bg-zinc-900\/70,
-        html.light .bg-zinc-900 {
-            background-color: #e0f2fe;
-        }
-        html.light .bg-zinc-800 {
-            background-color: #bae6fd;
-        }
-        html.light .bg-black\/90,
-        html.light .bg-black\/80,
-        html.light .bg-black\/60,
-        html.light .bg-black {
-            background-color: #ffffff;
-        }
-        html.light .border-zinc-800,
-        html.light .border-zinc-800\/90,
-        html.light .border-zinc-800\/80,
-        html.light .border-zinc-700,
-        html.light .border-zinc-900 {
-            border-color: #bae6fd;
-        }
+        html.light header { background-color: rgba(255, 255, 255, 0.92); border-bottom-color: rgba(14, 165, 233, 0.28); }
+        html.light footer { background-color: rgba(255, 255, 255, 0.92); border-top-color: #bae6fd; }
+        html.light .bg-zinc-950\/90, html.light .bg-zinc-950\/95, html.light .bg-zinc-950 { background-color: rgba(255, 255, 255, 0.96); }
+        html.light .bg-zinc-900\/90, html.light .bg-zinc-900\/80, html.light .bg-zinc-900\/70, html.light .bg-zinc-900 { background-color: #e0f2fe; }
+        html.light .bg-zinc-800 { background-color: #bae6fd; }
+        html.light .bg-black\/90, html.light .bg-black\/80, html.light .bg-black\/60, html.light .bg-black { background-color: #ffffff; }
+        html.light .border-zinc-800, html.light .border-zinc-800\/90, html.light .border-zinc-800\/80, html.light .border-zinc-700, html.light .border-zinc-900 { border-color: #bae6fd; }
+        html.light .text-white { color: #0c4a6e; }
+        html.light .text-zinc-100, html.light .text-zinc-200 { color: #0f172a; }
+        html.light .text-zinc-300 { color: #1e293b; }
+        html.light .text-zinc-400 { color: #334155; }
+        html.light .text-zinc-500, html.light .text-zinc-600 { color: #475569; }
+        html.light .text-red-400 { color: #0284c7; }
+        html.light .text-red-500 { color: #0ea5e9; }
+        html.light .text-emerald-400 { color: #047857; }
+        html.light .text-amber-200, html.light .text-amber-300, html.light .text-amber-400 { color: #92400e; }
+        html.light .bg-red-950\/50, html.light .bg-red-950\/40, html.light .bg-red-950\/30, html.light .bg-red-950\/80, html.light .bg-red-600\/20, html.light .bg-red-900\/40 { background-color: #e0f2fe; }
+        html.light .hover\:bg-red-950\/30:hover { background-color: #bae6fd; }
+        html.light .bg-red-500, html.light .bg-red-600 { background-color: #0ea5e9; }
+        html.light .from-red-600 { --tw-gradient-from: #0284c7 var(--tw-gradient-from-position); --tw-gradient-to: rgba(2, 132, 199, 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        html.light .to-red-700, html.light .to-red-900 { --tw-gradient-to: #0369a1 var(--tw-gradient-to-position); }
+        html.light .hover\:from-red-500:hover { --tw-gradient-from: #0ea5e9 var(--tw-gradient-from-position); --tw-gradient-to: rgba(14, 165, 233, 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        html.light .hover\:to-red-600:hover { --tw-gradient-to: #0284c7 var(--tw-gradient-to-position); }
+        html.light .from-red-500 { --tw-gradient-from: #0284c7 var(--tw-gradient-from-position); --tw-gradient-to: rgba(2, 132, 199, 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        html.light .via-red-400 { --tw-gradient-to: rgba(14, 165, 233, 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), #0ea5e9 var(--tw-gradient-via-position), var(--tw-gradient-to); }
+        html.light .to-rose-600 { --tw-gradient-to: #38bdf8 var(--tw-gradient-to-position); }
+        html.light .from-red-950\/20 { --tw-gradient-from: rgba(224, 242, 254, 0.85) var(--tw-gradient-from-position); --tw-gradient-to: rgba(255, 255, 255, 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        html.light .to-zinc-950\/95 { --tw-gradient-to: #ffffff var(--tw-gradient-to-position); }
+        html.light .from-emerald-950\/15 { --tw-gradient-from: rgba(209, 250, 229, 0.65) var(--tw-gradient-from-position); --tw-gradient-to: rgba(255, 255, 255, 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        html.light .glow-red { box-shadow: 0 0 25px -5px rgba(14, 165, 233, 0.32); }
+        html.light .game-bar-fill { background-image: repeating-linear-gradient(90deg, #0ea5e9 0px, #0ea5e9 10px, #0284c7 10px, #0284c7 13px); box-shadow: 0 0 12px rgba(14, 165, 233, 0.6); }
+        html.light .typing-cursor::after { color: #0284c7; }
+        html.light #flashlight-aura { background: radial-gradient(145px circle at var(--mouse-x, -500px) var(--mouse-y, -500px), rgba(56, 189, 248, 0.24), rgba(14, 165, 233, 0.1) 45%, transparent 75%); }
+        html.light .border-red-400\/30, html.light .border-red-500\/30, html.light .border-red-500\/40, html.light .border-red-500\/50, html.light .border-red-500\/60, html.light .border-red-500\/70, html.light .border-red-800\/50, html.light .border-red-800\/40, html.light .border-red-800\/60, html.light .border-red-800\/70, html.light .border-red-900\/30, html.light .border-red-900\/40, html.light .border-red-900\/50 { border-color: rgba(14, 165, 233, 0.45); }
+        html.light #lang-btn-pt.bg-zinc-800, html.light #lang-btn-en.bg-zinc-800 { background-color: #ffffff; color: #0c4a6e; }
+        html.light #user-input { background-color: #ffffff; color: #0f172a; border-color: #bae6fd; }
+        html.light #send-btn, html.light #send-btn span, html.light #send-btn svg, html.light header .bg-gradient-to-br svg { color: #ffffff; }
+        html.light #toast { background-color: #ffffff; color: #0c4a6e; }
+        html.light #nexus-bot-companion { filter: drop-shadow(0 0 16px rgba(14, 165, 233, 0.55)); }
+        html.light #nexus-bot-bubble { background-color: rgba(255, 255, 255, 0.98); color: #0f172a; border-color: rgba(14, 165, 233, 0.6); }
+        html.light .bot-pulse-ring { border-color: #38bdf8; box-shadow: 0 0 12px rgba(56, 189, 248, 0.65); }
+        html.light .cursor-electric-spark circle, html.light .cursor-electric-spark path { stroke: #0ea5e9; }
+        html.light #nexus-bot-svg [stroke="#ef4444"], html.light #nexus-bot-svg [stroke="#991b1b"] { stroke: #0ea5e9; }
+        html.light #nexus-bot-svg [stroke="#fca5a5"], html.light #nexus-bot-svg [stroke="#fecaca"] { stroke: #bae6fd; }
+        html.light #nexus-bot-svg [fill="#ff3b3b"], html.light #nexus-bot-svg [fill="#ef4444"], html.light #nexus-bot-svg [fill="#ff2a2a"] { fill: #38bdf8; }
+        html.light #nexus-bot-svg [fill="rgba(239, 68, 68, 0.18)"] { fill: rgba(56, 189, 248, 0.22); }
+        html.light #nexus-bot-svg #bot-happy-left, html.light #nexus-bot-svg #bot-happy-right { stroke: #38bdf8; }
+        html.light #bot-sleep-zzz { color: rgba(2, 132, 199, 0.85); }
 
-        /* Tipografia principal e títulos com alto contraste */
-        html.light .text-white {
-            color: #0c4a6e;
-        }
-        html.light .text-zinc-100,
-        html.light .text-zinc-200 {
-            color: #0f172a;
-        }
-        html.light .text-zinc-300 {
-            color: #1e293b;
-        }
-        html.light .text-zinc-400 {
-            color: #334155;
-        }
-        html.light .text-zinc-500,
-        html.light .text-zinc-600 {
-            color: #475569;
-        }
-
-        /* Substituição integral da paleta vermelha para Azul Claro / Sky no Modo Claro */
-        html.light .text-red-400 {
-            color: #0284c7;
-        }
-        html.light .text-red-500 {
-            color: #0ea5e9;
-        }
-        html.light .text-emerald-400 {
-            color: #047857;
-        }
-        html.light .text-amber-200,
-        html.light .text-amber-300,
-        html.light .text-amber-400 {
-            color: #92400e;
-        }
-
-        /* Fundos, bordas e gradientes convertidos de vermelho para azul claro */
-        html.light .bg-red-950\/50,
-        html.light .bg-red-950\/40,
-        html.light .bg-red-950\/30,
-        html.light .bg-red-950\/80,
-        html.light .bg-red-600\/20,
-        html.light .bg-red-900\/40 {
-            background-color: #e0f2fe;
-        }
-        html.light .hover\:bg-red-950\/30:hover {
-            background-color: #bae6fd;
-        }
-        html.light .bg-red-500,
-        html.light .bg-red-600 {
-            background-color: #0ea5e9;
-        }
-        html.light .from-red-600 {
-            --tw-gradient-from: #0284c7 var(--tw-gradient-from-position);
-            --tw-gradient-to: rgba(2, 132, 199, 0) var(--tw-gradient-to-position);
-            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
-        }
-        html.light .to-red-700,
-        html.light .to-red-900 {
-            --tw-gradient-to: #0369a1 var(--tw-gradient-to-position);
-        }
-        html.light .hover\:from-red-500:hover {
-            --tw-gradient-from: #0ea5e9 var(--tw-gradient-from-position);
-            --tw-gradient-to: rgba(14, 165, 233, 0) var(--tw-gradient-to-position);
-            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
-        }
-        html.light .hover\:to-red-600:hover {
-            --tw-gradient-to: #0284c7 var(--tw-gradient-to-position);
-        }
-        html.light .from-red-500 {
-            --tw-gradient-from: #0284c7 var(--tw-gradient-from-position);
-            --tw-gradient-to: rgba(2, 132, 199, 0) var(--tw-gradient-to-position);
-            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
-        }
-        html.light .via-red-400 {
-            --tw-gradient-to: rgba(14, 165, 233, 0) var(--tw-gradient-to-position);
-            --tw-gradient-stops: var(--tw-gradient-from), #0ea5e9 var(--tw-gradient-via-position), var(--tw-gradient-to);
-        }
-        html.light .to-rose-600 {
-            --tw-gradient-to: #38bdf8 var(--tw-gradient-to-position);
-        }
-        html.light .from-red-950\/20 {
-            --tw-gradient-from: rgba(224, 242, 254, 0.85) var(--tw-gradient-from-position);
-            --tw-gradient-to: rgba(255, 255, 255, 0) var(--tw-gradient-to-position);
-            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
-        }
-        html.light .to-zinc-950\/95 {
-            --tw-gradient-to: #ffffff var(--tw-gradient-to-position);
-        }
-        html.light .from-emerald-950\/15 {
-            --tw-gradient-from: rgba(209, 250, 229, 0.65) var(--tw-gradient-from-position);
-            --tw-gradient-to: rgba(255, 255, 255, 0) var(--tw-gradient-to-position);
-            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
-        }
-        html.light .glow-red {
-            box-shadow: 0 0 25px -5px rgba(14, 165, 233, 0.32);
-        }
-        html.light .shadow-red-600\/30,
-        html.light .shadow-red-900\/30,
-        html.light .shadow-red-950\/50 {
-            --tw-shadow-color: rgba(14, 165, 233, 0.25);
-        }
-        html.light .game-bar-fill {
-            background-image: repeating-linear-gradient(
-                90deg,
-                #0ea5e9 0px,
-                #0ea5e9 10px,
-                #0284c7 10px,
-                #0284c7 13px
-            );
-            box-shadow: 0 0 12px rgba(14, 165, 233, 0.6);
-        }
-        html.light .typing-cursor::after {
-            color: #0284c7;
-        }
-        html.light #flashlight-aura {
-            background: radial-gradient(
-                145px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
-                rgba(56, 189, 248, 0.24),
-                rgba(14, 165, 233, 0.1) 45%,
-                transparent 75%
-            );
-        }
-        html.light .bg-amber-950\/25,
-        html.light .bg-amber-950\/30 {
-            background-color: #fef3c7;
-        }
-        html.light .border-amber-700\/50,
-        html.light .border-amber-800\/50 {
-            border-color: #f59e0b;
-        }
-        html.light .border-red-400\/30,
-        html.light .border-red-500\/30,
-        html.light .border-red-500\/40,
-        html.light .border-red-500\/50,
-        html.light .border-red-500\/60,
-        html.light .border-red-500\/70,
-        html.light .border-red-800\/50,
-        html.light .border-red-800\/40,
-        html.light .border-red-800\/60,
-        html.light .border-red-800\/70,
-        html.light .border-red-900\/30,
-        html.light .border-red-900\/40,
-        html.light .border-red-900\/50 {
-            border-color: rgba(14, 165, 233, 0.45);
-        }
-        html.light .hover\:border-red-500\/50:hover,
-        html.light .hover\:border-red-500\/60:hover,
-        html.light .hover\:border-red-600\/50:hover,
-        html.light .group:hover .group-hover\:border-red-400 {
-            border-color: #0284c7;
-        }
-        html.light .focus\:border-red-500:focus {
-            border-color: #0284c7;
-        }
-        html.light .focus\:ring-red-500\/50:focus {
-            --tw-ring-color: rgba(14, 165, 233, 0.4);
-        }
-        html.light .hover\:text-red-400:hover,
-        html.light .group:hover .group-hover\:text-red-400 {
-            color: #0369a1;
-        }
-        html.light ::-webkit-scrollbar-track {
-            background: #e0f2fe;
-        }
-        html.light ::-webkit-scrollbar-thumb {
-            background: #7dd3fc;
-        }
-        html.light ::-webkit-scrollbar-thumb:hover {
-            background: #0284c7;
-        }
-
-        /* Botões e inputs específicos no modo claro */
-        html.light #lang-btn-pt.bg-zinc-800,
-        html.light #lang-btn-en.bg-zinc-800 {
-            background-color: #ffffff;
-            color: #0c4a6e;
-        }
-        html.light #lang-btn-pt:not(.bg-zinc-800),
-        html.light #lang-btn-en:not(.bg-zinc-800) {
-            color: #334155;
-        }
-        html.light #user-input {
-            background-color: #ffffff;
-            color: #0f172a;
-            border-color: #bae6fd;
-        }
-        html.light #user-input::placeholder {
-            color: #64748b;
-        }
-        html.light #send-btn,
-        html.light #send-btn span,
-        html.light #send-btn svg,
-        html.light header .bg-gradient-to-br svg {
-            color: #ffffff;
-        }
-        html.light #toast {
-            background-color: #ffffff;
-            color: #0c4a6e;
-        }
-
-        /* Mascote N3 e Ondas Elétricas do Clique convertidos para Azul Claro no Modo Claro */
-        html.light #nexus-bot-companion {
-            filter: drop-shadow(0 0 16px rgba(14, 165, 233, 0.55));
-        }
-        html.light #nexus-bot-bubble {
-            background-color: rgba(255, 255, 255, 0.98);
-            color: #0f172a;
-            border-color: rgba(14, 165, 233, 0.6);
-            box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.18);
-        }
-        html.light .bot-pulse-ring {
-            border-color: #38bdf8;
-            box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
-        }
-        html.light .cursor-electric-spark {
-            filter: drop-shadow(0 0 6px rgba(14, 165, 233, 0.85));
-        }
-        html.light .cursor-electric-spark circle,
-        html.light .cursor-electric-spark path {
-            stroke: #0ea5e9;
-        }
-        html.light #nexus-bot-svg [stroke="#ef4444"],
-        html.light #nexus-bot-svg [stroke="#991b1b"] {
-            stroke: #0ea5e9;
-        }
-        html.light #nexus-bot-svg [stroke="#fca5a5"],
-        html.light #nexus-bot-svg [stroke="#fecaca"] {
-            stroke: #bae6fd;
-        }
-        html.light #nexus-bot-svg [fill="#ff3b3b"],
-        html.light #nexus-bot-svg [fill="#ef4444"],
-        html.light #nexus-bot-svg [fill="#ff2a2a"] {
-            fill: #38bdf8;
-        }
-        html.light #nexus-bot-svg [fill="rgba(239, 68, 68, 0.18)"] {
-            fill: rgba(56, 189, 248, 0.22);
-        }
-        html.light #nexus-bot-svg #bot-happy-left,
-        html.light #nexus-bot-svg #bot-happy-right {
-            stroke: #38bdf8;
-        }
-        html.light #bot-sleep-zzz {
-            color: rgba(2, 132, 199, 0.85);
-        }
-
-        /* === COR PRINCIPAL PERSONALIZADA (SOBREPÕE O PADRÃO QUANDO ATIVA) === */
+        /* === COR PRINCIPAL PERSONALIZADA === */
         html.custom-accent body {
             background-image:
                 radial-gradient(circle at 15% 15%, rgba(var(--accent-rgb), 0.14) 0%, transparent 42%),
                 radial-gradient(circle at 85% 80%, rgba(var(--accent-rgb), 0.10) 0%, transparent 45%) !important;
         }
-        html.custom-accent .text-red-400,
-        html.custom-accent .text-red-500,
-        html.custom-accent .hover\:text-red-400:hover,
-        html.custom-accent .group:hover .group-hover\:text-red-400 {
-            color: var(--accent-hex) !important;
-        }
-        html.custom-accent .bg-red-500,
-        html.custom-accent .bg-red-600 {
-            background-color: var(--accent-hex) !important;
-        }
-        html.custom-accent .bg-red-950\/50,
-        html.custom-accent .bg-red-950\/40,
-        html.custom-accent .bg-red-950\/30,
-        html.custom-accent .bg-red-950\/80,
-        html.custom-accent .bg-red-600\/20,
-        html.custom-accent .bg-red-900\/40 {
-            background-color: rgba(var(--accent-rgb), 0.16) !important;
-        }
-        html.custom-accent .hover\:bg-red-950\/30:hover {
-            background-color: rgba(var(--accent-rgb), 0.22) !important;
-        }
-        html.custom-accent .border-red-400\/30,
-        html.custom-accent .border-red-500\/30,
-        html.custom-accent .border-red-500\/40,
-        html.custom-accent .border-red-500\/50,
-        html.custom-accent .border-red-500\/60,
-        html.custom-accent .border-red-500\/70,
-        html.custom-accent .border-red-800\/50,
-        html.custom-accent .border-red-800\/40,
-        html.custom-accent .border-red-800\/60,
-        html.custom-accent .border-red-800\/70,
-        html.custom-accent .border-red-900\/30,
-        html.custom-accent .border-red-900\/40,
-        html.custom-accent .border-red-900\/50,
-        html.custom-accent .border-red-950\/60,
-        html.custom-accent .hover\:border-red-500\/50:hover,
-        html.custom-accent .hover\:border-red-500\/60:hover,
-        html.custom-accent .hover\:border-red-600\/50:hover,
-        html.custom-accent .group:hover .group-hover\:border-red-400,
-        html.custom-accent .focus\:border-red-500:focus,
-        html.custom-accent #user-input {
-            border-color: rgba(var(--accent-rgb), 0.55) !important;
-        }
-        html.custom-accent #user-input:focus {
-            border-color: var(--accent-hex) !important;
-            --tw-ring-color: rgba(var(--accent-rgb), 0.45) !important;
-            box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.35) !important;
-        }
-        html.custom-accent .from-red-600,
-        html.custom-accent .from-red-500,
-        html.custom-accent .hover\:from-red-500:hover {
-            --tw-gradient-from: var(--accent-hex) var(--tw-gradient-from-position) !important;
-            --tw-gradient-to: rgba(var(--accent-rgb), 0) var(--tw-gradient-to-position) !important;
-            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
-        }
-        html.custom-accent .via-red-400 {
-            --tw-gradient-to: rgba(var(--accent-rgb), 0) var(--tw-gradient-to-position) !important;
-            --tw-gradient-stops: var(--tw-gradient-from), var(--accent-light) var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
-        }
-        html.custom-accent .to-red-700,
-        html.custom-accent .to-red-900,
-        html.custom-accent .to-rose-600,
-        html.custom-accent .hover\:to-red-600:hover {
-            --tw-gradient-to: var(--accent-dark) var(--tw-gradient-to-position) !important;
-        }
-        html.custom-accent .from-red-950\/20 {
-            --tw-gradient-from: rgba(var(--accent-rgb), 0.18) var(--tw-gradient-from-position) !important;
-            --tw-gradient-to: rgba(var(--accent-rgb), 0) var(--tw-gradient-to-position) !important;
-            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
-        }
-        html.custom-accent .glow-red {
-            box-shadow: 0 0 25px -5px rgba(var(--accent-rgb), 0.38) !important;
-        }
-        html.custom-accent .shadow-red-600\/30,
-        html.custom-accent .shadow-red-900\/30,
-        html.custom-accent .shadow-red-950\/50 {
-            --tw-shadow-color: rgba(var(--accent-rgb), 0.35) !important;
-            box-shadow: 0 10px 15px -3px rgba(var(--accent-rgb), 0.35), 0 4px 6px -4px rgba(var(--accent-rgb), 0.35) !important;
-        }
-        html.custom-accent #flashlight-aura {
-            background: radial-gradient(
-                145px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
-                rgba(var(--accent-rgb), 0.22),
-                rgba(var(--accent-rgb), 0.08) 45%,
-                transparent 75%
-            ) !important;
-        }
-        html.custom-accent .game-bar-fill {
-            background-image: repeating-linear-gradient(
-                90deg,
-                var(--accent-hex) 0px,
-                var(--accent-hex) 10px,
-                var(--accent-dark) 10px,
-                var(--accent-dark) 13px
-            ) !important;
-            box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.65) !important;
-        }
-        html.custom-accent .typing-cursor::after {
-            color: var(--accent-hex) !important;
-        }
-        html.custom-accent ::-webkit-scrollbar-thumb {
-            background: rgba(var(--accent-rgb), 0.45) !important;
-        }
-        html.custom-accent ::-webkit-scrollbar-thumb:hover {
-            background: var(--accent-hex) !important;
-        }
-        html.custom-accent #nexus-bot-companion {
-            filter: drop-shadow(0 0 16px rgba(var(--accent-rgb), 0.58)) !important;
-        }
-        html.custom-accent #nexus-bot-bubble {
-            border-color: rgba(var(--accent-rgb), 0.6) !important;
-        }
-        html.custom-accent .bot-pulse-ring {
-            border-color: var(--accent-hex) !important;
-            box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.6) !important;
-        }
-        html.custom-accent .cursor-electric-spark {
-            filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), 0.85)) !important;
-        }
-        html.custom-accent .cursor-electric-spark circle,
-        html.custom-accent .cursor-electric-spark path {
-            stroke: var(--accent-hex) !important;
-        }
-        html.custom-accent #nexus-bot-svg [stroke="#ef4444"],
-        html.custom-accent #nexus-bot-svg [stroke="#991b1b"],
-        html.custom-accent #nexus-bot-svg #bot-happy-left,
-        html.custom-accent #nexus-bot-svg #bot-happy-right {
-            stroke: var(--accent-hex) !important;
-        }
-        html.custom-accent #nexus-bot-svg [stroke="#fca5a5"],
-        html.custom-accent #nexus-bot-svg [stroke="#fecaca"] {
-            stroke: var(--accent-light) !important;
-        }
-        html.custom-accent #nexus-bot-svg [fill="#ff3b3b"],
-        html.custom-accent #nexus-bot-svg [fill="#ef4444"],
-        html.custom-accent #nexus-bot-svg [fill="#ff2a2a"] {
-            fill: var(--accent-hex) !important;
-        }
-        html.custom-accent #nexus-bot-svg [fill="rgba(239, 68, 68, 0.18)"] {
-            fill: rgba(var(--accent-rgb), 0.2) !important;
-        }
-        html.custom-accent #bot-sleep-zzz {
-            color: var(--accent-hex) !important;
-        }
-        /* === FONTES PERSONALIZÁVEIS (SITE GERAL, ENTRADA DO USUÁRIO & SAÍDA DOS BOTS N1, N2 E N3) === */
+        html.custom-accent .text-red-400, html.custom-accent .text-red-500, html.custom-accent .hover\:text-red-400:hover, html.custom-accent .group:hover .group-hover\:text-red-400 { color: var(--accent-hex) !important; }
+        html.custom-accent .bg-red-500, html.custom-accent .bg-red-600 { background-color: var(--accent-hex) !important; }
+        html.custom-accent .bg-red-950\/50, html.custom-accent .bg-red-950\/40, html.custom-accent .bg-red-950\/30, html.custom-accent .bg-red-950\/80, html.custom-accent .bg-red-600\/20, html.custom-accent .bg-red-900\/40 { background-color: rgba(var(--accent-rgb), 0.16) !important; }
+        html.custom-accent .hover\:bg-red-950\/30:hover { background-color: rgba(var(--accent-rgb), 0.22) !important; }
+        html.custom-accent .border-red-400\/30, html.custom-accent .border-red-500\/30, html.custom-accent .border-red-500\/40, html.custom-accent .border-red-500\/50, html.custom-accent .border-red-500\/60, html.custom-accent .border-red-500\/70, html.custom-accent .border-red-800\/50, html.custom-accent .border-red-800\/40, html.custom-accent .border-red-800\/60, html.custom-accent .border-red-800\/70, html.custom-accent .border-red-900\/30, html.custom-accent .border-red-900\/40, html.custom-accent .border-red-900\/50, html.custom-accent .border-red-950\/60, html.custom-accent .hover\:border-red-500\/50:hover, html.custom-accent .hover\:border-red-500\/60:hover, html.custom-accent .hover\:border-red-600\/50:hover, html.custom-accent .group:hover .group-hover\:border-red-400, html.custom-accent .focus\:border-red-500:focus, html.custom-accent #user-input { border-color: rgba(var(--accent-rgb), 0.55) !important; }
+        html.custom-accent .from-red-600, html.custom-accent .from-red-500, html.custom-accent .hover\:from-red-500:hover { --tw-gradient-from: var(--accent-hex) var(--tw-gradient-from-position) !important; --tw-gradient-to: rgba(var(--accent-rgb), 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+        html.custom-accent .via-red-400 { --tw-gradient-to: rgba(var(--accent-rgb), 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--accent-light) var(--tw-gradient-via-position), var(--tw-gradient-to) !important; }
+        html.custom-accent .to-red-700, html.custom-accent .to-red-900, html.custom-accent .to-rose-600, html.custom-accent .hover\:to-red-600:hover { --tw-gradient-to: var(--accent-dark) var(--tw-gradient-to-position) !important; }
+        html.custom-accent .from-red-950\/20 { --tw-gradient-from: rgba(var(--accent-rgb), 0.18) var(--tw-gradient-from-position) !important; --tw-gradient-to: rgba(var(--accent-rgb), 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+        html.custom-accent .glow-red { box-shadow: 0 0 25px -5px rgba(var(--accent-rgb), 0.38) !important; }
+        html.custom-accent #flashlight-aura { background: radial-gradient(145px circle at var(--mouse-x, -500px) var(--mouse-y, -500px), rgba(var(--accent-rgb), 0.22), rgba(var(--accent-rgb), 0.08) 45%, transparent 75%) !important; }
+        html.custom-accent .game-bar-fill { background-image: repeating-linear-gradient(90deg, var(--accent-hex) 0px, var(--accent-hex) 10px, var(--accent-dark) 10px, var(--accent-dark) 13px) !important; }
+        html.custom-accent .typing-cursor::after { color: var(--accent-hex) !important; }
+        html.custom-accent #nexus-bot-companion { filter: drop-shadow(0 0 16px rgba(var(--accent-rgb), 0.58)) !important; }
+        html.custom-accent #nexus-bot-bubble { border-color: rgba(var(--accent-rgb), 0.6) !important; }
+        html.custom-accent .bot-pulse-ring { border-color: var(--accent-hex) !important; }
+        html.custom-accent .cursor-electric-spark circle, html.custom-accent .cursor-electric-spark path { stroke: var(--accent-hex) !important; }
+        html.custom-accent #nexus-bot-svg [stroke="#ef4444"], html.custom-accent #nexus-bot-svg [stroke="#991b1b"], html.custom-accent #nexus-bot-svg #bot-happy-left, html.custom-accent #nexus-bot-svg #bot-happy-right { stroke: var(--accent-hex) !important; }
+        html.custom-accent #nexus-bot-svg [stroke="#fca5a5"], html.custom-accent #nexus-bot-svg [stroke="#fecaca"] { stroke: var(--accent-light) !important; }
+        html.custom-accent #nexus-bot-svg [fill="#ff3b3b"], html.custom-accent #nexus-bot-svg [fill="#ef4444"], html.custom-accent #nexus-bot-svg [fill="#ff2a2a"] { fill: var(--accent-hex) !important; }
+        html.custom-accent #nexus-bot-svg [fill="rgba(239, 68, 68, 0.18)"] { fill: rgba(var(--accent-rgb), 0.2) !important; }
+        html.custom-accent #bot-sleep-zzz { color: var(--accent-hex) !important; }
+
         :root {
             --site-font-family: 'Inter', sans-serif;
             --user-font-family: 'Inter', sans-serif;
             --bot-font-family: 'Inter', sans-serif;
         }
-        body,
-        header,
-        main,
-        footer,
-        button,
-        input,
-        select,
-        h1, h2, h3, h4, p, span, label, kbd {
-            font-family: var(--site-font-family);
-        }
-        #user-input,
-        .user-msg-font,
-        .user-msg-font * {
-            font-family: var(--user-font-family) !important;
-        }
-        .bot-msg-font,
-        .bot-msg-font *,
-        #nexus-bot-bubble,
-        #nexus-bot-bubble *,
-        #nexus-bot-speech {
-            font-family: var(--bot-font-family) !important;
-        }
+        body, header, main, footer, button, input, select, h1, h2, h3, h4, p, span, label, kbd { font-family: var(--site-font-family); }
+        #user-input, .user-msg-font, .user-msg-font * { font-family: var(--user-font-family) !important; }
+        .bot-msg-font, .bot-msg-font *, #nexus-bot-bubble, #nexus-bot-bubble *, #nexus-bot-speech { font-family: var(--bot-font-family) !important; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col cyber-grid selection:bg-red-600 selection:text-white relative overflow-x-hidden">
@@ -905,14 +418,23 @@
                 <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-red-600 to-red-900 flex items-center justify-center shadow-lg shadow-red-600/30 border border-red-400/30">
                     <i data-lucide="cpu" class="w-5 h-5 text-white"></i>
                 </div>
-                <div>
+                <div class="flex items-center flex-wrap gap-y-1">
                     <span class="font-bold text-lg tracking-wider text-white">NEXUS <span class="text-red-500">RIG AI</span></span>
+                    <span id="site-version-badge" class="ml-2 text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-zinc-900 text-zinc-300 border border-zinc-700/80" title="Versão atual do sistema">v1.0.0</span>
                     <span class="hidden sm:inline-block ml-2 text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-red-950/80 text-red-400 border border-red-800/50">Groq Engine</span>
                 </div>
             </div>
 
-            <!-- Controles da API Groq e Idioma -->
+            <!-- Controles da API Groq, Tokens e Idioma -->
             <div class="flex items-center gap-2 sm:gap-2.5">
+                <!-- Contador de Créditos / Tokens Restantes da IA -->
+                <button type="button" id="token-quota-badge" onclick="refreshQuotaStatus(true)" class="flex items-center gap-1.5 text-[11px] font-mono px-2.5 sm:px-3 py-1.5 rounded-full bg-zinc-950 border border-zinc-800 hover:border-red-500/60 text-zinc-200 transition-all cursor-pointer" title="Créditos / Tokens restantes da IA (clique para atualizar)">
+                    <i data-lucide="coins" class="w-3.5 h-3.5 text-red-400 shrink-0"></i>
+                    <span data-i18n="tokens_label" class="hidden md:inline text-zinc-400">Tokens:</span>
+                    <span id="token-quota-value" class="font-bold text-white">--</span>
+                    <span id="token-quota-reqs" class="hidden sm:inline text-[10px] text-zinc-500"></span>
+                </button>
+
                 <!-- Botão de Controle Sonoro (Web Audio API) -->
                 <button type="button" id="sound-toggle-btn" onclick="NexusAudio.toggleMute()" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-zinc-950 border border-zinc-800 hover:border-red-500/60 text-zinc-300 hover:text-white transition-all cursor-pointer" title="Som ativado">
                     <i id="sound-icon" data-lucide="volume-2" class="w-4 h-4 text-red-400"></i>
@@ -921,79 +443,44 @@
                 <!-- Seletor de Idioma (PT / EN) -->
                 <div class="flex items-center rounded-full bg-zinc-950 border border-zinc-800 p-0.5 text-xs font-mono" role="group" aria-label="Language selector">
                     <button type="button" id="lang-btn-pt" onclick="setLanguage('pt')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-800 border border-red-500/70 text-white font-bold shadow-sm transition-all cursor-pointer" title="Português (Brasil / Portugal)">
-                        <svg width="22" height="16" viewBox="0 0 24 18" class="rounded-[3px] shrink-0 ring-1 ring-black/50" aria-hidden="true">
-                            <defs>
-                                <clipPath id="pt-br-tl"><polygon points="0,0 24,0 0,18"/></clipPath>
-                                <clipPath id="pt-pt-br"><polygon points="24,0 24,18 0,18"/></clipPath>
-                            </defs>
-                            <!-- Superior Esquerda: Brasil -->
-                            <g clip-path="url(#pt-br-tl)">
-                                <rect width="24" height="18" fill="#009c3b"/>
-                                <polygon points="12,2 22,9 12,16 2,9" fill="#ffdf00"/>
-                                <circle cx="12" cy="9" r="4" fill="#002776"/>
-                            </g>
-                            <!-- Inferior Direita: Portugal -->
-                            <g clip-path="url(#pt-pt-br)">
-                                <rect width="24" height="18" fill="#da291c"/>
-                                <rect width="9.5" height="18" fill="#006600"/>
-                                <circle cx="9.5" cy="9" r="3.4" fill="#ffcc00"/>
-                            </g>
-                            <line x1="24" y1="0" x2="0" y2="18" stroke="#09090b" stroke-width="1"/>
+                        <svg class="w-3.5 h-3.5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect width="24" height="24" rx="12" fill="#009c3b"/>
+                            <polygon points="12,3.5 21.5,12 12,20.5 2.5,12" fill="#ffdf00"/>
+                            <circle cx="12" cy="12" r="4.6" fill="#002776"/>
+                            <path d="M7.6 11.2 Q12 9.4 16.4 12.6" stroke="#ffffff" stroke-width="1.1" fill="none"/>
                         </svg>
                         <span>PT</span>
                     </button>
                     <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-transparent text-zinc-400 hover:text-white transition-all cursor-pointer" title="English (US / UK)">
-                        <svg width="22" height="16" viewBox="0 0 24 18" class="rounded-[3px] shrink-0 ring-1 ring-black/50" aria-hidden="true">
-                            <defs>
-                                <clipPath id="en-us-tl"><polygon points="0,0 24,0 0,18"/></clipPath>
-                                <clipPath id="en-uk-br"><polygon points="24,0 24,18 0,18"/></clipPath>
-                            </defs>
-                            <!-- Superior Esquerda: EUA -->
-                            <g clip-path="url(#en-us-tl)">
-                                <rect width="24" height="18" fill="#b22234"/>
-                                <rect y="2.6" width="24" height="2" fill="#ffffff"/>
-                                <rect y="6.6" width="24" height="2" fill="#ffffff"/>
-                                <rect y="10.6" width="24" height="2" fill="#ffffff"/>
-                                <rect y="14.6" width="24" height="2" fill="#ffffff"/>
-                                <rect width="11" height="9.8" fill="#3c3b6e"/>
-                            </g>
-                            <!-- Inferior Direita: Reino Unido -->
-                            <g clip-path="url(#en-uk-br)">
-                                <rect width="24" height="18" fill="#012169"/>
-                                <path d="M0,0 L24,18 M24,0 L0,18" stroke="#ffffff" stroke-width="3.2"/>
-                                <path d="M0,0 L24,18 M24,0 L0,18" stroke="#c8102e" stroke-width="1.6"/>
-                                <path d="M12,0 V18 M0,9 H24" stroke="#ffffff" stroke-width="5"/>
-                                <path d="M12,0 V18 M0,9 H24" stroke="#c8102e" stroke-width="3"/>
-                            </g>
-                            <line x1="24" y1="0" x2="0" y2="18" stroke="#09090b" stroke-width="1"/>
+                        <svg class="w-3.5 h-3.5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect width="24" height="24" rx="12" fill="#b22234"/>
+                            <path d="M0 4h24M0 8h24M0 12h24M0 16h24M0 20h24" stroke="#ffffff" stroke-width="1.8"/>
+                            <rect width="12" height="12.5" fill="#3c3b6e"/>
+                            <circle cx="3.5" cy="3.5" r="0.8" fill="#ffffff"/>
+                            <circle cx="7.5" cy="3.5" r="0.8" fill="#ffffff"/>
+                            <circle cx="5.5" cy="6.2" r="0.8" fill="#ffffff"/>
+                            <circle cx="3.5" cy="9" r="0.8" fill="#ffffff"/>
+                            <circle cx="7.5" cy="9" r="0.8" fill="#ffffff"/>
                         </svg>
                         <span>EN</span>
                     </button>
                 </div>
 
-                <!-- Contador de Créditos / Tokens Restantes da IA -->
-                <div id="token-quota-badge" onclick="refreshQuotaStatus(true)" class="flex items-center gap-1.5 text-[11px] font-mono px-2.5 sm:px-3 py-1.5 rounded-full bg-zinc-950 border border-zinc-800 hover:border-red-500/60 text-zinc-200 transition-all cursor-pointer" title="Tokens / Créditos restantes da IA Groq (clique para atualizar)">
-                    <i data-lucide="coins" class="w-3.5 h-3.5 text-red-400 shrink-0"></i>
-                    <span id="token-quota-label" class="hidden xl:inline text-zinc-400" data-i18n="tokens_label">Tokens:</span>
-                    <span id="token-quota-value" class="font-bold text-white">--</span>
-                    <span id="token-quota-reqs" class="hidden sm:inline text-[10px] text-zinc-500"></span>
-                </div>
-
                 <!-- Badge de Status da API -->
-                <div id="api-status-badge" class="hidden lg:flex items-center gap-2 text-xs font-mono px-3 py-1.5 rounded-full bg-zinc-900 border border-emerald-900/60 text-emerald-400">
+                <div id="api-status-badge" class="hidden xl:flex items-center gap-2 text-xs font-mono px-3.5 py-1.5 rounded-full bg-zinc-900 border border-emerald-900/60 text-emerald-400">
                     <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                     <span id="status-text" data-i18n="status_active">Groq Backend Ativo</span>
                 </div>
 
                 <!-- Menu de Opções -->
-                <div id="options-menu-wrapper" class="relative">
+                <div id="options-menu-wrapper" class="relative z-[60]">
                     <button type="button" id="options-menu-btn" onclick="toggleOptionsMenu(event)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-950 border border-zinc-800 hover:border-red-500/60 text-xs font-mono text-zinc-200 hover:text-white transition-all cursor-pointer" title="Opções">
                         <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-red-400"></i>
                         <span data-i18n="options_btn">Opções</span>
                     </button>
 
                     <!-- Dropdown do Menu de Opções -->
-                    <div id="options-dropdown" class="hidden absolute right-0 mt-2 w-80 max-h-[82vh] overflow-y-auto rounded-2xl bg-zinc-950/95 border border-zinc-800 shadow-2xl p-4 space-y-3.5 z-[60] backdrop-blur-md">
+                    <div id="options-dropdown" class="hidden absolute right-0 mt-2 w-80 max-h-[82vh] overflow-y-auto rounded-2xl bg-zinc-950/95 border border-zinc-800 shadow-2xl p-4 space-y-3.5 z-[70] backdrop-blur-md">
                         <div class="flex items-center justify-between pb-2 border-b border-zinc-800/80">
                             <span data-i18n="options_title" class="text-xs font-mono font-bold uppercase tracking-wider text-zinc-200">Opções do Sistema</span>
                             <i data-lucide="settings" class="w-3.5 h-3.5 text-red-400"></i>
@@ -1030,189 +517,53 @@
                             </div>
                         </div>
 
-                        <!-- Função 3: Fontes do Site Geral, Entrada (Usuário) e Saída (Bots N1, N2 e N3) -->
+                        <!-- Função 3: Fontes -->
                         <div class="space-y-2 pt-2 border-t border-zinc-800/80">
                             <label data-i18n="fonts_section_label" class="block text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Tipografia (Fontes)</label>
                             <div class="space-y-1.5">
                                 <div class="flex items-center justify-between gap-2">
                                     <span data-i18n="site_font_label" class="text-[11px] font-mono text-zinc-300 shrink-0">Site Geral:</span>
                                     <select id="site-font-select" onchange="setSiteFont(this.value)" class="flex-1 min-w-0 px-2 py-1 rounded-lg bg-black/90 border border-zinc-800 focus:border-red-500 text-[11px] text-zinc-100 outline-none cursor-pointer">
-                                        <optgroup label="Modernas & Limpas (Sans)">
-                                            <option value="'Inter', sans-serif">Inter (Padrão)</option>
-                                            <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
-                                            <option value="'Sora', sans-serif">Sora</option>
-                                            <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
-                                            <option value="'Outfit', sans-serif">Outfit</option>
-                                            <option value="'Poppins', sans-serif">Poppins</option>
-                                            <option value="'Montserrat', sans-serif">Montserrat</option>
-                                            <option value="'Kanit', sans-serif">Kanit</option>
-                                            <option value="'DM Sans', sans-serif">DM Sans</option>
-                                            <option value="'Rubik', sans-serif">Rubik</option>
-                                            <option value="'Quicksand', sans-serif">Quicksand</option>
-                                            <option value="'Nunito', sans-serif">Nunito</option>
-                                            <option value="'IBM Plex Sans', sans-serif">IBM Plex Sans</option>
-                                        </optgroup>
-                                        <optgroup label="Cyber, Gamer & Futuristas">
-                                            <option value="'Oxanium', sans-serif">Oxanium</option>
-                                            <option value="'Rajdhani', sans-serif">Rajdhani</option>
-                                            <option value="'Chakra Petch', sans-serif">Chakra Petch</option>
-                                            <option value="'Exo 2', sans-serif">Exo 2</option>
-                                            <option value="'Electrolize', sans-serif">Electrolize</option>
-                                            <option value="'Orbitron', sans-serif">Orbitron</option>
-                                            <option value="'Audiowide', sans-serif">Audiowide</option>
-                                            <option value="'Michroma', sans-serif">Michroma</option>
-                                            <option value="'Russo One', sans-serif">Russo One</option>
-                                            <option value="'Syne', sans-serif">Syne</option>
-                                            <option value="'Share Tech Mono', monospace">Share Tech Mono</option>
-                                            <option value="'Silkscreen', monospace">Silkscreen (Pixel)</option>
-                                            <option value="'VT323', monospace">VT323 (Retro CRT)</option>
-                                        </optgroup>
-                                        <optgroup label="Código & Terminal (Mono)">
-                                            <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
-                                            <option value="'Fira Code', monospace">Fira Code</option>
-                                            <option value="'Roboto Mono', monospace">Roboto Mono</option>
-                                            <option value="'IBM Plex Mono', monospace">IBM Plex Mono</option>
-                                            <option value="'Source Code Pro', monospace">Source Code Pro</option>
-                                            <option value="'Space Mono', monospace">Space Mono</option>
-                                            <option value="'Inconsolata', monospace">Inconsolata</option>
-                                            <option value="'Ubuntu Mono', monospace">Ubuntu Mono</option>
-                                            <option value="'Courier Prime', monospace">Courier Prime</option>
-                                        </optgroup>
-                                        <optgroup label="Clássicas, Impacto & Criativas">
-                                            <option value="'Merriweather', serif">Merriweather</option>
-                                            <option value="'Lora', serif">Lora</option>
-                                            <option value="'Playfair Display', serif">Playfair Display</option>
-                                            <option value="'Cinzel', serif">Cinzel</option>
-                                            <option value="'Bebas Neue', sans-serif">Bebas Neue</option>
-                                            <option value="'Oswald', sans-serif">Oswald</option>
-                                            <option value="'Architects Daughter', cursive">Architects Daughter</option>
-                                            <option value="'Caveat', cursive">Caveat</option>
-                                        </optgroup>
+                                        <option value="'Inter', sans-serif">Inter (Padrão)</option>
+                                        <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+                                        <option value="'Orbitron', sans-serif">Orbitron</option>
+                                        <option value="'Rajdhani', sans-serif">Rajdhani</option>
+                                        <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                                        <option value="'Fira Code', monospace">Fira Code</option>
                                     </select>
                                 </div>
                                 <div class="flex items-center justify-between gap-2">
                                     <span data-i18n="user_font_label" class="text-[11px] font-mono text-zinc-300 shrink-0">Usuário:</span>
                                     <select id="user-font-select" onchange="setUserFont(this.value)" class="flex-1 min-w-0 px-2 py-1 rounded-lg bg-black/90 border border-zinc-800 focus:border-red-500 text-[11px] text-zinc-100 outline-none cursor-pointer">
-                                        <optgroup label="Modernas & Limpas (Sans)">
-                                            <option value="'Inter', sans-serif">Inter (Padrão)</option>
-                                            <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
-                                            <option value="'Sora', sans-serif">Sora</option>
-                                            <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
-                                            <option value="'Outfit', sans-serif">Outfit</option>
-                                            <option value="'Poppins', sans-serif">Poppins</option>
-                                            <option value="'Montserrat', sans-serif">Montserrat</option>
-                                            <option value="'Kanit', sans-serif">Kanit</option>
-                                            <option value="'DM Sans', sans-serif">DM Sans</option>
-                                            <option value="'Rubik', sans-serif">Rubik</option>
-                                            <option value="'Quicksand', sans-serif">Quicksand</option>
-                                            <option value="'Nunito', sans-serif">Nunito</option>
-                                            <option value="'IBM Plex Sans', sans-serif">IBM Plex Sans</option>
-                                        </optgroup>
-                                        <optgroup label="Cyber, Gamer & Futuristas">
-                                            <option value="'Oxanium', sans-serif">Oxanium</option>
-                                            <option value="'Rajdhani', sans-serif">Rajdhani</option>
-                                            <option value="'Chakra Petch', sans-serif">Chakra Petch</option>
-                                            <option value="'Exo 2', sans-serif">Exo 2</option>
-                                            <option value="'Electrolize', sans-serif">Electrolize</option>
-                                            <option value="'Orbitron', sans-serif">Orbitron</option>
-                                            <option value="'Audiowide', sans-serif">Audiowide</option>
-                                            <option value="'Michroma', sans-serif">Michroma</option>
-                                            <option value="'Russo One', sans-serif">Russo One</option>
-                                            <option value="'Syne', sans-serif">Syne</option>
-                                            <option value="'Share Tech Mono', monospace">Share Tech Mono</option>
-                                            <option value="'Silkscreen', monospace">Silkscreen (Pixel)</option>
-                                            <option value="'VT323', monospace">VT323 (Retro CRT)</option>
-                                        </optgroup>
-                                        <optgroup label="Código & Terminal (Mono)">
-                                            <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
-                                            <option value="'Fira Code', monospace">Fira Code</option>
-                                            <option value="'Roboto Mono', monospace">Roboto Mono</option>
-                                            <option value="'IBM Plex Mono', monospace">IBM Plex Mono</option>
-                                            <option value="'Source Code Pro', monospace">Source Code Pro</option>
-                                            <option value="'Space Mono', monospace">Space Mono</option>
-                                            <option value="'Inconsolata', monospace">Inconsolata</option>
-                                            <option value="'Ubuntu Mono', monospace">Ubuntu Mono</option>
-                                            <option value="'Courier Prime', monospace">Courier Prime</option>
-                                        </optgroup>
-                                        <optgroup label="Clássicas, Impacto & Criativas">
-                                            <option value="'Merriweather', serif">Merriweather</option>
-                                            <option value="'Lora', serif">Lora</option>
-                                            <option value="'Playfair Display', serif">Playfair Display</option>
-                                            <option value="'Cinzel', serif">Cinzel</option>
-                                            <option value="'Bebas Neue', sans-serif">Bebas Neue</option>
-                                            <option value="'Oswald', sans-serif">Oswald</option>
-                                            <option value="'Architects Daughter', cursive">Architects Daughter</option>
-                                            <option value="'Caveat', cursive">Caveat</option>
-                                        </optgroup>
+                                        <option value="'Inter', sans-serif">Inter (Padrão)</option>
+                                        <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+                                        <option value="'Orbitron', sans-serif">Orbitron</option>
+                                        <option value="'Rajdhani', sans-serif">Rajdhani</option>
+                                        <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                                        <option value="'Fira Code', monospace">Fira Code</option>
                                     </select>
                                 </div>
                                 <div class="flex items-center justify-between gap-2">
                                     <span data-i18n="bot_font_label" class="text-[11px] font-mono text-zinc-300 shrink-0">Bots (N1/N2/N3):</span>
                                     <select id="bot-font-select" onchange="setBotFont(this.value)" class="flex-1 min-w-0 px-2 py-1 rounded-lg bg-black/90 border border-zinc-800 focus:border-red-500 text-[11px] text-zinc-100 outline-none cursor-pointer">
-                                        <optgroup label="Modernas & Limpas (Sans)">
-                                            <option value="'Inter', sans-serif">Inter (Padrão)</option>
-                                            <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
-                                            <option value="'Sora', sans-serif">Sora</option>
-                                            <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
-                                            <option value="'Outfit', sans-serif">Outfit</option>
-                                            <option value="'Poppins', sans-serif">Poppins</option>
-                                            <option value="'Montserrat', sans-serif">Montserrat</option>
-                                            <option value="'Kanit', sans-serif">Kanit</option>
-                                            <option value="'DM Sans', sans-serif">DM Sans</option>
-                                            <option value="'Rubik', sans-serif">Rubik</option>
-                                            <option value="'Quicksand', sans-serif">Quicksand</option>
-                                            <option value="'Nunito', sans-serif">Nunito</option>
-                                            <option value="'IBM Plex Sans', sans-serif">IBM Plex Sans</option>
-                                        </optgroup>
-                                        <optgroup label="Cyber, Gamer & Futuristas">
-                                            <option value="'Oxanium', sans-serif">Oxanium</option>
-                                            <option value="'Rajdhani', sans-serif">Rajdhani</option>
-                                            <option value="'Chakra Petch', sans-serif">Chakra Petch</option>
-                                            <option value="'Exo 2', sans-serif">Exo 2</option>
-                                            <option value="'Electrolize', sans-serif">Electrolize</option>
-                                            <option value="'Orbitron', sans-serif">Orbitron</option>
-                                            <option value="'Audiowide', sans-serif">Audiowide</option>
-                                            <option value="'Michroma', sans-serif">Michroma</option>
-                                            <option value="'Russo One', sans-serif">Russo One</option>
-                                            <option value="'Syne', sans-serif">Syne</option>
-                                            <option value="'Share Tech Mono', monospace">Share Tech Mono</option>
-                                            <option value="'Silkscreen', monospace">Silkscreen (Pixel)</option>
-                                            <option value="'VT323', monospace">VT323 (Retro CRT)</option>
-                                        </optgroup>
-                                        <optgroup label="Código & Terminal (Mono)">
-                                            <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
-                                            <option value="'Fira Code', monospace">Fira Code</option>
-                                            <option value="'Roboto Mono', monospace">Roboto Mono</option>
-                                            <option value="'IBM Plex Mono', monospace">IBM Plex Mono</option>
-                                            <option value="'Source Code Pro', monospace">Source Code Pro</option>
-                                            <option value="'Space Mono', monospace">Space Mono</option>
-                                            <option value="'Inconsolata', monospace">Inconsolata</option>
-                                            <option value="'Ubuntu Mono', monospace">Ubuntu Mono</option>
-                                            <option value="'Courier Prime', monospace">Courier Prime</option>
-                                        </optgroup>
-                                        <optgroup label="Clássicas, Impacto & Criativas">
-                                            <option value="'Merriweather', serif">Merriweather</option>
-                                            <option value="'Lora', serif">Lora</option>
-                                            <option value="'Playfair Display', serif">Playfair Display</option>
-                                            <option value="'Cinzel', serif">Cinzel</option>
-                                            <option value="'Bebas Neue', sans-serif">Bebas Neue</option>
-                                            <option value="'Oswald', sans-serif">Oswald</option>
-                                            <option value="'Architects Daughter', cursive">Architects Daughter</option>
-                                            <option value="'Caveat', cursive">Caveat</option>
-                                        </optgroup>
+                                        <option value="'Inter', sans-serif">Inter (Padrão)</option>
+                                        <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+                                        <option value="'Orbitron', sans-serif">Orbitron</option>
+                                        <option value="'Rajdhani', sans-serif">Rajdhani</option>
+                                        <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                                        <option value="'Fira Code', monospace">Fira Code</option>
                                     </select>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Função 4: Sistema de Contas (Criar, Entrar, Sair, Excluir) -->
+                        <!-- Função 4: Sistema de Contas -->
                         <div class="space-y-2 pt-2 border-t border-zinc-800/80">
                             <div class="flex items-center justify-between">
                                 <label data-i18n="account_section_label" class="block text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Conta de Usuário</label>
                                 <span id="account-status-pill" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400">Visitante</span>
                             </div>
 
-                            <!-- Visão Deslogado: Abas Entrar / Criar Conta -->
                             <div id="account-guest-view" class="space-y-2">
                                 <div class="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono">
                                     <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="py-1 px-2 rounded-md bg-zinc-800 text-white font-semibold transition-all cursor-pointer" data-i18n="auth_tab_login">Entrar</button>
@@ -1230,7 +581,6 @@
                                 </form>
                             </div>
 
-                            <!-- Visão Logado: Perfil, Sair e Excluir Conta -->
                             <div id="account-logged-view" class="hidden space-y-2">
                                 <div class="p-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 flex items-center gap-2.5">
                                     <div class="w-8 h-8 rounded-lg bg-red-600/20 border border-red-500/40 flex items-center justify-center shrink-0">
@@ -1239,7 +589,7 @@
                                     <div class="min-w-0 flex-1">
                                         <div id="logged-username-display" class="text-xs font-bold text-white truncate"></div>
                                         <div id="logged-email-display" class="text-[10px] font-mono text-zinc-400 truncate"></div>
-                                        <div id="account-sync-status" data-i18n="account_synced_hint" class="text-[10px] font-mono text-emerald-400">Preferências e chat salvos</div>
+                                        <div id="account-sync-status" data-i18n="account_synced_hint" class="text-[10px] font-mono text-zinc-500">Preferências e chat salvos</div>
                                     </div>
                                 </div>
 
@@ -1254,7 +604,6 @@
                                     </button>
                                 </div>
 
-                                <!-- Confirmação de Exclusão em 2 passos -->
                                 <div id="delete-account-confirm-box" class="hidden p-2.5 rounded-xl bg-red-950/40 border border-red-600/60 space-y-2">
                                     <p data-i18n="delete_confirm_text" class="text-[10px] font-mono text-red-300 leading-relaxed">Tem certeza? Todos os dados desta conta serão apagados permanentemente.</p>
                                     <div class="grid grid-cols-2 gap-1.5">
@@ -1272,8 +621,6 @@
 
     <!-- Main Content -->
     <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
-        
-        <!-- Hero Section -->
         <div class="text-center max-w-3xl mx-auto mb-10">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/50 border border-red-800/40 text-red-400 text-xs font-mono mb-4 xyz-enter" style="--enter-delay: 140ms;">
                 <i data-lucide="zap" class="w-3.5 h-3.5"></i>
@@ -1284,14 +631,11 @@
                 <span data-i18n="hero_title_2" class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-red-400 to-rose-600">Hardware Sob Medida</span>
             </h1>
             <p id="hero-subtitle" class="text-zinc-400 text-sm sm:text-base leading-relaxed xyz-enter" style="--enter-delay: 360ms;">
-                Informe uma peça que você já possui (ex: <span class="text-zinc-200 font-medium">RAM DDR3</span>) ou o software/modelo de IA que deseja rodar (ex: <span class="text-zinc-200 font-medium">Gemma 4</span>). Nossa IA cruza compatibilidades, estima preços e separa as melhores opções de desempenho e custo-benefício.
+                Seu hub de inteligência para <span class="text-zinc-200 font-medium">compatibilidade de hardware</span>, <span class="text-zinc-200 font-medium">suporte técnico</span>, <span class="text-zinc-200 font-medium">curiosidades da história da computação</span> e <span class="text-zinc-200 font-medium">fatos de TI em geral</span>. Cruze peças e ferramentas (ex: <span class="text-zinc-200 font-medium">RAM DDR3</span> ou <span class="text-zinc-200 font-medium">Gemma 4</span>), compare preços ou explore marcos da tecnologia.
             </p>
         </div>
 
-        <!-- Chat & Diagnosis Workspace -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            
-            <!-- Coluna Esquerda: Painel de Exemplos & Diretrizes (4 cols) -->
             <div class="lg:col-span-4 space-y-4">
                 <div class="p-5 rounded-2xl bg-zinc-950/90 border border-zinc-800/90 backdrop-blur-sm xyz-enter" style="--enter-delay: 460ms;">
                     <h2 class="text-xs font-mono uppercase tracking-wider text-red-500 font-semibold mb-3 flex items-center gap-2">
@@ -1327,7 +671,6 @@
                     </div>
                 </div>
 
-                <!-- Card Informativo sobre o Motor -->
                 <div class="p-5 rounded-2xl bg-gradient-to-b from-red-950/20 to-zinc-950/95 border border-red-900/30 backdrop-blur-sm xyz-enter" style="--enter-delay: 580ms;">
                     <div class="flex items-center gap-2.5 mb-2">
                         <i data-lucide="shield-check" class="w-4 h-4 text-red-500"></i>
@@ -1350,17 +693,14 @@
                 </div>
             </div>
 
-            <!-- Coluna Direita: Caixa de Diálogo com a IA Groq (8 cols) -->
             <div class="lg:col-span-8 flex flex-col rounded-2xl bg-zinc-950/95 border border-red-900/40 glow-red overflow-hidden backdrop-blur-sm xyz-enter" style="--enter-delay: 520ms;">
-                
-                <!-- Header do Chat -->
                 <div class="px-5 py-3.5 bg-zinc-900/90 border-b border-zinc-800/90 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping shrink-0"></div>
-                        <span data-i18n="terminal_header" class="text-xs font-mono font-semibold text-zinc-200 truncate">TERMINAL DE DIAGNÓSTICO // GROQ LPU</span>
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></div>
+                        <span data-i18n="terminal_header" class="text-xs font-mono font-semibold text-zinc-200">TERMINAL DE DIAGNÓSTICO // GROQ LPU</span>
                     </div>
-                    <div class="flex items-center gap-3 shrink-0">
-                        <span id="terminal-token-telemetry" class="hidden sm:inline-block text-[11px] font-mono text-zinc-400"></span>
+                    <div class="flex items-center gap-3">
+                        <span id="terminal-token-telemetry" class="hidden sm:inline text-[11px] font-mono text-zinc-400"></span>
                         <button onclick="clearChat()" class="text-xs text-zinc-400 hover:text-red-400 flex items-center gap-1 transition-colors cursor-pointer" title="Limpar conversa">
                             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                             <span data-i18n="btn_clear">Limpar</span>
@@ -1368,9 +708,7 @@
                     </div>
                 </div>
 
-                <!-- Área de Mensagens -->
                 <div id="chat-messages" class="p-5 h-[480px] overflow-y-auto space-y-6 scroll-smooth">
-                    <!-- Mensagem Inicial da IA -->
                     <div class="flex items-start gap-3.5">
                         <div class="w-8 h-8 rounded-lg bg-red-600/20 border border-red-500/40 flex items-center justify-center shrink-0 mt-0.5">
                             <i data-lucide="bot" class="w-4 h-4 text-red-500"></i>
@@ -1389,7 +727,6 @@
                     </div>
                 </div>
 
-                <!-- Barra de Input -->
                 <div class="p-4 bg-zinc-900/70 border-t border-zinc-800">
                     <form id="chat-form" onsubmit="handleSendMessage(event)" class="relative flex items-end gap-2">
                         <div class="relative flex-1">
@@ -1416,7 +753,6 @@
                     </div>
                 </div>
             </div>
-
         </div>
     </main>
 
@@ -1434,16 +770,13 @@
         <span id="toast-message"></span>
     </div>
 
-    <!-- Mascote Robô Vermelho Neon (NEXUS-03: Inicia em repouso e acorda no primeiro clique) -->
+    <!-- Mascote Robô Vermelho Neon (NEXUS-03) -->
     <div id="nexus-bot-companion" onclick="interactWithNexusBot()" class="bot-sleeping cursor-pointer group flex flex-col items-end" title="NEXUS-03 em repouso — clique para acordar">
-        <!-- Balão de Status do Robô (oculto enquanto dorme) -->
         <div id="nexus-bot-bubble" class="mb-2 mr-1 px-3.5 py-2 rounded-xl rounded-br-none bg-zinc-950/95 border border-red-500/60 text-[11px] font-mono text-zinc-200 shadow-lg shadow-red-950/50 max-w-[260px] text-left leading-relaxed transition-all duration-300 opacity-0 scale-95 pointer-events-none group-hover:border-red-400">
             <span class="text-red-400 font-bold">NEXUS-03:</span> <span id="nexus-bot-speech"></span>
         </div>
 
-        <!-- Corpo SVG Neon Articulado -->
         <div id="nexus-bot-bounce-wrapper" class="relative inline-flex items-center justify-center w-[108px] h-[122px]">
-            <!-- Indicador discreto de repouso (zZz) -->
             <div id="bot-sleep-zzz" class="bot-zzz-anim absolute -top-1 right-2 font-mono text-[11px] font-bold text-red-400/80 tracking-widest pointer-events-none select-none">
                 zZz
             </div>
@@ -1468,70 +801,56 @@
                         </linearGradient>
                     </defs>
 
-                <!-- Propulsor Inferior / Hover Base -->
-                <ellipse class="bot-thruster-ring" cx="60" cy="123" rx="22" ry="5.5" stroke="#ef4444" stroke-width="2" fill="rgba(239, 68, 68, 0.18)" filter="url(#neonRedGlow)"/>
-                <ellipse cx="60" cy="123" rx="11" ry="2.8" fill="#ff3b3b" filter="url(#neonRedGlow)"/>
+                    <ellipse class="bot-thruster-ring" cx="60" cy="123" rx="22" ry="5.5" stroke="#ef4444" stroke-width="2" fill="rgba(239, 68, 68, 0.18)" filter="url(#neonRedGlow)"/>
+                    <ellipse cx="60" cy="123" rx="11" ry="2.8" fill="#ff3b3b" filter="url(#neonRedGlow)"/>
+                    <path d="M39 79 C39 74, 81 74, 81 79 L76 108 C75 113, 45 113, 44 108 Z" fill="url(#botArmorGrad)" stroke="#ef4444" stroke-width="2" filter="url(#neonRedGlow)"/>
+                    <circle id="bot-core-reactor" cx="60" cy="94" r="6.5" fill="#ef4444" stroke="#fca5a5" stroke-width="1.5" filter="url(#neonRedGlow)"/>
+                    <rect id="bot-arm-left" x="23" y="81" width="9" height="22" rx="4.5" fill="#141419" stroke="#ef4444" stroke-width="1.8" filter="url(#neonRedGlow)"/>
+                    <rect id="bot-arm-right" x="88" y="81" width="9" height="22" rx="4.5" fill="#141419" stroke="#ef4444" stroke-width="1.8" filter="url(#neonRedGlow)"/>
 
-                <!-- Torso Compacto com Núcleo Reator Neon -->
-                <path d="M39 79 C39 74, 81 74, 81 79 L76 108 C75 113, 45 113, 44 108 Z" fill="url(#botArmorGrad)" stroke="#ef4444" stroke-width="2" filter="url(#neonRedGlow)"/>
-                <circle id="bot-core-reactor" cx="60" cy="94" r="6.5" fill="#ef4444" stroke="#fca5a5" stroke-width="1.5" filter="url(#neonRedGlow)"/>
+                    <g id="bot-head-group">
+                        <line x1="60" y1="24" x2="60" y2="11" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round" filter="url(#neonRedGlow)"/>
+                        <circle id="bot-antenna-tip" cx="60" cy="9" r="4" fill="#ff3b3b" stroke="#fecaca" stroke-width="1.2" filter="url(#neonRedGlow)"/>
+                        <rect x="20" y="44" width="7" height="22" rx="3.5" fill="#18181b" stroke="#ef4444" stroke-width="1.8" filter="url(#neonRedGlow)"/>
+                        <rect x="93" y="44" width="7" height="22" rx="3.5" fill="#18181b" stroke="#ef4444" stroke-width="1.8" filter="url(#neonRedGlow)"/>
+                        <rect x="27" y="24" width="66" height="52" rx="18" fill="url(#botArmorGrad)" stroke="#ef4444" stroke-width="2.3" filter="url(#neonRedGlow)"/>
+                        <rect x="34" y="37" width="52" height="30" rx="11" fill="url(#visorGrad)" stroke="#991b1b" stroke-width="1.4"/>
+                        <line class="bot-visor-scan" x1="38" y1="50" x2="82" y2="50" stroke="#ef4444" stroke-width="1" stroke-dasharray="3 2"/>
 
-                <!-- Braços Flutuantes Laterais -->
-                <rect id="bot-arm-left" x="23" y="81" width="9" height="22" rx="4.5" fill="#141419" stroke="#ef4444" stroke-width="1.8" filter="url(#neonRedGlow)"/>
-                <rect id="bot-arm-right" x="88" y="81" width="9" height="22" rx="4.5" fill="#141419" stroke="#ef4444" stroke-width="1.8" filter="url(#neonRedGlow)"/>
+                        <g id="bot-eyes-track">
+                            <g id="bot-eyes-group" class="bot-eyes-blink">
+                                <rect id="bot-eye-left" x="42" y="47" width="11" height="11" rx="4" fill="#ff2a2a" filter="url(#neonRedGlow)"/>
+                                <circle id="bot-pupil-left" cx="47.5" cy="52.5" r="2.4" fill="#ffffff"/>
+                                <path id="bot-happy-left" d="M42 54 Q47.5 46 53 54" stroke="#ff2a2a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="0" filter="url(#neonRedGlow)"/>
 
-                <!-- Cabeça Fixa com Olhos Neon Seguidores de Cursor -->
-                <g id="bot-head-group">
-                    <!-- Antena Central Neon -->
-                    <line x1="60" y1="24" x2="60" y2="11" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round" filter="url(#neonRedGlow)"/>
-                    <circle id="bot-antenna-tip" cx="60" cy="9" r="4" fill="#ff3b3b" stroke="#fecaca" stroke-width="1.2" filter="url(#neonRedGlow)"/>
-
-                    <!-- Orelhas / Sensores Laterais -->
-                    <rect x="20" y="44" width="7" height="22" rx="3.5" fill="#18181b" stroke="#ef4444" stroke-width="1.8" filter="url(#neonRedGlow)"/>
-                    <rect x="93" y="44" width="7" height="22" rx="3.5" fill="#18181b" stroke="#ef4444" stroke-width="1.8" filter="url(#neonRedGlow)"/>
-
-                    <!-- Capacete Principal -->
-                    <rect x="27" y="24" width="66" height="52" rx="18" fill="url(#botArmorGrad)" stroke="#ef4444" stroke-width="2.3" filter="url(#neonRedGlow)"/>
-
-                    <!-- Visor Digital Escuro -->
-                    <rect x="34" y="37" width="52" height="30" rx="11" fill="url(#visorGrad)" stroke="#991b1b" stroke-width="1.4"/>
-
-                    <!-- Linha de Scan do Visor -->
-                    <line class="bot-visor-scan" x1="38" y1="50" x2="82" y2="50" stroke="#ef4444" stroke-width="1" stroke-dasharray="3 2"/>
-
-                    <!-- Olhos Neon que Acompanham o Ponteiro -->
-                    <g id="bot-eyes-track">
-                        <g id="bot-eyes-group" class="bot-eyes-blink">
-                            <rect id="bot-eye-left" x="42" y="47" width="11" height="11" rx="4" fill="#ff2a2a" filter="url(#neonRedGlow)"/>
-                            <circle id="bot-pupil-left" cx="47.5" cy="52.5" r="2.4" fill="#ffffff"/>
-                            <path id="bot-happy-left" d="M42 54 Q47.5 46 53 54" stroke="#ff2a2a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="0" filter="url(#neonRedGlow)"/>
-
-                            <rect id="bot-eye-right" x="67" y="47" width="11" height="11" rx="4" fill="#ff2a2a" filter="url(#neonRedGlow)"/>
-                            <circle id="bot-pupil-right" cx="72.5" cy="52.5" r="2.4" fill="#ffffff"/>
-                            <path id="bot-happy-right" d="M67 54 Q72.5 46 78 54" stroke="#ff2a2a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="0" filter="url(#neonRedGlow)"/>
+                                <rect id="bot-eye-right" x="67" y="47" width="11" height="11" rx="4" fill="#ff2a2a" filter="url(#neonRedGlow)"/>
+                                <circle id="bot-pupil-right" cx="72.5" cy="52.5" r="2.4" fill="#ffffff"/>
+                                <path id="bot-happy-right" d="M67 54 Q72.5 46 78 54" stroke="#ff2a2a" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="0" filter="url(#neonRedGlow)"/>
+                            </g>
                         </g>
                     </g>
-                </g>
-            </svg>
+                </svg>
             </div>
         </div>
     </div>
 
     <script>
-        // Inicializar ícones Lucide
+        let extraFontsLoaded = false;
+        function ensureExtraFontsLoaded() {
+            if (extraFontsLoaded) return;
+            extraFontsLoaded = true;
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = 'https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Orbitron:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap';
+            document.head.appendChild(link);
+        }
+
         lucide.createIcons();
 
-        // === MOTOR DE EFEITOS SONOROS SINTETIZADOS + TRILHA AMBIENTE (WEB AUDIO API) ===
+        // === MOTOR DE EFEITOS SONOROS (WEB AUDIO API) ===
         const NexusAudio = (function initNexusAudio() {
             let ctx = null;
             let isMuted = false;
-            let bgmStarted = false;
-            let bgmTimer = null;
-
-            function startAmbientMusic() {
-                if (bgmStarted || isMuted) return;
-                bgmStarted = true;
-            }
 
             function ensureContext() {
                 if (isMuted) return null;
@@ -1543,9 +862,6 @@
                 if (ctx.state === 'suspended') {
                     ctx.resume().catch(() => {});
                 }
-                if (!bgmStarted) {
-                    startAmbientMusic();
-                }
                 return ctx;
             }
 
@@ -1553,16 +869,13 @@
                 const audio = ensureContext();
                 if (!audio) return;
                 const now = audio.currentTime;
-
                 const osc = audio.createOscillator();
                 const gain = audio.createGain();
                 osc.type = 'sawtooth';
                 osc.frequency.setValueAtTime(1180, now);
                 osc.frequency.exponentialRampToValueAtTime(210, now + 0.065);
-
                 gain.gain.setValueAtTime(0.18, now);
                 gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
-
                 osc.connect(gain);
                 gain.connect(audio.destination);
                 osc.start(now);
@@ -1573,17 +886,14 @@
                 const audio = ensureContext();
                 if (!audio) return;
                 const now = audio.currentTime;
-
                 const osc = audio.createOscillator();
                 const gain = audio.createGain();
                 osc.type = 'triangle';
                 const baseFreq = 310 + progressRatio * 240;
                 osc.frequency.setValueAtTime(baseFreq, now);
                 osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.12, now + 0.055);
-
                 gain.gain.setValueAtTime(0.095, now);
                 gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
-
                 osc.connect(gain);
                 gain.connect(audio.destination);
                 osc.start(now);
@@ -1594,19 +904,15 @@
                 const audio = ensureContext();
                 if (!audio) return;
                 const now = audio.currentTime;
-
-                const notes = [587.33, 880.0];
-                notes.forEach((freq, idx) => {
+                [587.33, 880.0].forEach((freq, idx) => {
                     const osc = audio.createOscillator();
                     const gain = audio.createGain();
                     osc.type = 'sine';
                     const start = now + idx * 0.085;
                     osc.frequency.setValueAtTime(freq, start);
-
                     gain.gain.setValueAtTime(0.001, start);
                     gain.gain.linearRampToValueAtTime(0.24, start + 0.015);
                     gain.gain.exponentialRampToValueAtTime(0.001, start + 0.28);
-
                     osc.connect(gain);
                     gain.connect(audio.destination);
                     osc.start(start);
@@ -1619,28 +925,6 @@
                 if (!audio) return;
                 const now = audio.currentTime;
                 const duration = 0.58;
-
-                const bufferSize = Math.floor(audio.sampleRate * duration);
-                const noiseBuffer = audio.createBuffer(1, bufferSize, audio.sampleRate);
-                const data = noiseBuffer.getChannelData(0);
-                for (let i = 0; i < bufferSize; i++) {
-                    data[i] = Math.random() * 2 - 1;
-                }
-
-                const noise = audio.createBufferSource();
-                noise.buffer = noiseBuffer;
-
-                const filter = audio.createBiquadFilter();
-                filter.type = 'bandpass';
-                filter.frequency.setValueAtTime(240, now);
-                filter.frequency.exponentialRampToValueAtTime(1450, now + duration);
-                filter.Q.value = 1.6;
-
-                const noiseGain = audio.createGain();
-                noiseGain.gain.setValueAtTime(0.02, now);
-                noiseGain.gain.linearRampToValueAtTime(0.22, now + 0.14);
-                noiseGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
                 const thrustOsc = audio.createOscillator();
                 const thrustGain = audio.createGain();
                 thrustOsc.type = 'triangle';
@@ -1648,16 +932,8 @@
                 thrustOsc.frequency.exponentialRampToValueAtTime(420, now + duration);
                 thrustGain.gain.setValueAtTime(0.13, now);
                 thrustGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-                noise.connect(filter);
-                filter.connect(noiseGain);
-                noiseGain.connect(audio.destination);
-
                 thrustOsc.connect(thrustGain);
                 thrustGain.connect(audio.destination);
-
-                noise.start(now);
-                noise.stop(now + duration);
                 thrustOsc.start(now);
                 thrustOsc.stop(now + duration);
             }
@@ -1666,52 +942,31 @@
                 const audio = ensureContext();
                 if (!audio) return;
                 const now = audio.currentTime;
-
                 const osc1 = audio.createOscillator();
                 const gain1 = audio.createGain();
                 osc1.type = 'square';
                 osc1.frequency.setValueAtTime(160, now);
                 osc1.frequency.linearRampToValueAtTime(290, now + 0.055);
-                osc1.frequency.linearRampToValueAtTime(190, now + 0.11);
                 gain1.gain.setValueAtTime(0.14, now);
                 gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
-
-                const osc2 = audio.createOscillator();
-                const gain2 = audio.createGain();
-                osc2.type = 'triangle';
-                osc2.frequency.setValueAtTime(520, now + 0.03);
-                osc2.frequency.exponentialRampToValueAtTime(760, now + 0.1);
-                gain2.gain.setValueAtTime(0.11, now + 0.03);
-                gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-
                 osc1.connect(gain1);
                 gain1.connect(audio.destination);
-                osc2.connect(gain2);
-                gain2.connect(audio.destination);
-
                 osc1.start(now);
                 osc1.stop(now + 0.135);
-                osc2.start(now + 0.03);
-                osc2.stop(now + 0.125);
             }
 
             function playBotVoiceBeep(charIndex = 0) {
                 const audio = ensureContext();
                 if (!audio) return;
                 const now = audio.currentTime;
-
                 const scale = [620, 680, 740, 660, 790, 710];
                 const freq = scale[(charIndex + Math.floor(Math.random() * 2)) % scale.length];
-
                 const osc = audio.createOscillator();
                 const gain = audio.createGain();
                 osc.type = 'sine';
                 osc.frequency.setValueAtTime(freq, now);
-                osc.frequency.exponentialRampToValueAtTime(freq * 1.06, now + 0.038);
-
                 gain.gain.setValueAtTime(0.085, now);
                 gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
-
                 osc.connect(gain);
                 gain.connect(audio.destination);
                 osc.start(now);
@@ -1730,9 +985,7 @@
                         : (currentLang === 'en' ? 'Sound enabled' : 'Som ativado');
                     lucide.createIcons();
                 }
-                if (!isMuted) {
-                    playButtonZap();
-                }
+                if (!isMuted) playButtonZap();
             }
 
             return {
@@ -1746,14 +999,13 @@
             };
         })();
 
-        // Aplica o som curto de zap em todos os cliques de botões da interface
         document.addEventListener('click', (e) => {
             const btn = e.target.closest('button');
             if (!btn || btn.disabled || btn.id === 'sound-toggle-btn') return;
             NexusAudio.playButtonZap();
         }, true);
 
-        // === SISTEMA DE IDIOMAS (PT-BR / EN-US) ===
+        // === SISTEMA DE IDIOMAS ===
         let currentLang = 'pt';
 
         const I18N = {
@@ -1763,7 +1015,7 @@
                 hero_badge: 'Inferência Ultra-Rápida via Groq LPU™',
                 hero_title_1: 'Compatibilidade Exata &',
                 hero_title_2: 'Hardware Sob Medida',
-                hero_subtitle_html: 'Informe uma peça que você já possui (ex: <span class="text-zinc-200 font-medium">RAM DDR3</span>) ou o software/modelo de IA que deseja rodar (ex: <span class="text-zinc-200 font-medium">Gemma 4</span>). Nossa IA cruza compatibilidades, estima preços e separa as melhores opções de desempenho e custo-benefício.',
+                hero_subtitle_html: 'Seu hub de inteligência para <span class="text-zinc-200 font-medium">compatibilidade de hardware</span>, <span class="text-zinc-200 font-medium">suporte técnico</span>, <span class="text-zinc-200 font-medium">curiosidades da história da computação</span> e <span class="text-zinc-200 font-medium">fatos de TI em geral</span>. Cruze peças e ferramentas (ex: <span class="text-zinc-200 font-medium">RAM DDR3</span> ou <span class="text-zinc-200 font-medium">Gemma 4</span>), compare preços ou explore marcos da tecnologia.',
                 scenarios_title: 'Cenários Rápidos para Testar',
                 scenarios_desc: 'Clique em um cenário para enviar diretamente para a IA analisar:',
                 scen_1_tag: 'ANÁLISE DE HARDWARE',
@@ -1842,25 +1094,8 @@
                     "JEDEC Standard: Ativar o modo Dual-Channel dobra a largura de banda efetiva da memória RAM (de 64-bit para 128-bit).",
                     "PCI-SIG: Cada nova geração do barramento PCI Express (3.0 -> 4.0 -> 5.0) dobra a taxa de transferência por pista (lane).",
                     "IBM Research: Memórias cache L1 ficam dentro de cada núcleo da CPU e respondem em cerca de 1 nanosegundo.",
-                    "CERN History: O primeiro servidor web da história rodou em um computador NeXTcube de Tim Berners-Lee em 1990.",
-                    "Intel / Gordon Moore: A Lei de Moore observou em 1965 que o número de transistores em um chip dobrava a cada 18–24 meses.",
-                    "Bell Labs: A linguagem C e o sistema Unix foram criados no início dos anos 1970 por Dennis Ritchie e Ken Thompson.",
-                    "Linux Foundation: Mais de 96% dos 1 milhão de principais servidores da internet e 100% dos supercomputadores TOP500 rodam Linux.",
-                    "TechPowerUp: A VRAM da placa de vídeo armazena texturas e tensores de IA; se estourar, o sistema usa RAM via PCIe e perde desempenho.",
-                    "NVIDIA Architecture: Enquanto uma CPU possui dezenas de núcleos otimizados para tarefas sequenciais, uma GPU tem milhares de núcleos CUDA para cálculo paralelo.",
-                    "NVMe Protocol: SSDs NVMe se comunicam diretamente com a CPU via pistas PCIe, eliminando o gargalo de 600 MB/s da antiga interface SATA III.",
-                    "Dica de Montagem: Nunca reutilize cabos modulares de uma fonte de alimentação em outra marca — a pinagem interna pode queimar seus HDs e GPUs!",
-                    "Thermal Physics: A pasta térmica serve apenas para preencher micro-imperfeições entre o IHS do processador e a base do cooler; excesso atrapalha.",
-                    "ECC Memory: Memórias ECC detectam e corrigem bit-flips espontâneos causados até por radiação cósmica em servidores críticos.",
-                    "Groq LPU™: Diferente de GPUs tradicionais, a LPU (Language Processing Unit) usa memória SRAM on-chip determinística para gerar centenas de tokens por segundo.",
-                    "Bletchley Park: Durante a Segunda Guerra, o computador Colossus ajudou a decifrar códigos Lorenz anos antes do ENIAC ser anunciado.",
-                    "Ada Lovelace (1843): Escreveu o primeiro algoritmo destinado a ser processado por uma máquina analítica, tornando-se a primeira programadora da história.",
-                    "VRM & Overclock: Os módulos reguladores de tensão (VRMs) da placa-mãe convertem os 12V da fonte em ~1.1V ultra-estáveis para alimentar a CPU.",
-                    "Resolução & Gargalo: Em 1080p competitivo o processador trabalha mais; em 4K Ultra quase toda a carga recai sobre a placa de vídeo (GPU).",
-                    "Curva de Ventoinhas: Manter pressão positiva no gabinete (mais ar entrando filtrado do que saindo) reduz drasticamente o acúmulo de poeira interna.",
-                    "Quantização de IA: Rodar um modelo LLM em 4-bit (Q4_K_M) reduz o consumo de VRAM em quase 70% preservando mais de 97% da qualidade lógica.",
-                    "USB-C & Thunderbolt: Nem todo cabo USB-C suporta vídeo DisplayPort Alt-Mode ou 40 Gbps — verifique sempre a certificação do controlador.",
-                    "BIOS / UEFI: Atualizar o microcode AGESA (AMD) ou Intel ME corrige vulnerabilidades de silício e libera suporte a novas gerações de processadores."
+                    "Groq LPU™: Diferente de GPUs tradicionais, a LPU usa memória SRAM on-chip determinística para gerar centenas de tokens por segundo.",
+                    "Quantização de IA: Rodar um modelo LLM em 4-bit (Q4_K_M) reduz o consumo de VRAM em quase 70% preservando mais de 97% da qualidade lógica."
                 ]
             },
             en: {
@@ -1869,7 +1104,7 @@
                 hero_badge: 'Ultra-Fast Inference via Groq LPU™',
                 hero_title_1: 'Exact Compatibility &',
                 hero_title_2: 'Tailored Hardware',
-                hero_subtitle_html: 'Enter a part you already own (e.g., <span class="text-zinc-200 font-medium">DDR3 RAM</span>) or the software/AI model you want to run (e.g., <span class="text-zinc-200 font-medium">Gemma 4</span>). Our AI cross-checks compatibility, estimates prices, and separates the best performance and cost-benefit options.',
+                hero_subtitle_html: 'Your intelligence hub for <span class="text-zinc-200 font-medium">hardware compatibility</span>, <span class="text-zinc-200 font-medium">IT support</span>, <span class="text-zinc-200 font-medium">computing history trivia</span>, and <span class="text-zinc-200 font-medium">general IT facts</span>. Cross-check parts and tools (e.g., <span class="text-zinc-200 font-medium">DDR3 RAM</span> or <span class="text-zinc-200 font-medium">Gemma 4</span>), compare prices, or explore tech milestones.',
                 scenarios_title: 'Quick Scenarios to Test',
                 scenarios_desc: 'Click a scenario to send it directly to the AI for analysis:',
                 scen_1_tag: 'HARDWARE ANALYSIS',
@@ -1948,25 +1183,8 @@
                     "JEDEC Standard: Enabling Dual-Channel mode doubles effective RAM bandwidth (from 64-bit to 128-bit).",
                     "PCI-SIG: Each new PCI Express generation (3.0 -> 4.0 -> 5.0) doubles the transfer rate per lane.",
                     "IBM Research: L1 cache memory sits inside each CPU core and responds in roughly 1 nanosecond.",
-                    "CERN History: The world's first web server ran on Tim Berners-Lee's NeXTcube computer in 1990.",
-                    "Intel / Gordon Moore: Moore's Law observed in 1965 that transistor counts on a microchip doubled every 18–24 months.",
-                    "Bell Labs: The C programming language and Unix OS were created in the early 1970s by Dennis Ritchie and Ken Thompson.",
-                    "Linux Foundation: Over 96% of the world's top 1 million web servers and 100% of TOP500 supercomputers run Linux.",
-                    "TechPowerUp: GPU VRAM stores textures and AI tensors; if exceeded, the system spills into system RAM over PCIe and slows down.",
-                    "NVIDIA Architecture: While a CPU has dozens of cores tuned for sequential tasks, a GPU packs thousands of CUDA cores for parallel math.",
-                    "NVMe Protocol: NVMe SSDs talk directly to the CPU over PCIe lanes, bypassing the legacy 600 MB/s SATA III bottleneck.",
-                    "PC Building Tip: Never mix modular PSU cables across different brands—pinouts vary and can instantly fry drives or GPUs!",
-                    "Thermal Physics: Thermal paste only fills microscopic gaps between the CPU IHS and cooler coldplate; too much hurts heat transfer.",
-                    "ECC Memory: Error-Correcting Code RAM detects and fixes spontaneous bit-flips caused even by cosmic rays in mission-critical servers.",
-                    "Groq LPU™: Unlike traditional GPUs, Groq's Language Processing Unit uses deterministic on-chip SRAM to stream hundreds of tokens per second.",
-                    "Bletchley Park: During WWII, the Colossus computer helped break Lorenz ciphers years before ENIAC was unveiled.",
-                    "Ada Lovelace (1843): Wrote the first algorithm intended to be processed by an analytical engine, becoming history's first programmer.",
-                    "VRM & Overclocking: Motherboard VRMs step down 12V PSU rails into ultra-clean ~1.1V power for high-speed CPU cores.",
-                    "Resolution & Bottlenecks: Competitive 1080p pushes the CPU harder, whereas 4K Ultra shifts nearly all workload onto the GPU.",
-                    "Airflow Tip: Maintaining positive case pressure (more filtered intake than exhaust) dramatically cuts down internal dust buildup.",
-                    "AI Quantization: Running an LLM in 4-bit (Q4_K_M) slashes VRAM usage by nearly 70% while retaining over 97% reasoning quality.",
-                    "USB-C & Thunderbolt: Not every USB-C cable carries DisplayPort Alt-Mode or 40 Gbps data—always verify controller specs.",
-                    "BIOS / UEFI: Updating AMD AGESA or Intel ME microcode patches silicon vulnerabilities and unlocks newer CPU generations."
+                    "Groq LPU™: Unlike traditional GPUs, Groq's LPU uses deterministic on-chip SRAM to stream hundreds of tokens per second.",
+                    "AI Quantization: Running an LLM in 4-bit (Q4_K_M) slashes VRAM usage by nearly 70% while retaining over 97% reasoning quality."
                 ]
             }
         };
@@ -2011,25 +1229,11 @@
             const userInput = document.getElementById('user-input');
             if (userInput) userInput.placeholder = t('input_placeholder');
 
-            if (typeof updateQuotaUI === 'function') {
-                updateQuotaUI(lastQuotaInfo);
-            }
-
-            if (typeof syncAccountTexts === 'function') {
-                syncAccountTexts();
-            }
-
-            if (typeof NexusBot !== 'undefined' && NexusBot.syncLanguage) {
-                NexusBot.syncLanguage();
-            }
-
-            if (typeof renderChatHistory === 'function') {
-                renderChatHistory();
-            }
-
-            if (!skipPersist && typeof persistActiveAccountState === 'function') {
-                persistActiveAccountState();
-            }
+            if (typeof updateQuotaUI === 'function') updateQuotaUI(lastQuotaInfo);
+            if (typeof syncAccountTexts === 'function') syncAccountTexts();
+            if (typeof NexusBot !== 'undefined' && NexusBot.syncLanguage) NexusBot.syncLanguage();
+            if (typeof renderChatHistory === 'function') renderChatHistory();
+            if (!skipPersist && typeof persistActiveAccountState === 'function') persistActiveAccountState();
         }
 
         function triggerScenario(num) {
@@ -2037,7 +1241,7 @@
             usePrompt(t(promptKey), num);
         }
 
-        // === CONTADOR DE CRÉDITOS / TOKENS RESTANTES DA IA ===
+        // === CONTADOR DE CRÉDITOS / TOKENS ===
         let lastQuotaInfo = {
             remaining_tokens: null,
             limit_tokens: null,
@@ -2078,7 +1282,7 @@
                         ? `${formatCompactNumber(remTok)} / ${formatCompactNumber(limTok)}`
                         : formatCompactNumber(remTok);
                 } else if (lastQuotaInfo.mode === 'offline') {
-                    valEl.textContent = currentLang === 'en' ? 'Demo' : 'Demo';
+                    valEl.textContent = 'Demo';
                 } else {
                     valEl.textContent = '--';
                 }
@@ -2100,12 +1304,6 @@
                 } else {
                     badgeEl.className = 'flex items-center gap-1.5 text-[11px] font-mono px-2.5 sm:px-3 py-1.5 rounded-full bg-zinc-950 border border-zinc-800 hover:border-red-500/60 text-zinc-200 transition-all cursor-pointer';
                 }
-                const resetHint = resetTok
-                    ? (currentLang === 'en' ? ` | Resets in: ${resetTok}` : ` | Recarrega em: ${resetTok}`)
-                    : '';
-                badgeEl.title = currentLang === 'en'
-                    ? `Remaining AI Tokens: ${remTok ?? '--'} | Remaining Requests: ${remReq ?? '--'}${resetHint} | Last prompt cost: ${usedTok} tokens (click to refresh)`
-                    : `Tokens restantes da IA: ${remTok ?? '--'} | Requisições restantes: ${remReq ?? '--'}${resetHint} | Última resposta: ${usedTok} tokens (clique para atualizar)`;
             }
 
             if (termTelEl) {
@@ -2143,19 +1341,20 @@
             }
         }
 
-        // === MENU DE OPÇÕES: MODO ESCURO, MODO CLARO, COR PRINCIPAL E FONTES ===
+        // === MENU DE OPÇÕES ===
         let currentThemeMode = 'dark';
-        let currentAccentColor = 'default'; // 'default' ou '#rrggbb'
+        let currentAccentColor = 'default';
         let currentSiteFont = "'Inter', sans-serif";
         let currentUserFont = "'Inter', sans-serif";
         let currentBotFont = "'Inter', sans-serif";
 
         function hexToRgbTuple(hex) {
             const clean = hex.replace('#', '');
-            const r = parseInt(clean.substring(0, 2), 16) || 239;
-            const g = parseInt(clean.substring(2, 4), 16) || 68;
-            const b = parseInt(clean.substring(4, 6), 16) || 68;
-            return { r, g, b };
+            return {
+                r: parseInt(clean.substring(0, 2), 16) || 239,
+                g: parseInt(clean.substring(2, 4), 16) || 68,
+                b: parseInt(clean.substring(4, 6), 16) || 68
+            };
         }
 
         function shadeHexColor(hex, factor) {
@@ -2168,19 +1367,8 @@
         }
 
         function getActiveAccentRgb() {
-            if (currentAccentColor !== 'default') {
-                return hexToRgbTuple(currentAccentColor);
-            }
-            return currentThemeMode === 'light'
-                ? { r: 6, g: 182, b: 212 }
-                : { r: 255, g: 42, b: 42 };
-        }
-
-        function getActiveAccentHex() {
-            if (currentAccentColor !== 'default') {
-                return currentAccentColor;
-            }
-            return currentThemeMode === 'light' ? '#38bdf8' : '#ef4444';
+            if (currentAccentColor !== 'default') return hexToRgbTuple(currentAccentColor);
+            return currentThemeMode === 'light' ? { r: 6, g: 182, b: 212 } : { r: 255, g: 42, b: 42 };
         }
 
         function setAccentColor(colorVal, skipPersist = false) {
@@ -2200,54 +1388,43 @@
                 htmlEl.style.setProperty('--accent-rgb', `${r}, ${g}, ${b}`);
                 htmlEl.style.setProperty('--accent-light', shadeHexColor(colorVal, 0.35));
                 htmlEl.style.setProperty('--accent-dark', shadeHexColor(colorVal, -0.25));
-                const picker = document.getElementById('custom-accent-picker');
-                if (picker && picker.value.toLowerCase() !== colorVal.toLowerCase()) {
-                    picker.value = colorVal;
-                }
             }
-            if (typeof NexusBot !== 'undefined' && NexusBot.syncTheme) {
-                NexusBot.syncTheme();
-            }
-            if (!skipPersist && typeof persistActiveAccountState === 'function') {
-                persistActiveAccountState();
-            }
+            if (typeof NexusBot !== 'undefined' && NexusBot.syncTheme) NexusBot.syncTheme();
+            if (!skipPersist && typeof persistActiveAccountState === 'function') persistActiveAccountState();
         }
 
         function setSiteFont(fontFamily, skipPersist = false) {
             currentSiteFont = fontFamily || "'Inter', sans-serif";
+            if (currentSiteFont !== "'Inter', sans-serif") ensureExtraFontsLoaded();
             document.documentElement.style.setProperty('--site-font-family', currentSiteFont);
             const sel = document.getElementById('site-font-select');
             if (sel && sel.value !== currentSiteFont) sel.value = currentSiteFont;
-            if (!skipPersist && typeof persistActiveAccountState === 'function') {
-                persistActiveAccountState();
-            }
+            if (!skipPersist && typeof persistActiveAccountState === 'function') persistActiveAccountState();
         }
 
         function setUserFont(fontFamily, skipPersist = false) {
             currentUserFont = fontFamily || "'Inter', sans-serif";
+            if (currentUserFont !== "'Inter', sans-serif") ensureExtraFontsLoaded();
             document.documentElement.style.setProperty('--user-font-family', currentUserFont);
             const sel = document.getElementById('user-font-select');
             if (sel && sel.value !== currentUserFont) sel.value = currentUserFont;
-            if (!skipPersist && typeof persistActiveAccountState === 'function') {
-                persistActiveAccountState();
-            }
+            if (!skipPersist && typeof persistActiveAccountState === 'function') persistActiveAccountState();
         }
 
         function setBotFont(fontFamily, skipPersist = false) {
             currentBotFont = fontFamily || "'Inter', sans-serif";
+            if (currentBotFont !== "'Inter', sans-serif") ensureExtraFontsLoaded();
             document.documentElement.style.setProperty('--bot-font-family', currentBotFont);
             const sel = document.getElementById('bot-font-select');
             if (sel && sel.value !== currentBotFont) sel.value = currentBotFont;
-            if (!skipPersist && typeof persistActiveAccountState === 'function') {
-                persistActiveAccountState();
-            }
+            if (!skipPersist && typeof persistActiveAccountState === 'function') persistActiveAccountState();
         }
 
         function toggleOptionsMenu(e) {
             if (e) e.stopPropagation();
+            ensureExtraFontsLoaded();
             const dropdown = document.getElementById('options-dropdown');
-            if (!dropdown) return;
-            dropdown.classList.toggle('hidden');
+            if (dropdown) dropdown.classList.toggle('hidden');
         }
 
         function closeOptionsMenu() {
@@ -2257,9 +1434,7 @@
 
         document.addEventListener('click', (e) => {
             const wrapper = document.getElementById('options-menu-wrapper');
-            if (wrapper && !wrapper.contains(e.target)) {
-                closeOptionsMenu();
-            }
+            if (wrapper && !wrapper.contains(e.target)) closeOptionsMenu();
         });
 
         function setThemeMode(mode, skipPersist = false) {
@@ -2283,35 +1458,26 @@
                     btnLight.className = 'inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg border border-transparent text-zinc-400 hover:text-white text-xs font-mono transition-all cursor-pointer';
                 }
             }
-
-            if (typeof NexusBot !== 'undefined' && NexusBot.syncTheme) {
-                NexusBot.syncTheme();
-            }
-            if (!skipPersist && typeof persistActiveAccountState === 'function') {
-                persistActiveAccountState();
-            }
+            if (typeof NexusBot !== 'undefined' && NexusBot.syncTheme) NexusBot.syncTheme();
+            if (!skipPersist && typeof persistActiveAccountState === 'function') persistActiveAccountState();
         }
 
-        // === SISTEMA DE CONTAS LOCAIS (CRIAR, LOGAR, SAIR, EXCLUIR E SALVAMENTO AUTOMÁTICO) ===
+        // === SISTEMA DE CONTAS LOCAIS ===
         const ACCOUNTS_STORAGE_KEY = 'nexus_rig_accounts_v1';
         const ACTIVE_SESSION_KEY = 'nexus_rig_active_user_v1';
-        let authMode = 'login'; // 'login' | 'register'
+        let authMode = 'login';
         let activeUsername = null;
         let isRestoringAccount = false;
         let syncFeedbackTimer = null;
 
         function loadAccountsDB() {
-            try {
-                return JSON.parse(localStorage.getItem(ACCOUNTS_STORAGE_KEY) || '{}');
-            } catch (_) {
-                return {};
-            }
+            try { return JSON.parse(localStorage.getItem(ACCOUNTS_STORAGE_KEY) || '{}'); }
+            catch (_) { return {}; }
         }
 
         function saveAccountsDB(db) {
-            try {
-                localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(db));
-            } catch (_) {}
+            try { localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(db)); }
+            catch (_) {}
         }
 
         function pulseAccountSavedStatus() {
@@ -2332,11 +1498,9 @@
             if (!activeUsername || isRestoringAccount) return;
             const db = loadAccountsDB();
             if (!db[activeUsername]) return;
-
             const safeHistory = typeof chatHistory !== 'undefined' && Array.isArray(chatHistory)
                 ? JSON.parse(JSON.stringify(chatHistory))
                 : [];
-
             db[activeUsername] = {
                 ...db[activeUsername],
                 theme: currentThemeMode,
@@ -2366,7 +1530,6 @@
                 feedback.classList.add('hidden');
                 feedback.textContent = '';
             }
-
             if (tabLogin && tabReg) {
                 if (authMode === 'login') {
                     tabLogin.className = 'py-1 px-2 rounded-md bg-zinc-800 text-white font-semibold transition-all cursor-pointer';
@@ -2387,9 +1550,7 @@
                     if (userInput) userInput.placeholder = t('auth_user_placeholder');
                 }
             }
-            if (submitBtn) {
-                submitBtn.textContent = authMode === 'register' ? t('auth_btn_register') : t('auth_btn_login');
-            }
+            if (submitBtn) submitBtn.textContent = authMode === 'register' ? t('auth_btn_register') : t('auth_btn_login');
         }
 
         function showAuthFeedback(msg, isError = true) {
@@ -2407,19 +1568,11 @@
             const submitBtn = document.getElementById('auth-submit-btn');
             const pill = document.getElementById('account-status-pill');
 
-            if (userField) {
-                userField.placeholder = authMode === 'register'
-                    ? t('auth_user_placeholder')
-                    : t('auth_user_or_email_placeholder');
-            }
+            if (userField) userField.placeholder = authMode === 'register' ? t('auth_user_placeholder') : t('auth_user_or_email_placeholder');
             if (emailField) emailField.placeholder = t('auth_email_placeholder');
             if (passField) passField.placeholder = t('auth_pass_placeholder');
-            if (submitBtn) {
-                submitBtn.textContent = authMode === 'register' ? t('auth_btn_register') : t('auth_btn_login');
-            }
-            if (pill && !activeUsername) {
-                pill.textContent = t('account_guest_badge');
-            }
+            if (submitBtn) submitBtn.textContent = authMode === 'register' ? t('auth_btn_register') : t('auth_btn_login');
+            if (pill && !activeUsername) pill.textContent = t('account_guest_badge');
         }
 
         function updateAccountUI() {
@@ -2458,21 +1611,11 @@
             if (!accData) return;
             isRestoringAccount = true;
             try {
-                if (accData.theme) {
-                    setThemeMode(accData.theme, true);
-                }
-                if (accData.accent) {
-                    setAccentColor(accData.accent, true);
-                }
-                if (accData.siteFont) {
-                    setSiteFont(accData.siteFont, true);
-                }
-                if (accData.userFont) {
-                    setUserFont(accData.userFont, true);
-                }
-                if (accData.botFont) {
-                    setBotFont(accData.botFont, true);
-                }
+                if (accData.theme) setThemeMode(accData.theme, true);
+                if (accData.accent) setAccentColor(accData.accent, true);
+                if (accData.siteFont) setSiteFont(accData.siteFont, true);
+                if (accData.userFont) setUserFont(accData.userFont, true);
+                if (accData.botFont) setBotFont(accData.botFont, true);
                 if (Array.isArray(accData.chatHistory)) {
                     chatHistory = JSON.parse(JSON.stringify(accData.chatHistory));
                     chatClearedState = Boolean(accData.chatCleared) && chatHistory.length === 0;
@@ -2511,24 +1654,11 @@
             if (authMode === 'register') {
                 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
                 if (!rawEmail || !emailRegex.test(rawEmail)) {
-                    showAuthFeedback(currentLang === 'en'
-                        ? 'Please enter a valid email address.'
-                        : 'Insira um endereço de e-mail válido.');
+                    showAuthFeedback(currentLang === 'en' ? 'Please enter a valid email address.' : 'Insira um endereço de e-mail válido.');
                     return;
                 }
                 if (db[key]) {
-                    showAuthFeedback(currentLang === 'en'
-                        ? 'This username already exists. Try signing in.'
-                        : 'Este nome de usuário já existe. Tente entrar.');
-                    return;
-                }
-                const emailInUse = Object.values(db).some(
-                    (acc) => acc && acc.email && acc.email.toLowerCase() === rawEmail
-                );
-                if (emailInUse) {
-                    showAuthFeedback(currentLang === 'en'
-                        ? 'This email is already registered to another account.'
-                        : 'Este e-mail já está cadastrado em outra conta.');
+                    showAuthFeedback(currentLang === 'en' ? 'This username already exists. Try signing in.' : 'Este nome de usuário já existe. Tente entrar.');
                     return;
                 }
                 db[key] = {
@@ -2552,21 +1682,15 @@
                 passInput.value = '';
                 updateAccountUI();
                 if (typeof renderChatHistory === 'function') renderChatHistory();
-                showToast(currentLang === 'en'
-                    ? `Account "${rawUser}" created!`
-                    : `Conta "${rawUser}" criada com sucesso!`);
+                showToast(currentLang === 'en' ? `Account "${rawUser}" created!` : `Conta "${rawUser}" criada com sucesso!`);
             } else {
                 let matchedKey = db[key] ? key : null;
                 if (!matchedKey && rawUser.includes('@')) {
-                    matchedKey = Object.keys(db).find(
-                        (k) => db[k] && db[k].email && db[k].email.toLowerCase() === key
-                    ) || null;
+                    matchedKey = Object.keys(db).find((k) => db[k] && db[k].email && db[k].email.toLowerCase() === key) || null;
                 }
                 const account = matchedKey ? db[matchedKey] : null;
                 if (!account || account.password !== pass) {
-                    showAuthFeedback(currentLang === 'en'
-                        ? 'Invalid username/email or password.'
-                        : 'Usuário/e-mail ou senha incorretos.');
+                    showAuthFeedback(currentLang === 'en' ? 'Invalid username/email or password.' : 'Usuário/e-mail ou senha incorretos.');
                     return;
                 }
                 activeUsername = matchedKey;
@@ -2577,9 +1701,7 @@
                 updateAccountUI();
                 applyAccountPreferences(account);
                 if (typeof renderChatHistory === 'function') renderChatHistory();
-                showToast(currentLang === 'en'
-                    ? `Welcome back, ${account.displayName || rawUser}!`
-                    : `Bem-vindo de volta, ${account.displayName || rawUser}!`);
+                showToast(currentLang === 'en' ? `Welcome back, ${account.displayName || rawUser}!` : `Bem-vindo de volta, ${account.displayName || rawUser}!`);
             }
         }
 
@@ -2623,7 +1745,6 @@
             const deletedName = db[activeUsername]?.displayName || activeUsername;
             delete db[activeUsername];
             saveAccountsDB(db);
-
             activeUsername = null;
             localStorage.removeItem(ACTIVE_SESSION_KEY);
             resetPreferencesToDefault();
@@ -2637,7 +1758,6 @@
         const NexusBot = (function initNexusBotCompanion() {
             const container = document.getElementById('nexus-bot-companion');
             const bounceWrapper = document.getElementById('nexus-bot-bounce-wrapper');
-            const bodyWrapper = document.getElementById('nexus-bot-body-wrapper');
             const eyesTrack = document.getElementById('bot-eyes-track');
             const eyeLeft = document.getElementById('bot-eye-left');
             const eyeRight = document.getElementById('bot-eye-right');
@@ -2664,14 +1784,8 @@
             let speechTypingTimer = null;
 
             function typeSpeechText(text, charDelayMs = 30, holdAfterFinishMs = 15000) {
-                if (speechTypingTimer) {
-                    clearTimeout(speechTypingTimer);
-                    speechTypingTimer = null;
-                }
-                if (hideBubbleTimer) {
-                    clearTimeout(hideBubbleTimer);
-                    hideBubbleTimer = null;
-                }
+                if (speechTypingTimer) clearTimeout(speechTypingTimer);
+                if (hideBubbleTimer) clearTimeout(hideBubbleTimer);
                 if (!speechEl || !bubbleEl) return;
 
                 bubbleEl.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
@@ -2686,9 +1800,7 @@
                     if (idx < fullText.length) {
                         const ch = fullText[idx];
                         speechEl.textContent += ch;
-                        if (/[a-zA-Z0-9À-ÿ]/.test(ch) && idx % 2 === 0) {
-                            NexusAudio.playBotVoiceBeep(idx);
-                        }
+                        if (/[a-zA-Z0-9À-ÿ]/.test(ch) && idx % 2 === 0) NexusAudio.playBotVoiceBeep(idx);
                         idx++;
                         let nextDelay = charDelayMs;
                         if (ch === '.' || ch === '!' || ch === '?') nextDelay = charDelayMs * 4.5;
@@ -2703,7 +1815,6 @@
                         }, holdAfterFinishMs);
                     }
                 }
-
                 step();
             }
 
@@ -2728,16 +1839,11 @@
             function applySleepVisuals() {
                 const isLight = currentThemeMode === 'light';
                 const hasCustom = currentAccentColor !== 'default';
-                if (speechTypingTimer) {
-                    clearTimeout(speechTypingTimer);
-                    speechTypingTimer = null;
-                }
+                if (speechTypingTimer) clearTimeout(speechTypingTimer);
                 if (speechEl) speechEl.classList.remove('typing-cursor');
                 if (container) {
                     container.classList.add('bot-sleeping');
-                    container.title = currentLang === 'en'
-                        ? 'NEXUS-03 is sleeping — click to wake up'
-                        : 'NEXUS-03 em repouso — clique para acordar';
+                    container.title = currentLang === 'en' ? 'NEXUS-03 is sleeping — click to wake up' : 'NEXUS-03 em repouso — clique para acordar';
                 }
                 if (sleepZzzEl) sleepZzzEl.classList.remove('hidden');
                 if (bubbleEl) {
@@ -2746,21 +1852,9 @@
                 }
                 setHappyEyes(false);
                 if (eyesTrack) eyesTrack.setAttribute('transform', 'translate(0, 0)');
-                const sleepEyeColor = hasCustom
-                    ? shadeHexColor(currentAccentColor, -0.35)
-                    : (isLight ? '#0284c7' : '#991b1b');
-                if (eyeLeft) {
-                    eyeLeft.setAttribute('y', '52');
-                    eyeLeft.setAttribute('height', '3');
-                    eyeLeft.setAttribute('rx', '1.5');
-                    eyeLeft.setAttribute('fill', sleepEyeColor);
-                }
-                if (eyeRight) {
-                    eyeRight.setAttribute('y', '52');
-                    eyeRight.setAttribute('height', '3');
-                    eyeRight.setAttribute('rx', '1.5');
-                    eyeRight.setAttribute('fill', sleepEyeColor);
-                }
+                const sleepEyeColor = hasCustom ? shadeHexColor(currentAccentColor, -0.35) : (isLight ? '#0284c7' : '#991b1b');
+                if (eyeLeft) { eyeLeft.setAttribute('y', '52'); eyeLeft.setAttribute('height', '3'); eyeLeft.setAttribute('rx', '1.5'); eyeLeft.setAttribute('fill', sleepEyeColor); }
+                if (eyeRight) { eyeRight.setAttribute('y', '52'); eyeRight.setAttribute('height', '3'); eyeRight.setAttribute('rx', '1.5'); eyeRight.setAttribute('fill', sleepEyeColor); }
                 if (pupilLeft) pupilLeft.setAttribute('opacity', '0');
                 if (pupilRight) pupilRight.setAttribute('opacity', '0');
                 if (coreReactor) coreReactor.setAttribute('fill', hasCustom ? shadeHexColor(currentAccentColor, -0.45) : (isLight ? '#0369a1' : '#7f1d1d'));
@@ -2773,18 +1867,8 @@
                 const activeHex = hasCustom ? currentAccentColor : (isLight ? '#38bdf8' : '#ff2a2a');
                 const coreHex = hasCustom ? currentAccentColor : (isLight ? '#0ea5e9' : '#ef4444');
                 setHappyEyes(false);
-                if (eyeLeft) {
-                    eyeLeft.setAttribute('y', '47');
-                    eyeLeft.setAttribute('height', '11');
-                    eyeLeft.setAttribute('rx', '4');
-                    eyeLeft.setAttribute('fill', activeHex);
-                }
-                if (eyeRight) {
-                    eyeRight.setAttribute('y', '47');
-                    eyeRight.setAttribute('height', '11');
-                    eyeRight.setAttribute('rx', '4');
-                    eyeRight.setAttribute('fill', activeHex);
-                }
+                if (eyeLeft) { eyeLeft.setAttribute('y', '47'); eyeLeft.setAttribute('height', '11'); eyeLeft.setAttribute('rx', '4'); eyeLeft.setAttribute('fill', activeHex); }
+                if (eyeRight) { eyeRight.setAttribute('y', '47'); eyeRight.setAttribute('height', '11'); eyeRight.setAttribute('rx', '4'); eyeRight.setAttribute('fill', activeHex); }
                 if (pupilLeft) pupilLeft.setAttribute('opacity', '1');
                 if (pupilRight) pupilRight.setAttribute('opacity', '1');
                 if (coreReactor) coreReactor.setAttribute('fill', coreHex);
@@ -2807,69 +1891,25 @@
                 if (isWakingUp) return;
                 isWakingUp = true;
                 isSleeping = false;
-
                 if (container) {
                     container.classList.remove('bot-sleeping');
                     container.title = t('bot_title');
                 }
                 if (sleepZzzEl) sleepZzzEl.classList.add('hidden');
-
-                const isLight = currentThemeMode === 'light';
-                const hasCustom = currentAccentColor !== 'default';
-                const sleepyFrames = hasCustom ? [
-                    { y: '51', h: '5', fill: shadeHexColor(currentAccentColor, -0.25), core: shadeHexColor(currentAccentColor, -0.35), delay: 480 },
-                    { y: '49.5', h: '7.5', fill: currentAccentColor, core: shadeHexColor(currentAccentColor, -0.2), delay: 460 },
-                    { y: '51.5', h: '4', fill: shadeHexColor(currentAccentColor, -0.25), core: shadeHexColor(currentAccentColor, -0.35), delay: 420 },
-                    { y: '47', h: '11', fill: currentAccentColor, core: currentAccentColor, delay: 520 }
-                ] : (isLight ? [
-                    { y: '51', h: '5', fill: '#0284c7', core: '#0369a1', delay: 480 },
-                    { y: '49.5', h: '7.5', fill: '#0ea5e9', core: '#0284c7', delay: 460 },
-                    { y: '51.5', h: '4', fill: '#0284c7', core: '#0369a1', delay: 420 },
-                    { y: '47', h: '11', fill: '#38bdf8', core: '#0ea5e9', delay: 520 }
-                ] : [
-                    { y: '51', h: '5', fill: '#dc2626', core: '#b91c1c', delay: 480 },
-                    { y: '49.5', h: '7.5', fill: '#ef4444', core: '#dc2626', delay: 460 },
-                    { y: '51.5', h: '4', fill: '#dc2626', core: '#b91c1c', delay: 420 },
-                    { y: '47', h: '11', fill: '#ff2a2a', core: '#ef4444', delay: 520 }
-                ]);
-
-                for (const frame of sleepyFrames) {
-                    if (eyeLeft) {
-                        eyeLeft.setAttribute('y', frame.y);
-                        eyeLeft.setAttribute('height', frame.h);
-                        eyeLeft.setAttribute('rx', '3.5');
-                        eyeLeft.setAttribute('fill', frame.fill);
-                    }
-                    if (eyeRight) {
-                        eyeRight.setAttribute('y', frame.y);
-                        eyeRight.setAttribute('height', frame.h);
-                        eyeRight.setAttribute('rx', '3.5');
-                        eyeRight.setAttribute('fill', frame.fill);
-                    }
-                    if (coreReactor) coreReactor.setAttribute('fill', frame.core);
-                    if (antennaTip) antennaTip.setAttribute('fill', frame.fill);
-                    await new Promise(r => setTimeout(r, frame.delay));
-                }
+                setNormalOpenEyes();
 
                 isGreeting = true;
-                currentLook.x = 0;
-                currentLook.y = 0;
-                if (eyesTrack) eyesTrack.setAttribute('transform', 'translate(0, 0)');
                 setHappyEyes(true);
-
                 if (armRight) {
                     armRight.classList.remove('bot-arm-waving');
                     void armRight.offsetWidth;
                     armRight.classList.add('bot-arm-waving');
                 }
-
                 const greetMsg = activeUsername
                     ? (currentLang === 'en' ? `Hello, ${activeUsername}! 👋` : `Olá, ${activeUsername}! 👋`)
                     : (currentLang === 'en' ? 'Hello! 👋' : 'Olá! 👋');
                 typeSpeechText(greetMsg, 38, 4500);
-
-                await new Promise(r => setTimeout(r, 2200));
-
+                await new Promise(r => setTimeout(r, 2000));
                 if (armRight) armRight.classList.remove('bot-arm-waving');
                 setNormalOpenEyes();
                 isGreeting = false;
@@ -2880,51 +1920,23 @@
                 const factsList = I18N[currentLang].facts;
                 if (!factsList || factsList.length === 0) return t('bot_operational');
                 let idx;
-                do {
-                    idx = Math.floor(Math.random() * factsList.length);
-                } while (idx === currentFactIdx && factsList.length > 1);
+                do { idx = Math.floor(Math.random() * factsList.length); } while (idx === currentFactIdx && factsList.length > 1);
                 currentFactIdx = idx;
                 return factsList[idx];
             }
 
             applySleepVisuals();
 
-            window.addEventListener('mousedown', (e) => {
-                if (e.button !== 0) return;
-                if (container && container.contains(e.target)) return;
-
-                const ripple = document.createElement('div');
-                ripple.className = 'cursor-electric-spark';
-                ripple.style.left = `${e.clientX}px`;
-                ripple.style.top = `${e.clientY}px`;
-                const rot = Math.floor(Math.random() * 360);
-                ripple.innerHTML = `
-                    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" style="transform: rotate(${rot}deg);">
-                        <circle cx="22" cy="22" r="12" stroke="#ff3b3b" stroke-width="1.4" stroke-opacity="0.85"/>
-                        <path d="M22 10 L20 6 L23 4 L21 1" stroke="#fca5a5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M34 22 L38 20 L40 23 L43 21" stroke="#ff3b3b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M22 34 L24 38 L21 40 L23 43" stroke="#fca5a5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M10 22 L6 24 L4 21 L1 23" stroke="#ff3b3b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M30.5 13.5 L33.5 11.5 L34.5 9" stroke="#ff6b6b" stroke-width="1.1" stroke-linecap="round"/>
-                        <path d="M13.5 30.5 L10.5 32.5 L9.5 35" stroke="#ff6b6b" stroke-width="1.1" stroke-linecap="round"/>
-                    </svg>
-                `;
-                document.body.appendChild(ripple);
-                setTimeout(() => ripple.remove(), 460);
-            });
-
-            window.addEventListener('mousemove', (e) => {
-                targetMouse.x = e.clientX;
-                targetMouse.y = e.clientY;
-            });
-
-            window.addEventListener('touchmove', (e) => {
-                if (e.touches && e.touches.length > 0) {
-                    targetMouse.x = e.touches[0].clientX;
-                    targetMouse.y = e.touches[0].clientY;
-                }
-            }, { passive: true });
-
+            let cachedBotCenter = { x: window.innerWidth - 78, y: window.innerHeight - 85 };
+            function updateCachedBotCenter() {
+                if (!container) return;
+                const rect = container.getBoundingClientRect();
+                cachedBotCenter.x = rect.left + rect.width / 2;
+                cachedBotCenter.y = rect.top + rect.height * 0.45;
+            }
+            updateCachedBotCenter();
+            window.addEventListener('resize', updateCachedBotCenter, { passive: true });
+            window.addEventListener('mousemove', (e) => { targetMouse.x = e.clientX; targetMouse.y = e.clientY; }, { passive: true });
             window.addEventListener('scroll', () => {
                 const delta = window.scrollY - lastScrollY;
                 lastScrollY = window.scrollY;
@@ -2932,36 +1944,33 @@
             }, { passive: true });
 
             function animateCompanion() {
-                if (container && eyesTrack) {
+                if (!document.hidden && container && eyesTrack) {
                     if (!isSleeping && !isWakingUp && !isGreeting) {
-                        const rect = container.getBoundingClientRect();
-                        const botCenterX = rect.left + rect.width / 2;
-                        const botCenterY = rect.top + rect.height * 0.45;
-
-                        const dx = targetMouse.x - botCenterX;
-                        const dy = targetMouse.y - botCenterY;
+                        const dx = targetMouse.x - cachedBotCenter.x;
+                        const dy = targetMouse.y - cachedBotCenter.y;
                         const dist = Math.hypot(dx, dy) || 1;
                         const maxOffset = 4.2;
                         const factor = Math.min(1, dist / 260);
-
                         const goalX = (dx / dist) * maxOffset * factor;
                         const goalY = (dy / dist) * (maxOffset * 0.75) * factor;
 
-                        currentLook.x += (goalX - currentLook.x) * 0.14;
-                        currentLook.y += (goalY - currentLook.y) * 0.14;
-                        eyesTrack.setAttribute('transform', `translate(${currentLook.x.toFixed(2)}, ${currentLook.y.toFixed(2)})`);
-
-                        if (pupilLeft && pupilRight) {
-                            pupilLeft.setAttribute('cx', (47.5 + currentLook.x * 0.45).toFixed(2));
-                            pupilLeft.setAttribute('cy', (52.5 + currentLook.y * 0.45).toFixed(2));
-                            pupilRight.setAttribute('cx', (72.5 + currentLook.x * 0.45).toFixed(2));
-                            pupilRight.setAttribute('cy', (52.5 + currentLook.y * 0.45).toFixed(2));
+                        if (Math.abs(goalX - currentLook.x) > 0.02 || Math.abs(goalY - currentLook.y) > 0.02) {
+                            currentLook.x += (goalX - currentLook.x) * 0.14;
+                            currentLook.y += (goalY - currentLook.y) * 0.14;
+                            eyesTrack.setAttribute('transform', `translate(${currentLook.x.toFixed(2)}, ${currentLook.y.toFixed(2)})`);
+                            if (pupilLeft && pupilRight) {
+                                pupilLeft.setAttribute('cx', (47.5 + currentLook.x * 0.45).toFixed(2));
+                                pupilLeft.setAttribute('cy', (52.5 + currentLook.y * 0.45).toFixed(2));
+                                pupilRight.setAttribute('cx', (72.5 + currentLook.x * 0.45).toFixed(2));
+                                pupilRight.setAttribute('cy', (52.5 + currentLook.y * 0.45).toFixed(2));
+                            }
                         }
                     }
-
-                    scrollImpulse *= 0.88;
-                    currentLook.floatOffset += (scrollImpulse - currentLook.floatOffset) * 0.15;
-                    container.style.transform = `translateY(${currentLook.floatOffset.toFixed(2)}px)`;
+                    if (Math.abs(scrollImpulse) > 0.05 || Math.abs(currentLook.floatOffset) > 0.05) {
+                        scrollImpulse *= 0.88;
+                        currentLook.floatOffset += (scrollImpulse - currentLook.floatOffset) * 0.15;
+                        container.style.transform = `translate3d(0, ${currentLook.floatOffset.toFixed(2)}px, 0)`;
+                    }
                 }
                 requestAnimationFrame(animateCompanion);
             }
@@ -2973,7 +1982,6 @@
                         bounceWrapper.classList.remove('bot-click-anim');
                         void bounceWrapper.offsetWidth;
                         bounceWrapper.classList.add('bot-click-anim');
-
                         const ring = document.createElement('span');
                         ring.className = 'bot-pulse-ring';
                         bounceWrapper.appendChild(ring);
@@ -2983,16 +1991,13 @@
                 setMood(mood, customText) {
                     if (!container) return;
                     if (isSleeping || isWakingUp) wakeUpInstant();
-                    container.classList.remove('bot-thinking', 'bot-success');
                     if (mood === 'thinking') {
-                        container.classList.add('bot-thinking');
                         if (eyeLeft) eyeLeft.setAttribute('fill', '#facc15');
                         if (eyeRight) eyeRight.setAttribute('fill', '#facc15');
                         if (coreReactor) coreReactor.setAttribute('fill', '#facc15');
                         if (antennaTip) antennaTip.setAttribute('fill', '#facc15');
                         typeSpeechText(customText || t('bot_thinking'), 22, 15000);
                     } else if (mood === 'success') {
-                        container.classList.add('bot-success');
                         if (eyeLeft) eyeLeft.setAttribute('fill', '#10b981');
                         if (eyeRight) eyeRight.setAttribute('fill', '#10b981');
                         if (coreReactor) coreReactor.setAttribute('fill', '#10b981');
@@ -3012,15 +2017,11 @@
                     }
                 },
                 syncTheme() {
-                    if (isSleeping) {
-                        applySleepVisuals();
-                    } else if (!isWakingUp && !isGreeting) {
-                        setNormalOpenEyes();
-                    }
+                    if (isSleeping) applySleepVisuals();
+                    else if (!isWakingUp && !isGreeting) setNormalOpenEyes();
                 },
                 resetVisualColors() {
                     if (!container || isSleeping || isWakingUp) return;
-                    container.classList.remove('bot-thinking', 'bot-success');
                     setNormalOpenEyes();
                 },
                 handleUserClick() {
@@ -3035,28 +2036,172 @@
                 },
                 syncLanguage() {
                     if (isSleeping) {
-                        if (container) {
-                            container.title = currentLang === 'en'
-                                ? 'NEXUS-03 is sleeping — click to wake up'
-                                : 'NEXUS-03 em repouso — clique para acordar';
-                        }
+                        if (container) container.title = currentLang === 'en' ? 'NEXUS-03 is sleeping — click to wake up' : 'NEXUS-03 em repouso — clique para acordar';
                         return;
                     }
                     if (container) container.title = t('bot_title');
-                    if (isGreeting && speechEl) {
-                        speechEl.textContent = currentLang === 'en' ? 'Hello! 👋' : 'Olá! 👋';
-                        return;
-                    }
                     if (currentFactIdx >= 0 && speechEl && I18N[currentLang].facts[currentFactIdx]) {
-                        if (speechTypingTimer) {
-                            clearTimeout(speechTypingTimer);
-                            speechTypingTimer = null;
-                        }
+                        if (speechTypingTimer) clearTimeout(speechTypingTimer);
                         speechEl.classList.remove('typing-cursor');
                         speechEl.textContent = I18N[currentLang].facts[currentFactIdx];
                     }
                 }
             };
+        })();
+
+        // === BARRAMENTOS DE CIRCUITO REDSTONE + LANTERNA DO CURSOR (OTIMIZADO) ===
+        (function initRedstoneCircuits() {
+            const canvas = document.getElementById('circuit-canvas');
+            const aura = document.getElementById('flashlight-aura');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d', { alpha: true });
+
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+            const mouse = { x: -1000, y: -1000 };
+            const lightRadius = 150;
+            const lightRadiusSq = lightRadius * lightRadius;
+            let traces = [];
+            let nodes = [];
+            let rafId = null;
+            let auraPending = false;
+
+            function buildCircuitBoard() {
+                traces = [];
+                nodes = [];
+                const gridStep = 42;
+                const cols = Math.ceil(width / gridStep) + 1;
+                const rows = Math.ceil(height / gridStep) + 1;
+                const count = Math.min(240, Math.floor(cols * rows * 0.34));
+
+                for (let i = 0; i < count; i++) {
+                    let cx = Math.floor(Math.random() * cols) * gridStep;
+                    let cy = Math.floor(Math.random() * rows) * gridStep;
+                    const points = [{ x: cx, y: cy }];
+                    let minX = cx, maxX = cx, minY = cy, maxY = cy;
+                    nodes.push({ x: cx, y: cy, energy: 0 });
+
+                    const segments = 3 + Math.floor(Math.random() * 4);
+                    for (let s = 0; s < segments; s++) {
+                        const dir = Math.floor(Math.random() * 4);
+                        const len = (1 + Math.floor(Math.random() * 3)) * gridStep;
+                        if (dir === 0) cx += len;
+                        else if (dir === 1) cx -= len;
+                        else if (dir === 2) cy += len;
+                        else cy -= len;
+                        if (cx < minX) minX = cx;
+                        if (cx > maxX) maxX = cx;
+                        if (cy < minY) minY = cy;
+                        if (cy > maxY) maxY = cy;
+                        points.push({ x: cx, y: cy });
+                    }
+                    nodes.push({ x: cx, y: cy, energy: 0 });
+                    traces.push({
+                        points,
+                        energy: 0,
+                        minX: minX - lightRadius,
+                        maxX: maxX + lightRadius,
+                        minY: minY - lightRadius,
+                        maxY: maxY + lightRadius
+                    });
+                }
+            }
+
+            function scheduleRender() {
+                if (rafId === null && !document.hidden) {
+                    rafId = requestAnimationFrame(renderCircuits);
+                }
+            }
+
+            buildCircuitBoard();
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                buildCircuitBoard();
+                scheduleRender();
+            }, { passive: true });
+
+            function updatePointer(clientX, clientY) {
+                mouse.x = clientX;
+                mouse.y = clientY;
+                if (aura && !auraPending) {
+                    auraPending = true;
+                    requestAnimationFrame(() => {
+                        aura.style.setProperty('--mouse-x', `${mouse.x}px`);
+                        aura.style.setProperty('--mouse-y', `${mouse.y}px`);
+                        auraPending = false;
+                    });
+                }
+                scheduleRender();
+            }
+
+            window.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY), { passive: true });
+            window.addEventListener('touchmove', (e) => {
+                if (e.touches.length > 0) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+
+            function renderCircuits() {
+                rafId = null;
+                if (document.hidden) return;
+                ctx.clearRect(0, 0, width, height);
+                let hasActiveEnergy = false;
+                const { r, g, b } = getActiveAccentRgb();
+
+                for (let i = 0; i < traces.length; i++) {
+                    const trace = traces[i];
+                    let targetEnergy = 0;
+                    if (mouse.x >= trace.minX && mouse.x <= trace.maxX && mouse.y >= trace.minY && mouse.y <= trace.maxY) {
+                        let minDistSq = Infinity;
+                        for (let j = 0; j < trace.points.length; j++) {
+                            const p = trace.points[j];
+                            const dSq = (p.x - mouse.x) ** 2 + (p.y - mouse.y) ** 2;
+                            if (dSq < minDistSq) minDistSq = dSq;
+                        }
+                        if (minDistSq < lightRadiusSq) {
+                            targetEnergy = Math.pow(1 - Math.sqrt(minDistSq) / lightRadius, 1.35);
+                        }
+                    }
+
+                    if (targetEnergy === 0 && trace.energy < 0.015) {
+                        trace.energy = 0;
+                        continue;
+                    }
+
+                    trace.energy += (targetEnergy - trace.energy) * (targetEnergy > trace.energy ? 0.35 : 0.08);
+                    if (trace.energy > 0.015) {
+                        hasActiveEnergy = true;
+                        const alpha = Math.min(1, trace.energy * 1.15);
+                        ctx.beginPath();
+                        ctx.moveTo(trace.points[0].x, trace.points[0].y);
+                        for (let j = 1; j < trace.points.length; j++) ctx.lineTo(trace.points[j].x, trace.points[j].y);
+                        ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha * 0.28})`;
+                        ctx.lineWidth = 4.5 + trace.energy * 2.5;
+                        ctx.stroke();
+                        ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+                        ctx.lineWidth = 1.6 + trace.energy * 1.4;
+                        ctx.stroke();
+                    }
+                }
+
+                const lr = Math.min(255, r + 60), lg = Math.min(255, g + 60), lb = Math.min(255, b + 60);
+                for (let i = 0; i < nodes.length; i++) {
+                    const node = nodes[i];
+                    const dSq = (node.x - mouse.x) ** 2 + (node.y - mouse.y) ** 2;
+                    const target = dSq < lightRadiusSq ? Math.pow(1 - Math.sqrt(dSq) / lightRadius, 1.25) : 0;
+                    if (target === 0 && node.energy < 0.02) { node.energy = 0; continue; }
+                    node.energy += (target - node.energy) * (target > node.energy ? 0.4 : 0.08);
+                    if (node.energy > 0.02) {
+                        hasActiveEnergy = true;
+                        ctx.beginPath();
+                        ctx.arc(node.x, node.y, 2.2 + node.energy * 2.0, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(${lr}, ${lg}, ${lb}, ${Math.min(1, node.energy * 1.25)})`;
+                        ctx.fill();
+                    }
+                }
+
+                if (hasActiveEnergy) rafId = requestAnimationFrame(renderCircuits);
+            }
         })();
 
         function interactWithNexusBot() {
@@ -3065,10 +2210,9 @@
             if (input) input.focus();
         }
 
-        // === INJEÇÃO DAS ALÇAS DE EIXOS X, Y, Z NOS ELEMENTOS DE ENTRADA ===
+        // === INJEÇÃO DAS ALÇAS DE EIXOS X, Y, Z ===
         (function injectXYZHandles() {
-            const targets = document.querySelectorAll('.xyz-enter');
-            targets.forEach((el) => {
+            document.querySelectorAll('.xyz-enter').forEach((el) => {
                 const gizmo = document.createElement('div');
                 gizmo.className = 'xyz-gizmo-overlay';
                 gizmo.innerHTML = `
@@ -3088,139 +2232,6 @@
                 el.appendChild(gizmo);
                 setTimeout(() => gizmo.remove(), 1600);
             });
-        })();
-
-        // === BARRAMENTOS DE CIRCUITO REDSTONE + LANTERNA DO CURSOR ===
-        (function initRedstoneCircuits() {
-            const canvas = document.getElementById('circuit-canvas');
-            const aura = document.getElementById('flashlight-aura');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-
-            let width = canvas.width = window.innerWidth;
-            let height = canvas.height = window.innerHeight;
-            const mouse = { x: -1000, y: -1000 };
-            const lightRadius = 150;
-            let traces = [];
-            let nodes = [];
-
-            function buildCircuitBoard() {
-                traces = [];
-                nodes = [];
-                const gridStep = 34;
-                const cols = Math.ceil(width / gridStep) + 1;
-                const rows = Math.ceil(height / gridStep) + 1;
-
-                for (let i = 0; i < cols * rows * 0.58; i++) {
-                    let cx = Math.floor(Math.random() * cols) * gridStep;
-                    let cy = Math.floor(Math.random() * rows) * gridStep;
-                    const points = [{ x: cx, y: cy }];
-                    nodes.push({ x: cx, y: cy, energy: 0 });
-
-                    const segments = 3 + Math.floor(Math.random() * 5);
-                    for (let s = 0; s < segments; s++) {
-                        const dir = Math.floor(Math.random() * 4);
-                        const len = (1 + Math.floor(Math.random() * 3)) * gridStep;
-                        if (dir === 0) cx += len;
-                        else if (dir === 1) cx -= len;
-                        else if (dir === 2) cy += len;
-                        else cy -= len;
-                        points.push({ x: cx, y: cy });
-                    }
-                    nodes.push({ x: cx, y: cy, energy: 0 });
-                    traces.push({ points, energy: 0 });
-                }
-            }
-
-            buildCircuitBoard();
-
-            window.addEventListener('resize', () => {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-                buildCircuitBoard();
-            });
-
-            window.addEventListener('mousemove', (e) => {
-                mouse.x = e.clientX;
-                mouse.y = e.clientY;
-                if (aura) {
-                    aura.style.setProperty('--mouse-x', `${e.clientX}px`);
-                    aura.style.setProperty('--mouse-y', `${e.clientY}px`);
-                }
-            });
-
-            window.addEventListener('touchmove', (e) => {
-                if (e.touches.length > 0) {
-                    mouse.x = e.touches[0].clientX;
-                    mouse.y = e.touches[0].clientY;
-                    if (aura) {
-                        aura.style.setProperty('--mouse-x', `${mouse.x}px`);
-                        aura.style.setProperty('--mouse-y', `${mouse.y}px`);
-                    }
-                }
-            }, { passive: true });
-
-            function renderCircuits() {
-                ctx.clearRect(0, 0, width, height);
-
-                for (let i = 0; i < traces.length; i++) {
-                    const trace = traces[i];
-                    let minDist = Infinity;
-
-                    for (let j = 0; j < trace.points.length; j++) {
-                        const p = trace.points[j];
-                        const d = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-                        if (d < minDist) minDist = d;
-                    }
-
-                    const targetEnergy = minDist < lightRadius ? Math.pow(1 - minDist / lightRadius, 1.35) : 0;
-                    trace.energy += (targetEnergy - trace.energy) * (targetEnergy > trace.energy ? 0.35 : 0.06);
-
-                    if (trace.energy > 0.015) {
-                        const { r, g, b } = getActiveAccentRgb();
-                        const accentHex = getActiveAccentHex();
-                        ctx.save();
-                        ctx.beginPath();
-                        ctx.moveTo(trace.points[0].x, trace.points[0].y);
-                        for (let j = 1; j < trace.points.length; j++) {
-                            ctx.lineTo(trace.points[j].x, trace.points[j].y);
-                        }
-                        ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${Math.min(1, trace.energy * 1.15)})`;
-                        ctx.lineWidth = 1.6 + trace.energy * 1.6;
-                        ctx.shadowColor = accentHex;
-                        ctx.shadowBlur = 14 * trace.energy;
-                        ctx.stroke();
-                        ctx.restore();
-                    }
-                }
-
-                for (let i = 0; i < nodes.length; i++) {
-                    const node = nodes[i];
-                    const d = Math.hypot(node.x - mouse.x, node.y - mouse.y);
-                    const target = d < lightRadius ? Math.pow(1 - d / lightRadius, 1.25) : 0;
-                    node.energy += (target - node.energy) * (target > node.energy ? 0.4 : 0.06);
-
-                    if (node.energy > 0.02) {
-                        const { r, g, b } = getActiveAccentRgb();
-                        const accentHex = getActiveAccentHex();
-                        const lr = Math.min(255, r + 60);
-                        const lg = Math.min(255, g + 60);
-                        const lb = Math.min(255, b + 60);
-                        ctx.save();
-                        ctx.beginPath();
-                        ctx.arc(node.x, node.y, 2.3 + node.energy * 2.2, 0, Math.PI * 2);
-                        ctx.fillStyle = `rgba(${lr}, ${lg}, ${lb}, ${Math.min(1, node.energy * 1.25)})`;
-                        ctx.shadowColor = accentHex;
-                        ctx.shadowBlur = 16 * node.energy;
-                        ctx.fill();
-                        ctx.restore();
-                    }
-                }
-
-                requestAnimationFrame(renderCircuits);
-            }
-
-            renderCircuits();
         })();
 
         // === LÓGICA DO CHAT & INTEGRAÇÃO COM O BACKEND ===
