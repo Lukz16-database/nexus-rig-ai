@@ -26,7 +26,8 @@ app.add_middleware(
 
 # Lê a chave da API do Groq e credenciais do Supabase das Variáveis de Ambiente da Vercel
 DEFAULT_GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
-SUPABASE_URL = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+_raw_supabase_url = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+SUPABASE_URL = re.sub(r"/rest/v1.*$", "", _raw_supabase_url, flags=re.IGNORECASE).rstrip("/")
 SUPABASE_SERVICE_KEY = (
     os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
     or os.environ.get("SUPABASE_KEY", "").strip()
