@@ -1,6 +1,8 @@
 import os
 import re
 import json
+import hashlib
+import secrets
 import urllib.parse
 import traceback
 import httpx
@@ -22,8 +24,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Lê a chave da API do Groq das Variáveis de Ambiente da Vercel (GROQ_API_KEY)
+# Lê a chave da API do Groq e credenciais do Supabase das Variáveis de Ambiente da Vercel
 DEFAULT_GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+SUPABASE_SERVICE_KEY = (
+    os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    or os.environ.get("SUPABASE_KEY", "").strip()
+)
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODELS_URL = "https://api.groq.com/openai/v1/models"
 
@@ -38,6 +45,7 @@ LAST_QUOTA_TELEMETRY = {
     "last_used_tokens": 0,
     "model": "llama-3.3-70b-versatile",
     "api_key_configured": bool(DEFAULT_GROQ_API_KEY),
+    "cloud_db_configured": bool(SUPABASE_URL and SUPABASE_SERVICE_KEY),
 }
 
 SHARED_HTTP_CLIENT: httpx.AsyncClient | None = None
@@ -48,6 +56,66 @@ SEARCH_CACHE: dict[str, tuple[str, list[dict]]] = {}
 class AnalyzeRequest(BaseModel):
     prompt: str
     lang: str | None = "pt"
+
+
+class AuthRegisterRequest(BaseModel):
+    username: str
+    email: str
+    password: str
+    profile: dict | None = None
+
+
+class AuthLoginRequest(BaseModel):
+    identifier: str
+    password: str
+
+
+class AuthSyncRequest(BaseModel):
+    username: str
+    auth_token: str
+    profile: dict
+
+
+class AuthDeleteRequest(BaseModel):
+    username: str
+    auth_token: str
+
+
+def hash_password(password: str, salt: str | None = None) -> str:
+    salt_val = salt or secrets.token_hex(16)
+    digest = hashlib.pbkdf2_hmac(
+        "sha256",
+        password.encode("utf-8"),
+        salt_val.encode("utf-8"),
+        120_000,
+    ).hex()
+    return f"{salt_val}${digest}"
+
+
+def verify_password(password: str, stored_hash: str) -> bool:
+    if "$" not in stored_hash:
+        return False
+    salt_val, _ = stored_hash.split("$", 1)
+    return secrets.compare_digest(hash_password(password, salt_val), stored_hash)
+
+
+def make_session_token(username_key: str, password_hash: str) -> str:
+    secret_seed = SUPABASE_SERVICE_KEY or DEFAULT_GROQ_API_KEY or "nexus_rig_fallback_seed"
+    raw = f"{username_key}:{password_hash}:{secret_seed}".encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def supabase_headers() -> dict:
+    return {
+        "apikey": SUPABASE_SERVICE_KEY,
+        "Authorization": f"Bearer {SUPABASE_SERVICE_KEY}",
+        "Content-Type": "application/json",
+        "Prefer": "return=representation",
+    }
+
+
+def is_cloud_db_ready() -> bool:
+    return bool(SUPABASE_URL and SUPABASE_SERVICE_KEY)
 
 
 def get_http_client() -> httpx.AsyncClient:
@@ -271,7 +339,6 @@ def extract_json_payload(raw_text: str) -> dict:
         cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
         cleaned = re.sub(r"\s*```$", "", cleaned)
 
-    # Remove eventuais vírgulas sobrando antes de } ou ]
     sanitized = re.sub(r",\s*([\}\]])", r"\1", cleaned)
 
     try:
@@ -283,7 +350,6 @@ def extract_json_payload(raw_text: str) -> dict:
             try:
                 return json.loads(candidate)
             except json.JSONDecodeError:
-                # Tenta fechar chaves/colchetes caso a resposta tenha sido truncada
                 repaired = candidate.rstrip(", \n\r\t")
                 open_braces = repaired.count("{") - repaired.count("}")
                 open_brackets = repaired.count("[") - repaired.count("]")
@@ -315,8 +381,152 @@ async def health_check():
         "status": "online",
         "backend": "NEXUS RIG AI Vercel Serverless",
         "api_key_configured": bool(DEFAULT_GROQ_API_KEY),
+        "cloud_db_configured": is_cloud_db_ready(),
         "quota_info": LAST_QUOTA_TELEMETRY
     }
+
+
+@app.post("/api/auth/register")
+@app.post("/auth/register")
+async def auth_register(req: AuthRegisterRequest):
+    if not is_cloud_db_ready():
+        return JSONResponse(status_code=503, content={"detail": "CLOUD_DB_NOT_CONFIGURED"})
+
+    raw_user = req.username.strip()
+    key = raw_user.lower()
+    email = req.email.strip().lower()
+    password = req.password
+
+    if len(raw_user) < 3 or len(password) < 4 or "@" not in email:
+        raise HTTPException(status_code=400, detail="Dados de cadastro inválidos.")
+
+    client = get_http_client()
+    base_table = f"{SUPABASE_URL}/rest/v1/nexus_users"
+
+    check_resp = await client.get(
+        f"{base_table}?or=(username_key.eq.{urllib.parse.quote(key)},email.eq.{urllib.parse.quote(email)})&select=username_key,email",
+        headers=supabase_headers(),
+    )
+    if check_resp.status_code == 200 and check_resp.json():
+        raise HTTPException(status_code=409, detail="Usuário ou e-mail já cadastrado.")
+
+    pwd_hash = hash_password(password)
+    profile_data = req.profile or {}
+    row = {
+        "username_key": key,
+        "display_name": raw_user,
+        "email": email,
+        "password_hash": pwd_hash,
+        "profile": profile_data,
+    }
+
+    ins_resp = await client.post(base_table, headers=supabase_headers(), json=row)
+    if ins_resp.status_code not in (200, 201):
+        raise HTTPException(status_code=502, detail=f"Erro ao salvar conta na nuvem: {ins_resp.text}")
+
+    return {
+        "ok": True,
+        "username_key": key,
+        "display_name": raw_user,
+        "email": email,
+        "auth_token": make_session_token(key, pwd_hash),
+        "profile": profile_data,
+    }
+
+
+@app.post("/api/auth/login")
+@app.post("/auth/login")
+async def auth_login(req: AuthLoginRequest):
+    if not is_cloud_db_ready():
+        return JSONResponse(status_code=503, content={"detail": "CLOUD_DB_NOT_CONFIGURED"})
+
+    ident = req.identifier.strip().lower()
+    client = get_http_client()
+    base_table = f"{SUPABASE_URL}/rest/v1/nexus_users"
+    filter_col = "email" if "@" in ident else "username_key"
+
+    resp = await client.get(
+        f"{base_table}?{filter_col}=eq.{urllib.parse.quote(ident)}&select=username_key,display_name,email,password_hash,profile",
+        headers=supabase_headers(),
+    )
+    if resp.status_code != 200 or not resp.json():
+        raise HTTPException(status_code=401, detail="Usuário/e-mail ou senha incorretos.")
+
+    user_row = resp.json()[0]
+    if not verify_password(req.password, user_row.get("password_hash", "")):
+        raise HTTPException(status_code=401, detail="Usuário/e-mail ou senha incorretos.")
+
+    key = user_row["username_key"]
+    return {
+        "ok": True,
+        "username_key": key,
+        "display_name": user_row.get("display_name") or key,
+        "email": user_row.get("email") or "",
+        "auth_token": make_session_token(key, user_row["password_hash"]),
+        "profile": user_row.get("profile") or {},
+    }
+
+
+@app.post("/api/auth/sync")
+@app.post("/auth/sync")
+async def auth_sync(req: AuthSyncRequest):
+    if not is_cloud_db_ready():
+        return JSONResponse(status_code=503, content={"detail": "CLOUD_DB_NOT_CONFIGURED"})
+
+    key = req.username.strip().lower()
+    client = get_http_client()
+    base_table = f"{SUPABASE_URL}/rest/v1/nexus_users"
+
+    resp = await client.get(
+        f"{base_table}?username_key=eq.{urllib.parse.quote(key)}&select=username_key,password_hash",
+        headers=supabase_headers(),
+    )
+    if resp.status_code != 200 or not resp.json():
+        raise HTTPException(status_code=404, detail="Conta não encontrada.")
+
+    user_row = resp.json()[0]
+    expected_token = make_session_token(key, user_row["password_hash"])
+    if not secrets.compare_digest(req.auth_token, expected_token):
+        raise HTTPException(status_code=401, detail="Sessão inválida.")
+
+    upd_resp = await client.patch(
+        f"{base_table}?username_key=eq.{urllib.parse.quote(key)}",
+        headers=supabase_headers(),
+        json={"profile": req.profile},
+    )
+    if upd_resp.status_code not in (200, 204):
+        raise HTTPException(status_code=502, detail="Falha ao sincronizar perfil na nuvem.")
+
+    return {"ok": True}
+
+
+@app.post("/api/auth/delete")
+@app.post("/auth/delete")
+async def auth_delete(req: AuthDeleteRequest):
+    if not is_cloud_db_ready():
+        return JSONResponse(status_code=503, content={"detail": "CLOUD_DB_NOT_CONFIGURED"})
+
+    key = req.username.strip().lower()
+    client = get_http_client()
+    base_table = f"{SUPABASE_URL}/rest/v1/nexus_users"
+
+    resp = await client.get(
+        f"{base_table}?username_key=eq.{urllib.parse.quote(key)}&select=username_key,password_hash",
+        headers=supabase_headers(),
+    )
+    if resp.status_code != 200 or not resp.json():
+        return {"ok": True}
+
+    user_row = resp.json()[0]
+    expected_token = make_session_token(key, user_row["password_hash"])
+    if not secrets.compare_digest(req.auth_token, expected_token):
+        raise HTTPException(status_code=401, detail="Sessão inválida.")
+
+    await client.delete(
+        f"{base_table}?username_key=eq.{urllib.parse.quote(key)}",
+        headers=supabase_headers(),
+    )
+    return {"ok": True}
 
 
 @app.get("/api/quota")
@@ -463,7 +673,6 @@ async def analyze_hardware(request: AnalyzeRequest):
                 json=payload,
             )
 
-            # Fallback caso algum modelo específico não suporte response_format json_object
             if resp.status_code == 400 and "response_format" in resp.text:
                 payload.pop("response_format", None)
                 resp = await client.post(
