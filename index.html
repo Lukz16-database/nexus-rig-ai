@@ -132,14 +132,14 @@
         }
 
         @keyframes pixelBarGlow {
-            0%, 100% { box-shadow: 0 0 10px rgba(239, 68, 68, 0.6); }
-            50% { box-shadow: 0 0 20px rgba(255, 80, 80, 0.95); }
+            0%, 100% { box-shadow: 0 0 10px var(--bar-glow-soft, rgba(239, 68, 68, 0.6)); }
+            50% { box-shadow: 0 0 20px var(--bar-glow-strong, rgba(255, 80, 80, 0.95)); }
         }
 
         @keyframes bulbIgnite {
-            0% { transform: scale(0.4) rotate(-8deg); opacity: 0; filter: drop-shadow(0 0 0px rgba(250, 204, 21, 0)); }
-            50% { transform: scale(1.18) rotate(3deg); opacity: 1; filter: drop-shadow(0 0 22px rgba(250, 204, 21, 0.95)); }
-            100% { transform: scale(1) rotate(0deg); opacity: 1; filter: drop-shadow(0 0 16px rgba(239, 68, 68, 0.85)); }
+            0% { transform: scale(0.4) rotate(-8deg); opacity: 0; filter: drop-shadow(0 0 0px var(--rocket-glow-zero, rgba(250, 204, 21, 0))); }
+            50% { transform: scale(1.18) rotate(3deg); opacity: 1; filter: drop-shadow(0 0 22px var(--rocket-glow-peak, rgba(250, 204, 21, 0.95))); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; filter: drop-shadow(0 0 16px var(--rocket-glow-end, rgba(239, 68, 68, 0.85))); }
         }
 
         @keyframes rocketLaunchUp {
@@ -161,6 +161,32 @@
         .bulb-morph-in { animation: bulbIgnite 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
         .rocket-launch { animation: rocketLaunchUp 0.65s cubic-bezier(0.55, 0.05, 0.68, 0.19) forwards; }
         .flame-flicker { transform-origin: top center; animation: thrusterFlame 0.14s infinite; }
+
+        .rocket-body-fill { fill: #facc15; stroke: #fef08a; }
+        .rocket-fin-fill { fill: #ef4444; }
+        .rocket-flame-fill { fill: #f97316; }
+
+        html.light {
+            --bar-glow-soft: rgba(14, 165, 233, 0.55);
+            --bar-glow-strong: rgba(56, 189, 248, 0.95);
+            --rocket-glow-zero: rgba(14, 165, 233, 0);
+            --rocket-glow-peak: rgba(56, 189, 248, 0.95);
+            --rocket-glow-end: rgba(2, 132, 199, 0.85);
+        }
+        html.light .rocket-body-fill { fill: #38bdf8; stroke: #bae6fd; }
+        html.light .rocket-fin-fill { fill: #0284c7; }
+        html.light .rocket-flame-fill { fill: #0ea5e9; }
+
+        html.custom-accent {
+            --bar-glow-soft: rgba(var(--accent-rgb), 0.58) !important;
+            --bar-glow-strong: rgba(var(--accent-rgb), 0.95) !important;
+            --rocket-glow-zero: rgba(var(--accent-rgb), 0) !important;
+            --rocket-glow-peak: rgba(var(--accent-rgb), 0.95) !important;
+            --rocket-glow-end: rgba(var(--accent-rgb), 0.85) !important;
+        }
+        html.custom-accent .rocket-body-fill { fill: var(--accent-hex) !important; stroke: var(--accent-light) !important; }
+        html.custom-accent .rocket-fin-fill { fill: var(--accent-dark) !important; }
+        html.custom-accent .rocket-flame-fill { fill: var(--accent-light) !important; }
 
         @keyframes botHoverFloat {
             0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
@@ -286,7 +312,7 @@
         html.light .text-red-500 { color: #0ea5e9; }
         html.light .text-emerald-400 { color: #047857; }
         html.light .text-amber-200, html.light .text-amber-300, html.light .text-amber-400 { color: #92400e; }
-        html.light .bg-red-950\/50, html.light .bg-red-950\/40, html.light .bg-red-950\/30, html.light .bg-red-950\/80, html.light .bg-red-600\/20, html.light .bg-red-900\/40 { background-color: #e0f2fe; }
+        html.light .bg-red-950\/60, html.light .bg-red-950\/50, html.light .bg-red-950\/40, html.light .bg-red-950\/30, html.light .bg-red-950\/80, html.light .bg-red-600\/20, html.light .bg-red-900\/40 { background-color: #e0f2fe; }
         html.light .hover\:bg-red-950\/30:hover { background-color: #bae6fd; }
         html.light .bg-red-500, html.light .bg-red-600 { background-color: #0ea5e9; }
         html.light .from-red-600 { --tw-gradient-from: #0284c7 var(--tw-gradient-from-position); --tw-gradient-to: rgba(2, 132, 199, 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
@@ -328,7 +354,7 @@
         }
         html.custom-accent .text-red-400, html.custom-accent .text-red-500, html.custom-accent .hover\:text-red-400:hover, html.custom-accent .group:hover .group-hover\:text-red-400 { color: var(--accent-hex) !important; }
         html.custom-accent .bg-red-500, html.custom-accent .bg-red-600 { background-color: var(--accent-hex) !important; }
-        html.custom-accent .bg-red-950\/50, html.custom-accent .bg-red-950\/40, html.custom-accent .bg-red-950\/30, html.custom-accent .bg-red-950\/80, html.custom-accent .bg-red-600\/20, html.custom-accent .bg-red-900\/40 { background-color: rgba(var(--accent-rgb), 0.16) !important; }
+        html.custom-accent .bg-red-950\/60, html.custom-accent .bg-red-950\/50, html.custom-accent .bg-red-950\/40, html.custom-accent .bg-red-950\/30, html.custom-accent .bg-red-950\/80, html.custom-accent .bg-red-600\/20, html.custom-accent .bg-red-900\/40 { background-color: rgba(var(--accent-rgb), 0.16) !important; }
         html.custom-accent .hover\:bg-red-950\/30:hover { background-color: rgba(var(--accent-rgb), 0.22) !important; }
         html.custom-accent .border-red-400\/30, html.custom-accent .border-red-500\/30, html.custom-accent .border-red-500\/40, html.custom-accent .border-red-500\/50, html.custom-accent .border-red-500\/60, html.custom-accent .border-red-500\/70, html.custom-accent .border-red-800\/50, html.custom-accent .border-red-800\/40, html.custom-accent .border-red-800\/60, html.custom-accent .border-red-800\/70, html.custom-accent .border-red-900\/30, html.custom-accent .border-red-900\/40, html.custom-accent .border-red-900\/50, html.custom-accent .border-red-950\/60, html.custom-accent .hover\:border-red-500\/50:hover, html.custom-accent .hover\:border-red-500\/60:hover, html.custom-accent .hover\:border-red-600\/50:hover, html.custom-accent .group:hover .group-hover\:border-red-400, html.custom-accent .focus\:border-red-500:focus { border-color: rgba(var(--accent-rgb), 0.55) !important; }
         html.custom-accent .from-red-600, html.custom-accent .from-red-500, html.custom-accent .hover\:from-red-500:hover { --tw-gradient-from: var(--accent-hex) var(--tw-gradient-from-position) !important; --tw-gradient-to: rgba(var(--accent-rgb), 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
@@ -403,7 +429,7 @@
                 </div>
                 <div class="flex items-center flex-wrap gap-y-1">
                     <span class="font-bold text-lg tracking-wider text-white">NEXUS <span class="text-red-500">RIG AI</span></span>
-                    <span id="site-version-badge" class="ml-2 text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-zinc-900 text-zinc-300 border border-zinc-700/80" title="Versão atual do sistema">v1.0.0</span>
+                    <span id="site-version-badge" class="ml-2 text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-zinc-900 text-zinc-300 border border-zinc-700/80" title="Versão atual do sistema">v1.1.4</span>
                     <span class="hidden sm:inline-block ml-2 text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-red-950/80 text-red-400 border border-red-800/50">Groq Engine</span>
                 </div>
             </div>
@@ -498,6 +524,20 @@
                                     <i data-lucide="pipette" class="w-3 h-3 text-zinc-300 pointer-events-none"></i>
                                 </label>
                             </div>
+                        </div>
+
+                        <!-- Função 2.5: Nível de Pensamento do NEXUS-01 (N1) -->
+                        <div class="space-y-2 pt-2 border-t border-zinc-800/80">
+                            <div class="flex items-center justify-between">
+                                <label data-i18n="thinking_label" class="block text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Pensamento do N1</label>
+                                <span id="n1-mode-badge" class="text-[10px] font-mono text-red-400 font-semibold">Intermediário</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-zinc-900 border border-zinc-800 text-[10px] font-mono">
+                                <button type="button" id="n1-mode-apprentice" onclick="setN1ThinkingMode('apprentice')" class="py-1.5 px-1.5 rounded-lg border border-transparent text-zinc-400 hover:text-white transition-all cursor-pointer truncate" data-i18n="n1_apprentice">Aprendiz</button>
+                                <button type="button" id="n1-mode-intermediate" onclick="setN1ThinkingMode('intermediate')" class="py-1.5 px-1.5 rounded-lg bg-zinc-800 border border-red-500/70 text-white font-semibold transition-all cursor-pointer truncate" data-i18n="n1_intermediate">Intermediário</button>
+                                <button type="button" id="n1-mode-professional" onclick="setN1ThinkingMode('professional')" class="py-1.5 px-1.5 rounded-lg border border-transparent text-zinc-400 hover:text-white transition-all cursor-pointer truncate" data-i18n="n1_professional">Profissional</button>
+                            </div>
+                            <p id="n1-mode-desc" class="text-[10px] font-mono text-zinc-400 leading-snug">Explicação objetiva e especificada, de professor para aluno.</p>
                         </div>
 
                         <!-- Função 3: Fontes -->
@@ -1117,6 +1157,13 @@
                 theme_light: 'Claro',
                 accent_label: 'Cor Principal',
                 accent_default: 'Padrão',
+                thinking_label: 'Pensamento do N1',
+                n1_apprentice: 'Aprendiz',
+                n1_intermediate: 'Intermediário',
+                n1_professional: 'Profissional',
+                n1_apprentice_desc: 'Simplificada e fácil de entender, sem jargões difíceis.',
+                n1_intermediate_desc: 'Objetiva e especificada, de professor para aluno.',
+                n1_professional_desc: 'Técnica e aprofundada, como um especialista sênior.',
                 fonts_section_label: 'Tipografia (Fontes)',
                 site_font_label: 'Site Geral:',
                 user_font_label: 'Usuário:',
@@ -1145,7 +1192,15 @@
                     "PCI-SIG: Cada nova geração do barramento PCI Express (3.0 -> 4.0 -> 5.0) dobra a taxa de transferência por pista (lane).",
                     "IBM Research: Memórias cache L1 ficam dentro de cada núcleo da CPU e respondem em cerca de 1 nanosegundo.",
                     "Groq LPU™: Diferente de GPUs tradicionais, a LPU usa memória SRAM on-chip determinística para gerar centenas de tokens por segundo.",
-                    "Quantização de IA: Rodar um modelo LLM em 4-bit (Q4_K_M) reduz o consumo de VRAM em quase 70% preservando mais de 97% da qualidade lógica."
+                    "Quantização de IA: Rodar um modelo LLM em 4-bit (Q4_K_M) reduz o consumo de VRAM em quase 70% preservando mais de 97% da qualidade lógica.",
+                    "Lei de Moore & Litografia: Um único chip moderno de 3nm acomoda mais de 100 bilhões de transistores em uma área menor que uma unha.",
+                    "NVMe vs SATA: Um SSD NVMe PCIe 4.0 x4 atinge até 7.400 MB/s — mais de 13 vezes mais rápido que o limite teórico de 550 MB/s do SATA III.",
+                    "Eficiência 80 Plus: Fontes de alimentação atingem seu pico máximo de eficiência energética operando entre 40% e 60% de carga nominal.",
+                    "Arquitetura GPU: Placas de vídeo possuem milhares de núcleos paralelos simples otimizados para cálculos matriciais simultâneos de gráficos e IA.",
+                    "Pasta Térmica & TIM: A pasta térmica não esfria o processador sozinha — ela elimina microbolhas de ar para conduzir calor até o dissipador.",
+                    "Memória ECC: Servidores e estações de trabalho usam RAM ECC para detectar e corrigir inversões espontâneas de bits causadas até por raios cósmicos.",
+                    "História da Computação: Ada Lovelace escreveu em 1843 o primeiro algoritmo destinado a ser processado por uma máquina (a Máquina Analítica de Babbage).",
+                    "Resfriamento Líquido: A água possui capacidade térmica específica cerca de 4 vezes maior que o ar, absorvendo picos bruscos de temperatura da CPU."
                 ]
             },
             en: {
@@ -1206,6 +1261,13 @@
                 theme_light: 'Light',
                 accent_label: 'Primary Color',
                 accent_default: 'Default',
+                thinking_label: 'N1 Thinking Mode',
+                n1_apprentice: 'Apprentice',
+                n1_intermediate: 'Intermediate',
+                n1_professional: 'Professional',
+                n1_apprentice_desc: 'Simplified and easy to understand, avoiding heavy jargon.',
+                n1_intermediate_desc: 'Objective and structured, teacher-to-student style.',
+                n1_professional_desc: 'Deep, authoritative engineering-grade analysis.',
                 fonts_section_label: 'Typography (Fonts)',
                 site_font_label: 'General Site:',
                 user_font_label: 'User Input:',
@@ -1234,7 +1296,15 @@
                     "PCI-SIG: Each new PCI Express generation (3.0 -> 4.0 -> 5.0) doubles the transfer rate per lane.",
                     "IBM Research: L1 cache memory sits inside each CPU core and responds in roughly 1 nanosecond.",
                     "Groq LPU™: Unlike traditional GPUs, Groq's LPU uses deterministic on-chip SRAM to stream hundreds of tokens per second.",
-                    "AI Quantization: Running an LLM in 4-bit (Q4_K_M) slashes VRAM usage by nearly 70% while retaining over 97% reasoning quality."
+                    "AI Quantization: Running an LLM in 4-bit (Q4_K_M) slashes VRAM usage by nearly 70% while retaining over 97% reasoning quality.",
+                    "Moore's Law & Lithography: A modern 3nm chip packs over 100 billion transistors into an area smaller than a fingernail.",
+                    "NVMe vs SATA: A PCIe 4.0 x4 NVMe SSD reaches up to 7,400 MB/s — over 13x faster than the 550 MB/s ceiling of SATA III.",
+                    "80 Plus Efficiency: Power supplies hit their peak energy efficiency curve when operating between 40% and 60% of their rated load.",
+                    "GPU Architecture: Graphics cards feature thousands of parallel cores tailored for simultaneous matrix math in rendering and AI.",
+                    "Thermal Interface (TIM): Thermal paste doesn't cool a CPU by itself — it fills microscopic air gaps to transfer heat into the heatsink.",
+                    "ECC Memory: Servers and workstations rely on ECC RAM to detect and fix spontaneous bit-flips even caused by cosmic rays.",
+                    "Computing History: In 1843, Ada Lovelace authored the first algorithm intended for execution by a machine (Babbage's Analytical Engine).",
+                    "Liquid Cooling: Water has roughly 4x the specific heat capacity of air, soaking up sudden CPU thermal spikes smoothly."
                 ]
             }
         };
@@ -1281,6 +1351,7 @@
 
             if (typeof updateQuotaUI === 'function') updateQuotaUI(lastQuotaInfo);
             if (typeof syncAccountTexts === 'function') syncAccountTexts();
+            if (typeof updateN1ThinkingUI === 'function') updateN1ThinkingUI();
             if (typeof NexusBot !== 'undefined' && NexusBot.syncLanguage) NexusBot.syncLanguage();
             if (typeof renderChatHistory === 'function') renderChatHistory();
             if (!skipPersist && typeof persistActiveAccountState === 'function') persistActiveAccountState();
@@ -1405,53 +1476,31 @@
         // === MENU DE OPÇÕES ===
         let currentThemeMode = 'dark';
         let currentAccentColor = 'default';
+        let currentN1ThinkingMode = 'intermediate';
         let currentSiteFont = "'Inter', sans-serif";
         let currentUserFont = "'Inter', sans-serif";
         let currentBotFont = "'Inter', sans-serif";
 
-        function hexToRgbTuple(hex) {
-            const clean = hex.replace('#', '');
-            return {
-                r: parseInt(clean.substring(0, 2), 16) || 239,
-                g: parseInt(clean.substring(2, 4), 16) || 68,
-                b: parseInt(clean.substring(4, 6), 16) || 68
-            };
+        function updateN1ThinkingUI() {
+            const modes = ['apprentice', 'intermediate', 'professional'];
+            const activeClass = 'py-1.5 px-1.5 rounded-lg bg-zinc-800 border border-red-500/70 text-white font-semibold transition-all cursor-pointer truncate';
+            const inactiveClass = 'py-1.5 px-1.5 rounded-lg border border-transparent text-zinc-400 hover:text-white transition-all cursor-pointer truncate';
+
+            modes.forEach((m) => {
+                const btn = document.getElementById(`n1-mode-${m}`);
+                if (btn) btn.className = m === currentN1ThinkingMode ? activeClass : inactiveClass;
+            });
+
+            const badge = document.getElementById('n1-mode-badge');
+            const desc = document.getElementById('n1-mode-desc');
+            if (badge) badge.textContent = t(`n1_${currentN1ThinkingMode}`);
+            if (desc) desc.textContent = t(`n1_${currentN1ThinkingMode}_desc`);
         }
 
-        function shadeHexColor(hex, factor) {
-            const { r, g, b } = hexToRgbTuple(hex);
-            const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
-            const nr = factor > 0 ? clamp(r + (255 - r) * factor) : clamp(r * (1 + factor));
-            const ng = factor > 0 ? clamp(g + (255 - g) * factor) : clamp(g * (1 + factor));
-            const nb = factor > 0 ? clamp(b + (255 - b) * factor) : clamp(b * (1 + factor));
-            return `#${nr.toString(16).padStart(2, '0')}${ng.toString(16).padStart(2, '0')}${nb.toString(16).padStart(2, '0')}`;
-        }
-
-        function getActiveAccentRgb() {
-            if (currentAccentColor !== 'default') return hexToRgbTuple(currentAccentColor);
-            return currentThemeMode === 'light' ? { r: 6, g: 182, b: 212 } : { r: 255, g: 42, b: 42 };
-        }
-
-        function setAccentColor(colorVal, skipPersist = false) {
-            const htmlEl = document.documentElement;
-            if (!colorVal || colorVal === 'default') {
-                currentAccentColor = 'default';
-                htmlEl.classList.remove('custom-accent');
-                htmlEl.style.removeProperty('--accent-hex');
-                htmlEl.style.removeProperty('--accent-rgb');
-                htmlEl.style.removeProperty('--accent-light');
-                htmlEl.style.removeProperty('--accent-dark');
-            } else {
-                currentAccentColor = colorVal;
-                const { r, g, b } = hexToRgbTuple(colorVal);
-                htmlEl.classList.add('custom-accent');
-                htmlEl.style.setProperty('--accent-hex', colorVal);
-                htmlEl.style.setProperty('--accent-rgb', `${r}, ${g}, ${b}`);
-                htmlEl.style.setProperty('--accent-light', shadeHexColor(colorVal, 0.35));
-                htmlEl.style.setProperty('--accent-dark', shadeHexColor(colorVal, -0.25));
-            }
-            if (typeof NexusBot !== 'undefined' && NexusBot.syncTheme) NexusBot.syncTheme();
-            if (typeof updateSystemCursorColor === 'function') updateSystemCursorColor();
+        function setN1ThinkingMode(mode, skipPersist = false) {
+            const validModes = ['apprentice', 'intermediate', 'professional'];
+            currentN1ThinkingMode = validModes.includes(mode) ? mode : 'intermediate';
+            updateN1ThinkingUI();
             if (!skipPersist && typeof persistActiveAccountState === 'function') persistActiveAccountState();
         }
 
@@ -1520,6 +1569,70 @@
                     btnLight.className = 'inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg border border-transparent text-zinc-400 hover:text-white text-xs font-mono transition-all cursor-pointer';
                 }
             }
+            if (typeof NexusBot !== 'undefined' && NexusBot.syncTheme) NexusBot.syncTheme();
+            if (typeof updateSystemCursorColor === 'function') updateSystemCursorColor();
+            if (!skipPersist && typeof persistActiveAccountState === 'function') persistActiveAccountState();
+        }
+
+        function hexToRgbObj(hex) {
+            const clean = String(hex || '').replace('#', '').trim();
+            if (clean.length === 3) {
+                return {
+                    r: parseInt(clean[0] + clean[0], 16) || 239,
+                    g: parseInt(clean[1] + clean[1], 16) || 68,
+                    b: parseInt(clean[2] + clean[2], 16) || 68
+                };
+            }
+            if (clean.length === 6) {
+                return {
+                    r: parseInt(clean.slice(0, 2), 16) || 0,
+                    g: parseInt(clean.slice(2, 4), 16) || 0,
+                    b: parseInt(clean.slice(4, 6), 16) || 0
+                };
+            }
+            return { r: 239, g: 68, b: 68 };
+        }
+
+        function shadeHexColor(hex, percent) {
+            const { r, g, b } = hexToRgbObj(hex);
+            const t = percent < 0 ? 0 : 255;
+            const p = Math.abs(percent);
+            const nr = Math.round((t - r) * p) + r;
+            const ng = Math.round((t - g) * p) + g;
+            const nb = Math.round((t - b) * p) + b;
+            return `#${[nr, ng, nb].map(v => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0')).join('')}`;
+        }
+
+        function getActiveAccentRgb() {
+            if (currentAccentColor && currentAccentColor !== 'default') {
+                return hexToRgbObj(currentAccentColor);
+            }
+            return currentThemeMode === 'light' ? { r: 14, g: 165, b: 233 } : { r: 239, g: 68, b: 68 };
+        }
+
+        function setAccentColor(color, skipPersist = false) {
+            const htmlEl = document.documentElement;
+            const picker = document.getElementById('custom-accent-picker');
+
+            if (!color || color === 'default') {
+                currentAccentColor = 'default';
+                htmlEl.classList.remove('custom-accent');
+                htmlEl.style.removeProperty('--accent-hex');
+                htmlEl.style.removeProperty('--accent-rgb');
+                htmlEl.style.removeProperty('--accent-light');
+                htmlEl.style.removeProperty('--accent-dark');
+                if (picker) picker.value = currentThemeMode === 'light' ? '#0ea5e9' : '#ef4444';
+            } else {
+                currentAccentColor = color;
+                const { r, g, b } = hexToRgbObj(color);
+                htmlEl.classList.add('custom-accent');
+                htmlEl.style.setProperty('--accent-hex', color);
+                htmlEl.style.setProperty('--accent-rgb', `${r}, ${g}, ${b}`);
+                htmlEl.style.setProperty('--accent-light', shadeHexColor(color, 0.3));
+                htmlEl.style.setProperty('--accent-dark', shadeHexColor(color, -0.32));
+                if (picker && /^#[0-9a-fA-F]{6}$/.test(color)) picker.value = color;
+            }
+
             if (typeof NexusBot !== 'undefined' && NexusBot.syncTheme) NexusBot.syncTheme();
             if (typeof updateSystemCursorColor === 'function') updateSystemCursorColor();
             if (!skipPersist && typeof persistActiveAccountState === 'function') persistActiveAccountState();
@@ -1724,6 +1837,7 @@
             try {
                 if (accData.theme) setThemeMode(accData.theme, true);
                 if (accData.accent) setAccentColor(accData.accent, true);
+                setN1ThinkingMode(accData.thinkingMode || 'intermediate', true);
                 if (accData.siteFont) setSiteFont(accData.siteFont, true);
                 if (accData.userFont) setUserFont(accData.userFont, true);
                 if (accData.botFont) setBotFont(accData.botFont, true);
@@ -1762,6 +1876,7 @@
             const profileSnapshot = {
                 theme: currentThemeMode,
                 accent: currentAccentColor,
+                thinkingMode: currentN1ThinkingMode,
                 siteFont: currentSiteFont,
                 userFont: currentUserFont,
                 botFont: currentBotFont,
@@ -1816,6 +1931,7 @@
                 const currentProfileSnapshot = {
                     theme: currentThemeMode,
                     accent: currentAccentColor,
+                    thinkingMode: currentN1ThinkingMode,
                     siteFont: currentSiteFont,
                     userFont: currentUserFont,
                     botFont: currentBotFont,
@@ -1944,6 +2060,7 @@
             const defaultFont = "'Inter', sans-serif";
             setThemeMode('dark', true);
             setAccentColor('default', true);
+            setN1ThinkingMode('intermediate', true);
             setSiteFont(defaultFont, true);
             setUserFont(defaultFont, true);
             setBotFont(defaultFont, true);
@@ -2690,14 +2807,14 @@
                     <div id="${loaderId}-bulb-stage" class="hidden flex-col items-center justify-center py-2">
                         <div id="${loaderId}-rocket-unit" class="flex flex-col items-center">
                             <svg width="46" height="58" viewBox="0 0 46 58" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M23 4C14.7 4 8 10.7 8 19C8 24.4 10.8 29.1 15 31.8V36C15 37.1 15.9 38 17 38H29C30.1 38 31 37.1 31 36V31.8C35.2 29.1 38 24.4 38 19C38 10.7 31.3 4 23 4Z" fill="#facc15" stroke="#fef08a" stroke-width="2"/>
-                                <path d="M19 25L23 17L27 25" stroke="#991b1b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path class="rocket-body-fill" d="M23 4C14.7 4 8 10.7 8 19C8 24.4 10.8 29.1 15 31.8V36C15 37.1 15.9 38 17 38H29C30.1 38 31 37.1 31 36V31.8C35.2 29.1 38 24.4 38 19C38 10.7 31.3 4 23 4Z" stroke-width="2"/>
+                                <path d="M19 25L23 17L27 25" stroke="#09090b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
                                 <rect x="17" y="39" width="12" height="5" rx="2" fill="#71717a"/>
-                                <polygon points="15,34 8,42 15,40" fill="#ef4444"/>
-                                <polygon points="31,34 38,42 31,40" fill="#ef4444"/>
-                                <polygon class="flame-flicker" points="18,45 23,57 28,45" fill="#f97316"/>
+                                <polygon class="rocket-fin-fill" points="15,34 8,42 15,40"/>
+                                <polygon class="rocket-fin-fill" points="31,34 38,42 31,40"/>
+                                <polygon class="flame-flicker rocket-flame-fill" points="18,45 23,57 28,45"/>
                             </svg>
-                            <span class="text-[10px] font-mono text-amber-300 font-bold tracking-widest mt-1">${escapeHTML(t('idea_ready'))}</span>
+                            <span class="text-[10px] font-mono text-red-400 font-bold tracking-widest mt-1">${escapeHTML(t('idea_ready'))}</span>
                         </div>
                     </div>
                 </div>
@@ -2756,7 +2873,11 @@
                 throw new Error('NO_HTTP_SERVER');
             }
 
-            const payload = JSON.stringify({ prompt: promptText, lang: currentLang });
+            const payload = JSON.stringify({
+                prompt: promptText,
+                lang: currentLang,
+                thinking_mode: currentN1ThinkingMode
+            });
             let response = await fetch('/api/analyze', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
