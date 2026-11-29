@@ -1,42 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NEXUS RIG AI — Consultor Inteligente de Hardware & IA</title>
-    <!-- Favicon: Engrenagem Vermelha -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Cg fill='none' stroke='%23ef4444' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3Cpath d='M32 10v6M32 48v6M10 32h6M48 32h6M16.4 16.4l4.3 4.3M43.3 43.3l4.3 4.3M47.6 16.4l-4.3 4.3M20.7 43.3l-4.3 4.3'/%3E%3Ccircle cx='32' cy='32' r='17' stroke-dasharray='7 5.5'/%3E%3C/g%3E%3C/svg%3E">
-    <!-- Tailwind CSS -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Cg transform='translate(32 32)'%3E%3Cg fill='%23ef4444'%3E%3Crect x='-4' y='-24' width='8' height='10' rx='2'/%3E%3Crect x='-4' y='14' width='8' height='10' rx='2'/%3E%3Crect x='-24' y='-4' width='10' height='8' rx='2'/%3E%3Crect x='14' y='-4' width='10' height='8' rx='2'/%3E%3Crect x='-4' y='-24' width='8' height='10' rx='2' transform='rotate(45)'/%3E%3Crect x='-4' y='14' width='8' height='10' rx='2' transform='rotate(45)'/%3E%3Crect x='-24' y='-4' width='10' height='8' rx='2' transform='rotate(45)'/%3E%3Crect x='14' y='-4' width='10' height='8' rx='2' transform='rotate(45)'/%3E%3C/g%3E%3Ccircle r='15' fill='%23ef4444'/%3E%3Ccircle r='7' fill='%2309090b'/%3E%3C/g%3E%3C/svg%3E" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        obsidian: '#070709',
-                        crimson: {
-                            500: '#ef4444',
-                            600: '#dc2626',
-                            700: '#b91c1c',
-                            900: '#450a0a',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
     <style>
         body {
             background-color: #070709;
@@ -65,6 +38,12 @@
             --scrollbar-track: #0d0d11;
             --scrollbar-thumb: #3f1215;
             --scrollbar-thumb-hover: #dc2626;
+            --theme-cursor-color: #ef4444;
+        }
+
+        html, body, input, textarea, select, button {
+            accent-color: var(--theme-cursor-color);
+            caret-color: var(--theme-cursor-color);
         }
 
         html.light {
@@ -74,6 +53,7 @@
             --scrollbar-track: #e0f2fe;
             --scrollbar-thumb: #7dd3fc;
             --scrollbar-thumb-hover: #0284c7;
+            --theme-cursor-color: #0284c7;
         }
 
         html.custom-accent {
@@ -82,6 +62,7 @@
             --xyz-outline-soft: rgba(var(--accent-rgb), 0.3);
             --scrollbar-thumb: rgba(var(--accent-rgb), 0.45);
             --scrollbar-thumb-hover: var(--accent-hex);
+            --theme-cursor-color: var(--accent-hex);
         }
 
         @keyframes gizmoScaleBoot {
@@ -327,7 +308,6 @@
         html.light #flashlight-aura { background: radial-gradient(145px circle at var(--mouse-x, -500px) var(--mouse-y, -500px), rgba(56, 189, 248, 0.24), rgba(14, 165, 233, 0.1) 45%, transparent 75%); }
         html.light .border-red-400\/30, html.light .border-red-500\/30, html.light .border-red-500\/40, html.light .border-red-500\/50, html.light .border-red-500\/60, html.light .border-red-500\/70, html.light .border-red-800\/50, html.light .border-red-800\/40, html.light .border-red-800\/60, html.light .border-red-800\/70, html.light .border-red-900\/30, html.light .border-red-900\/40, html.light .border-red-900\/50 { border-color: rgba(14, 165, 233, 0.45); }
         html.light #lang-btn-pt.bg-zinc-800, html.light #lang-btn-en.bg-zinc-800 { background-color: #ffffff; color: #0c4a6e; }
-        html.light #user-input { background-color: #ffffff; color: #0f172a; border-color: #bae6fd; }
         html.light #send-btn, html.light #send-btn span, html.light #send-btn svg, html.light header .bg-gradient-to-br svg { color: #ffffff; }
         html.light #toast { background-color: #ffffff; color: #0c4a6e; }
         html.light #nexus-bot-companion { filter: drop-shadow(0 0 16px rgba(14, 165, 233, 0.55)); }
@@ -350,7 +330,7 @@
         html.custom-accent .bg-red-500, html.custom-accent .bg-red-600 { background-color: var(--accent-hex) !important; }
         html.custom-accent .bg-red-950\/50, html.custom-accent .bg-red-950\/40, html.custom-accent .bg-red-950\/30, html.custom-accent .bg-red-950\/80, html.custom-accent .bg-red-600\/20, html.custom-accent .bg-red-900\/40 { background-color: rgba(var(--accent-rgb), 0.16) !important; }
         html.custom-accent .hover\:bg-red-950\/30:hover { background-color: rgba(var(--accent-rgb), 0.22) !important; }
-        html.custom-accent .border-red-400\/30, html.custom-accent .border-red-500\/30, html.custom-accent .border-red-500\/40, html.custom-accent .border-red-500\/50, html.custom-accent .border-red-500\/60, html.custom-accent .border-red-500\/70, html.custom-accent .border-red-800\/50, html.custom-accent .border-red-800\/40, html.custom-accent .border-red-800\/60, html.custom-accent .border-red-800\/70, html.custom-accent .border-red-900\/30, html.custom-accent .border-red-900\/40, html.custom-accent .border-red-900\/50, html.custom-accent .border-red-950\/60, html.custom-accent .hover\:border-red-500\/50:hover, html.custom-accent .hover\:border-red-500\/60:hover, html.custom-accent .hover\:border-red-600\/50:hover, html.custom-accent .group:hover .group-hover\:border-red-400, html.custom-accent .focus\:border-red-500:focus, html.custom-accent #user-input { border-color: rgba(var(--accent-rgb), 0.55) !important; }
+        html.custom-accent .border-red-400\/30, html.custom-accent .border-red-500\/30, html.custom-accent .border-red-500\/40, html.custom-accent .border-red-500\/50, html.custom-accent .border-red-500\/60, html.custom-accent .border-red-500\/70, html.custom-accent .border-red-800\/50, html.custom-accent .border-red-800\/40, html.custom-accent .border-red-800\/60, html.custom-accent .border-red-800\/70, html.custom-accent .border-red-900\/30, html.custom-accent .border-red-900\/40, html.custom-accent .border-red-900\/50, html.custom-accent .border-red-950\/60, html.custom-accent .hover\:border-red-500\/50:hover, html.custom-accent .hover\:border-red-500\/60:hover, html.custom-accent .hover\:border-red-600\/50:hover, html.custom-accent .group:hover .group-hover\:border-red-400, html.custom-accent .focus\:border-red-500:focus { border-color: rgba(var(--accent-rgb), 0.55) !important; }
         html.custom-accent .from-red-600, html.custom-accent .from-red-500, html.custom-accent .hover\:from-red-500:hover { --tw-gradient-from: var(--accent-hex) var(--tw-gradient-from-position) !important; --tw-gradient-to: rgba(var(--accent-rgb), 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
         html.custom-accent .via-red-400 { --tw-gradient-to: rgba(var(--accent-rgb), 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--accent-light) var(--tw-gradient-via-position), var(--tw-gradient-to) !important; }
         html.custom-accent .to-red-700, html.custom-accent .to-red-900, html.custom-accent .to-rose-600, html.custom-accent .hover\:to-red-600:hover { --tw-gradient-to: var(--accent-dark) var(--tw-gradient-to-position) !important; }
@@ -384,6 +364,26 @@
             overflow-wrap: anywhere;
             word-break: break-word;
             max-width: 100%;
+        }
+
+        /* === CORRIGIR BORDA DO INPUT DO USUÁRIO EM TODOS OS TEMAS === */
+        html.light #user-input {
+            background-color: #ffffff;
+            color: #0f172a;
+            border-color: #7dd3fc;
+        }
+        html.light #user-input:focus {
+            border-color: #0284c7;
+            box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.25);
+        }
+        html.custom-accent #user-input,
+        html.light.custom-accent #user-input {
+            border-color: rgba(var(--accent-rgb), 0.65) !important;
+        }
+        html.custom-accent #user-input:focus,
+        html.light.custom-accent #user-input:focus {
+            border-color: var(--accent-hex) !important;
+            box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.32) !important;
         }
     </style>
 </head>
@@ -554,7 +554,7 @@
                                 </div>
 
                                 <form id="account-auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-2">
-                                    <input type="text" id="auth-username" required minlength="3" maxlength="24" placeholder="Nome de usuário" class="w-full px-2.5 py-1.5 rounded-lg bg-black/90 border border-zinc-800 focus:border-red-500 text-xs text-zinc-100 placeholder-zinc-500 outline-none" />
+                                    <input type="text" id="auth-username" required minlength="3" maxlength="24" placeholder="Usuário ou e-mail" class="w-full px-2.5 py-1.5 rounded-lg bg-black/90 border border-zinc-800 focus:border-red-500 text-xs text-zinc-100 placeholder-zinc-500 outline-none" />
                                     <input type="email" id="auth-email" maxlength="64" placeholder="E-mail" class="hidden w-full px-2.5 py-1.5 rounded-lg bg-black/90 border border-zinc-800 focus:border-red-500 text-xs text-zinc-100 placeholder-zinc-500 outline-none" />
                                     <input type="password" id="auth-password" required minlength="4" maxlength="32" placeholder="Senha" class="w-full px-2.5 py-1.5 rounded-lg bg-black/90 border border-zinc-800 focus:border-red-500 text-xs text-zinc-100 placeholder-zinc-500 outline-none" />
                                     <p id="auth-feedback-msg" class="hidden text-[10px] font-mono text-red-400 leading-snug"></p>
@@ -1451,6 +1451,7 @@
                 htmlEl.style.setProperty('--accent-dark', shadeHexColor(colorVal, -0.25));
             }
             if (typeof NexusBot !== 'undefined' && NexusBot.syncTheme) NexusBot.syncTheme();
+            if (typeof updateSystemCursorColor === 'function') updateSystemCursorColor();
             if (!skipPersist && typeof persistActiveAccountState === 'function') persistActiveAccountState();
         }
 
@@ -1520,131 +1521,179 @@
                 }
             }
             if (typeof NexusBot !== 'undefined' && NexusBot.syncTheme) NexusBot.syncTheme();
+            if (typeof updateSystemCursorColor === 'function') updateSystemCursorColor();
             if (!skipPersist && typeof persistActiveAccountState === 'function') persistActiveAccountState();
         }
 
-        // === SISTEMA DE CONTAS LOCAIS ===
+        // === SISTEMA DE CONTAS (NUVEM SUPABASE + FALLBACK LOCAL) ===
         const ACCOUNTS_STORAGE_KEY = 'nexus_rig_accounts_v1';
+        const ACCOUNTS_BACKUP_KEY = 'nexus_rig_accounts_backup_v1';
         const ACTIVE_SESSION_KEY = 'nexus_rig_active_user_v1';
+        const ACTIVE_TOKEN_KEY = 'nexus_rig_active_token_v1';
         let authMode = 'login';
         let activeUsername = null;
+        let activeAuthToken = null;
         let isRestoringAccount = false;
         let syncFeedbackTimer = null;
+        let cloudSyncDebounce = null;
+        let memoryAccountsCache = {};
+
+        async function callAuthEndpoint(path, bodyObj) {
+            if (!window.location.protocol.startsWith('http')) {
+                return { status: 503, data: { detail: 'CLOUD_DB_NOT_CONFIGURED' } };
+            }
+            let resp = await fetch(`/api${path}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(bodyObj)
+            });
+            if (resp.status === 404) {
+                resp = await fetch(path, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(bodyObj)
+                });
+            }
+            const data = await resp.json().catch(() => ({}));
+            return { status: resp.status, data };
+        }
+
+        function syncAccountsToIndexedDB(dbObj) {
+            try {
+                if (!window.indexedDB) return;
+                const req = indexedDB.open('NexusRigAccountsDB', 1);
+                req.onupgradeneeded = (ev) => {
+                    const idb = ev.target.result;
+                    if (!idb.objectStoreNames.contains('accounts')) {
+                        idb.createObjectStore('accounts');
+                    }
+                };
+                req.onsuccess = (ev) => {
+                    try {
+                        const idb = ev.target.result;
+                        const tx = idb.transaction('accounts', 'readwrite');
+                        tx.objectStore('accounts').put(JSON.stringify(dbObj), 'users_v1');
+                    } catch (_) {}
+                };
+            } catch (_) {}
+        }
+
+        function hydrateAccountsFromIndexedDB() {
+            try {
+                if (!window.indexedDB) return;
+                const req = indexedDB.open('NexusRigAccountsDB', 1);
+                req.onupgradeneeded = (ev) => {
+                    const idb = ev.target.result;
+                    if (!idb.objectStoreNames.contains('accounts')) {
+                        idb.createObjectStore('accounts');
+                    }
+                };
+                req.onsuccess = (ev) => {
+                    try {
+                        const idb = ev.target.result;
+                        const tx = idb.transaction('accounts', 'readonly');
+                        const getReq = tx.objectStore('accounts').get('users_v1');
+                        getReq.onsuccess = () => {
+                            if (getReq.result) {
+                                const parsed = JSON.parse(getReq.result);
+                                const current = loadAccountsDB();
+                                const merged = { ...parsed, ...current };
+                                memoryAccountsCache = merged;
+                                localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(merged));
+                                localStorage.setItem(ACCOUNTS_BACKUP_KEY, JSON.stringify(merged));
+                            }
+                        };
+                    } catch (_) {}
+                };
+            } catch (_) {}
+        }
 
         function loadAccountsDB() {
-            try { return JSON.parse(localStorage.getItem(ACCOUNTS_STORAGE_KEY) || '{}'); }
-            catch (_) { return {}; }
+            try {
+                const rawPrimary = localStorage.getItem(ACCOUNTS_STORAGE_KEY);
+                const rawBackup = localStorage.getItem(ACCOUNTS_BACKUP_KEY);
+                const primary = rawPrimary ? JSON.parse(rawPrimary) : {};
+                const backup = rawBackup ? JSON.parse(rawBackup) : {};
+                const merged = { ...memoryAccountsCache, ...backup, ...primary };
+                memoryAccountsCache = merged;
+                return merged;
+            } catch (_) {
+                return { ...memoryAccountsCache };
+            }
         }
 
         function saveAccountsDB(db) {
-            try { localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(db)); }
-            catch (_) {}
+            memoryAccountsCache = { ...db };
+            const serialized = JSON.stringify(memoryAccountsCache);
+            try { localStorage.setItem(ACCOUNTS_STORAGE_KEY, serialized); } catch (_) {}
+            try { localStorage.setItem(ACCOUNTS_BACKUP_KEY, serialized); } catch (_) {}
+            syncAccountsToIndexedDB(memoryAccountsCache);
         }
 
-        function pulseAccountSavedStatus() {
-            const statusEl = document.getElementById('account-sync-status');
-            if (!statusEl) return;
-            statusEl.textContent = t('account_saved_now');
-            statusEl.className = 'text-[10px] font-mono text-emerald-400 font-semibold';
-            if (syncFeedbackTimer) clearTimeout(syncFeedbackTimer);
-            syncFeedbackTimer = setTimeout(() => {
-                if (statusEl) {
-                    statusEl.textContent = t('account_synced_hint');
-                    statusEl.className = 'text-[10px] font-mono text-zinc-400';
+        hydrateAccountsFromIndexedDB();
+
+        function showAuthFeedback(msg) {
+            const el = document.getElementById('auth-feedback-msg');
+            if (!el) return;
+            if (!msg) {
+                el.textContent = '';
+                el.classList.add('hidden');
+            } else {
+                el.textContent = msg;
+                el.classList.remove('hidden');
+            }
+        }
+
+        function syncAccountTexts() {
+            const tabLogin = document.getElementById('auth-tab-login');
+            const tabReg = document.getElementById('auth-tab-register');
+            const userInp = document.getElementById('auth-username');
+            const emailInp = document.getElementById('auth-email');
+            const passInp = document.getElementById('auth-password');
+            const subBtn = document.getElementById('auth-submit-btn');
+            const pill = document.getElementById('account-status-pill');
+
+            if (authMode === 'register') {
+                if (tabReg) tabReg.className = 'py-1 px-2 rounded-md bg-zinc-800 text-white font-semibold transition-all cursor-pointer';
+                if (tabLogin) tabLogin.className = 'py-1 px-2 rounded-md text-zinc-400 hover:text-white transition-all cursor-pointer';
+                if (userInp) userInp.placeholder = t('auth_user_placeholder');
+                if (emailInp) {
+                    emailInp.classList.remove('hidden');
+                    emailInp.required = true;
+                    emailInp.placeholder = t('auth_email_placeholder');
                 }
-            }, 2200);
-        }
+                if (subBtn) subBtn.textContent = t('auth_btn_register');
+            } else {
+                if (tabLogin) tabLogin.className = 'py-1 px-2 rounded-md bg-zinc-800 text-white font-semibold transition-all cursor-pointer';
+                if (tabReg) tabReg.className = 'py-1 px-2 rounded-md text-zinc-400 hover:text-white transition-all cursor-pointer';
+                if (userInp) userInp.placeholder = t('auth_user_or_email_placeholder');
+                if (emailInp) {
+                    emailInp.classList.add('hidden');
+                    emailInp.required = false;
+                }
+                if (subBtn) subBtn.textContent = t('auth_btn_login');
+            }
 
-        function persistActiveAccountState() {
-            if (!activeUsername || isRestoringAccount) return;
-            const db = loadAccountsDB();
-            if (!db[activeUsername]) return;
-            const safeHistory = typeof chatHistory !== 'undefined' && Array.isArray(chatHistory)
-                ? JSON.parse(JSON.stringify(chatHistory))
-                : [];
-            db[activeUsername] = {
-                ...db[activeUsername],
-                theme: currentThemeMode,
-                accent: currentAccentColor,
-                siteFont: currentSiteFont,
-                userFont: currentUserFont,
-                botFont: currentBotFont,
-                lang: currentLang,
-                chatCleared: typeof chatClearedState !== 'undefined' ? Boolean(chatClearedState) : false,
-                chatHistory: safeHistory,
-                updatedAt: Date.now()
-            };
-            saveAccountsDB(db);
-            pulseAccountSavedStatus();
+            if (passInp) passInp.placeholder = t('auth_pass_placeholder');
+            if (pill && !activeUsername) pill.textContent = t('account_guest_badge');
         }
 
         function switchAuthTab(mode) {
             authMode = mode === 'register' ? 'register' : 'login';
-            const tabLogin = document.getElementById('auth-tab-login');
-            const tabReg = document.getElementById('auth-tab-register');
-            const userInput = document.getElementById('auth-username');
-            const emailInput = document.getElementById('auth-email');
-            const submitBtn = document.getElementById('auth-submit-btn');
-            const feedback = document.getElementById('auth-feedback-msg');
-
-            if (feedback) {
-                feedback.classList.add('hidden');
-                feedback.textContent = '';
-            }
-            if (tabLogin && tabReg) {
-                if (authMode === 'login') {
-                    tabLogin.className = 'py-1 px-2 rounded-md bg-zinc-800 text-white font-semibold transition-all cursor-pointer';
-                    tabReg.className = 'py-1 px-2 rounded-md text-zinc-400 hover:text-white transition-all cursor-pointer';
-                    if (emailInput) {
-                        emailInput.classList.add('hidden');
-                        emailInput.required = false;
-                        emailInput.value = '';
-                    }
-                    if (userInput) userInput.placeholder = t('auth_user_or_email_placeholder');
-                } else {
-                    tabReg.className = 'py-1 px-2 rounded-md bg-zinc-800 text-white font-semibold transition-all cursor-pointer';
-                    tabLogin.className = 'py-1 px-2 rounded-md text-zinc-400 hover:text-white transition-all cursor-pointer';
-                    if (emailInput) {
-                        emailInput.classList.remove('hidden');
-                        emailInput.required = true;
-                    }
-                    if (userInput) userInput.placeholder = t('auth_user_placeholder');
-                }
-            }
-            if (submitBtn) submitBtn.textContent = authMode === 'register' ? t('auth_btn_register') : t('auth_btn_login');
-        }
-
-        function showAuthFeedback(msg, isError = true) {
-            const feedback = document.getElementById('auth-feedback-msg');
-            if (!feedback) return;
-            feedback.textContent = msg;
-            feedback.className = `text-[10px] font-mono leading-snug ${isError ? 'text-red-400' : 'text-emerald-400'}`;
-            feedback.classList.remove('hidden');
-        }
-
-        function syncAccountTexts() {
-            const userField = document.getElementById('auth-username');
-            const emailField = document.getElementById('auth-email');
-            const passField = document.getElementById('auth-password');
-            const submitBtn = document.getElementById('auth-submit-btn');
-            const pill = document.getElementById('account-status-pill');
-
-            if (userField) userField.placeholder = authMode === 'register' ? t('auth_user_placeholder') : t('auth_user_or_email_placeholder');
-            if (emailField) emailField.placeholder = t('auth_email_placeholder');
-            if (passField) passField.placeholder = t('auth_pass_placeholder');
-            if (submitBtn) submitBtn.textContent = authMode === 'register' ? t('auth_btn_register') : t('auth_btn_login');
-            if (pill && !activeUsername) pill.textContent = t('account_guest_badge');
+            showAuthFeedback('');
+            syncAccountTexts();
         }
 
         function updateAccountUI() {
             const guestView = document.getElementById('account-guest-view');
             const loggedView = document.getElementById('account-logged-view');
-            const pill = document.getElementById('account-status-pill');
             const nameDisplay = document.getElementById('logged-username-display');
             const emailDisplay = document.getElementById('logged-email-display');
+            const pill = document.getElementById('account-status-pill');
             const confirmBox = document.getElementById('delete-account-confirm-box');
 
             if (confirmBox) confirmBox.classList.add('hidden');
+            showAuthFeedback('');
 
             if (activeUsername) {
                 const db = loadAccountsDB();
@@ -1665,6 +1714,7 @@
                     pill.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400';
                 }
             }
+            syncAccountTexts();
             lucide.createIcons();
         }
 
@@ -1679,23 +1729,72 @@
                 if (accData.botFont) setBotFont(accData.botFont, true);
                 if (Array.isArray(accData.chatHistory)) {
                     chatHistory = JSON.parse(JSON.stringify(accData.chatHistory));
-                    chatClearedState = Boolean(accData.chatCleared) && chatHistory.length === 0;
                 }
-                if (accData.lang) {
-                    setLanguage(accData.lang, true);
-                } else if (typeof renderChatHistory === 'function') {
-                    renderChatHistory();
-                }
+                chatClearedState = Boolean(accData.chatCleared);
+                if (accData.lang) setLanguage(accData.lang, true);
+                else renderChatHistory();
             } finally {
                 isRestoringAccount = false;
             }
         }
 
-        function handleAuthSubmit(e) {
+        function pulseAccountSavedStatus() {
+            const statusEl = document.getElementById('account-sync-status');
+            if (!statusEl) return;
+            statusEl.textContent = t('account_saved_now');
+            statusEl.className = 'text-[10px] font-mono text-emerald-400 font-semibold';
+            if (syncFeedbackTimer) clearTimeout(syncFeedbackTimer);
+            syncFeedbackTimer = setTimeout(() => {
+                if (statusEl) {
+                    statusEl.textContent = t('account_synced_hint');
+                    statusEl.className = 'text-[10px] font-mono text-zinc-400';
+                }
+            }, 2200);
+        }
+
+        function persistActiveAccountState() {
+            if (!activeUsername || isRestoringAccount) return;
+            const db = loadAccountsDB();
+            const existing = db[activeUsername] || {};
+            const safeHistory = typeof chatHistory !== 'undefined' && Array.isArray(chatHistory)
+                ? JSON.parse(JSON.stringify(chatHistory))
+                : [];
+            const profileSnapshot = {
+                theme: currentThemeMode,
+                accent: currentAccentColor,
+                siteFont: currentSiteFont,
+                userFont: currentUserFont,
+                botFont: currentBotFont,
+                lang: currentLang,
+                chatCleared: typeof chatClearedState !== 'undefined' ? Boolean(chatClearedState) : false,
+                chatHistory: safeHistory,
+                updatedAt: Date.now()
+            };
+            db[activeUsername] = {
+                ...existing,
+                ...profileSnapshot
+            };
+            saveAccountsDB(db);
+            pulseAccountSavedStatus();
+
+            if (activeAuthToken) {
+                if (cloudSyncDebounce) clearTimeout(cloudSyncDebounce);
+                cloudSyncDebounce = setTimeout(() => {
+                    callAuthEndpoint('/auth/sync', {
+                        username: activeUsername,
+                        auth_token: activeAuthToken,
+                        profile: profileSnapshot
+                    }).catch(() => {});
+                }, 600);
+            }
+        }
+
+        async function handleAuthSubmit(e) {
             if (e) e.preventDefault();
             const userInput = document.getElementById('auth-username');
             const emailInput = document.getElementById('auth-email');
             const passInput = document.getElementById('auth-password');
+            const submitBtn = document.getElementById('auth-submit-btn');
             if (!userInput || !passInput) return;
 
             const rawUser = userInput.value.trim();
@@ -1710,22 +1809,11 @@
                 return;
             }
 
-            const db = loadAccountsDB();
+            if (submitBtn) submitBtn.disabled = true;
 
-            if (authMode === 'register') {
-                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (!rawEmail || !emailRegex.test(rawEmail)) {
-                    showAuthFeedback(currentLang === 'en' ? 'Please enter a valid email address.' : 'Insira um endereço de e-mail válido.');
-                    return;
-                }
-                if (db[key]) {
-                    showAuthFeedback(currentLang === 'en' ? 'This username already exists. Try signing in.' : 'Este nome de usuário já existe. Tente entrar.');
-                    return;
-                }
-                db[key] = {
-                    displayName: rawUser,
-                    email: rawEmail,
-                    password: pass,
+            try {
+                const db = loadAccountsDB();
+                const currentProfileSnapshot = {
                     theme: currentThemeMode,
                     accent: currentAccentColor,
                     siteFont: currentSiteFont,
@@ -1735,34 +1823,120 @@
                     chatCleared: typeof chatClearedState !== 'undefined' ? Boolean(chatClearedState) : false,
                     chatHistory: typeof chatHistory !== 'undefined' ? JSON.parse(JSON.stringify(chatHistory)) : []
                 };
-                saveAccountsDB(db);
-                activeUsername = key;
-                localStorage.setItem(ACTIVE_SESSION_KEY, key);
-                userInput.value = '';
-                if (emailInput) emailInput.value = '';
-                passInput.value = '';
-                updateAccountUI();
-                if (typeof renderChatHistory === 'function') renderChatHistory();
-                showToast(currentLang === 'en' ? `Account "${rawUser}" created!` : `Conta "${rawUser}" criada com sucesso!`);
-            } else {
-                let matchedKey = db[key] ? key : null;
-                if (!matchedKey && rawUser.includes('@')) {
-                    matchedKey = Object.keys(db).find((k) => db[k] && db[k].email && db[k].email.toLowerCase() === key) || null;
+
+                if (authMode === 'register') {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!rawEmail || !emailRegex.test(rawEmail)) {
+                        showAuthFeedback(currentLang === 'en' ? 'Please enter a valid email address.' : 'Insira um endereço de e-mail válido.');
+                        return;
+                    }
+
+                    const cloudRes = await callAuthEndpoint('/auth/register', {
+                        username: rawUser,
+                        email: rawEmail,
+                        password: pass,
+                        profile: currentProfileSnapshot
+                    });
+
+                    if (cloudRes.status === 200 && cloudRes.data?.ok) {
+                        const cloudKey = cloudRes.data.username_key || key;
+                        db[cloudKey] = {
+                            displayName: cloudRes.data.display_name || rawUser,
+                            email: cloudRes.data.email || rawEmail,
+                            ...currentProfileSnapshot
+                        };
+                        saveAccountsDB(db);
+                        activeUsername = cloudKey;
+                        activeAuthToken = cloudRes.data.auth_token || null;
+                        localStorage.setItem(ACTIVE_SESSION_KEY, cloudKey);
+                        if (activeAuthToken) localStorage.setItem(ACTIVE_TOKEN_KEY, activeAuthToken);
+                    } else if (cloudRes.status === 409) {
+                        showAuthFeedback(currentLang === 'en' ? 'Username or email already registered.' : 'Este usuário ou e-mail já está cadastrado.');
+                        return;
+                    } else if (cloudRes.status === 503) {
+                        if (db[key]) {
+                            showAuthFeedback(currentLang === 'en' ? 'This username already exists. Try signing in.' : 'Este nome de usuário já existe. Tente entrar.');
+                            return;
+                        }
+                        db[key] = {
+                            displayName: rawUser,
+                            email: rawEmail,
+                            password: pass,
+                            ...currentProfileSnapshot
+                        };
+                        saveAccountsDB(db);
+                        activeUsername = key;
+                        activeAuthToken = null;
+                        localStorage.setItem(ACTIVE_SESSION_KEY, key);
+                        localStorage.removeItem(ACTIVE_TOKEN_KEY);
+                    } else {
+                        showAuthFeedback(cloudRes.data?.detail || 'Erro ao criar conta.');
+                        return;
+                    }
+
+                    userInput.value = '';
+                    if (emailInput) emailInput.value = '';
+                    passInput.value = '';
+                    updateAccountUI();
+                    if (typeof renderChatHistory === 'function') renderChatHistory();
+                    showToast(currentLang === 'en' ? `Account "${rawUser}" created!` : `Conta "${rawUser}" criada com sucesso!`);
+                } else {
+                    const cloudRes = await callAuthEndpoint('/auth/login', {
+                        identifier: rawUser,
+                        password: pass
+                    });
+
+                    if (cloudRes.status === 200 && cloudRes.data?.ok) {
+                        const cloudKey = cloudRes.data.username_key || key;
+                        const mergedAcc = {
+                            displayName: cloudRes.data.display_name || rawUser,
+                            email: cloudRes.data.email || '',
+                            ...(cloudRes.data.profile || {})
+                        };
+                        db[cloudKey] = mergedAcc;
+                        saveAccountsDB(db);
+                        activeUsername = cloudKey;
+                        activeAuthToken = cloudRes.data.auth_token || null;
+                        localStorage.setItem(ACTIVE_SESSION_KEY, cloudKey);
+                        if (activeAuthToken) localStorage.setItem(ACTIVE_TOKEN_KEY, activeAuthToken);
+                        userInput.value = '';
+                        if (emailInput) emailInput.value = '';
+                        passInput.value = '';
+                        updateAccountUI();
+                        applyAccountPreferences(mergedAcc);
+                        if (typeof renderChatHistory === 'function') renderChatHistory();
+                        showToast(currentLang === 'en' ? `Welcome back, ${mergedAcc.displayName}!` : `Bem-vindo de volta, ${mergedAcc.displayName}!`);
+                        return;
+                    }
+
+                    if (cloudRes.status === 401) {
+                        showAuthFeedback(currentLang === 'en' ? 'Invalid username/email or password.' : 'Usuário/e-mail ou senha incorretos.');
+                        return;
+                    }
+
+                    let matchedKey = db[key] ? key : null;
+                    if (!matchedKey && rawUser.includes('@')) {
+                        matchedKey = Object.keys(db).find((k) => db[k] && db[k].email && db[k].email.toLowerCase() === key) || null;
+                    }
+                    const account = matchedKey ? db[matchedKey] : null;
+                    if (!account || account.password !== pass) {
+                        showAuthFeedback(currentLang === 'en' ? 'Invalid username/email or password.' : 'Usuário/e-mail ou senha incorretos.');
+                        return;
+                    }
+                    activeUsername = matchedKey;
+                    activeAuthToken = null;
+                    localStorage.setItem(ACTIVE_SESSION_KEY, matchedKey);
+                    localStorage.removeItem(ACTIVE_TOKEN_KEY);
+                    userInput.value = '';
+                    if (emailInput) emailInput.value = '';
+                    passInput.value = '';
+                    updateAccountUI();
+                    applyAccountPreferences(account);
+                    if (typeof renderChatHistory === 'function') renderChatHistory();
+                    showToast(currentLang === 'en' ? `Welcome back, ${account.displayName || rawUser}!` : `Bem-vindo de volta, ${account.displayName || rawUser}!`);
                 }
-                const account = matchedKey ? db[matchedKey] : null;
-                if (!account || account.password !== pass) {
-                    showAuthFeedback(currentLang === 'en' ? 'Invalid username/email or password.' : 'Usuário/e-mail ou senha incorretos.');
-                    return;
-                }
-                activeUsername = matchedKey;
-                localStorage.setItem(ACTIVE_SESSION_KEY, matchedKey);
-                userInput.value = '';
-                if (emailInput) emailInput.value = '';
-                passInput.value = '';
-                updateAccountUI();
-                applyAccountPreferences(account);
-                if (typeof renderChatHistory === 'function') renderChatHistory();
-                showToast(currentLang === 'en' ? `Welcome back, ${account.displayName || rawUser}!` : `Bem-vindo de volta, ${account.displayName || rawUser}!`);
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
             }
         }
 
@@ -1782,12 +1956,14 @@
             persistActiveAccountState();
             const prevUser = activeUsername;
             activeUsername = null;
+            activeAuthToken = null;
             localStorage.removeItem(ACTIVE_SESSION_KEY);
+            localStorage.removeItem(ACTIVE_TOKEN_KEY);
             resetPreferencesToDefault();
             updateAccountUI();
             showToast(currentLang === 'en'
-                ? `Signed out of ${prevUser}. Settings restored to default.`
-                : `Você saiu da conta ${prevUser}. Definições restauradas para o padrão.`);
+                ? `Signed out of ${prevUser}. Your account remains saved.`
+                : `Você saiu da conta ${prevUser}. Seu cadastro continua salvo.`);
         }
 
         function requestDeleteAccount() {
@@ -1800,16 +1976,28 @@
             if (confirmBox) confirmBox.classList.add('hidden');
         }
 
-        function confirmDeleteAccount() {
+        async function confirmDeleteAccount() {
             if (!activeUsername) return;
+            const userToDelete = activeUsername;
+            const tokenToDelete = activeAuthToken;
             const db = loadAccountsDB();
-            const deletedName = db[activeUsername]?.displayName || activeUsername;
-            delete db[activeUsername];
+            const deletedName = db[userToDelete]?.displayName || userToDelete;
+            delete db[userToDelete];
             saveAccountsDB(db);
             activeUsername = null;
+            activeAuthToken = null;
             localStorage.removeItem(ACTIVE_SESSION_KEY);
+            localStorage.removeItem(ACTIVE_TOKEN_KEY);
             resetPreferencesToDefault();
             updateAccountUI();
+
+            if (tokenToDelete) {
+                callAuthEndpoint('/auth/delete', {
+                    username: userToDelete,
+                    auth_token: tokenToDelete
+                }).catch(() => {});
+            }
+
             showToast(currentLang === 'en'
                 ? `Account "${deletedName}" permanently deleted and settings restored to default.`
                 : `Conta "${deletedName}" excluída e definições restauradas para o padrão.`);
@@ -2264,6 +2452,32 @@
                 if (hasActiveEnergy) rafId = requestAnimationFrame(renderCircuits);
             }
         })();
+
+        // === CURSOR NATIVO COM COR ADAPTADA AO TEMA ===
+        function updateSystemCursorColor() {
+            const fillHex = currentAccentColor !== 'default'
+                ? currentAccentColor
+                : (currentThemeMode === 'light' ? '#0284c7' : '#ef4444');
+            const strokeHex = currentThemeMode === 'light' ? '#0f172a' : '#ffffff';
+
+            const defaultSvg = `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M4 2L20 12.5L12.2 14.3L9.2 21.5L4 2Z' fill='${fillHex}' stroke='${strokeHex}' stroke-width='1.6' stroke-linejoin='round'/></svg>`;
+            const pointerSvg = `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M9 2v9.2l-2.6-2.2c-.8-.7-2-.6-2.7.2-.6.7-.6 1.8.1 2.5l6.4 7.1c.9 1 2.2 1.6 3.6 1.6h3.2c2.5 0 4.5-2 4.5-4.5v-5.2c0-1.1-.9-2-2-2-.4 0-.8.1-1.1.3-.3-.9-1.1-1.5-2.1-1.5-.4 0-.8.1-1.1.3-.3-.9-1.1-1.5-2.1-1.5-.4 0-.8.1-1.1.3V2c0-1.1-.9-2-2-2s-2 .9-2 2z' fill='${fillHex}' stroke='${strokeHex}' stroke-width='1.4' stroke-linejoin='round'/></svg>`;
+
+            const defaultUri = `url("data:image/svg+xml,${encodeURIComponent(defaultSvg)}") 4 2, auto`;
+            const pointerUri = `url("data:image/svg+xml,${encodeURIComponent(pointerSvg)}") 9 2, pointer`;
+
+            let styleTag = document.getElementById('dynamic-theme-cursor-style');
+            if (!styleTag) {
+                styleTag = document.createElement('style');
+                styleTag.id = 'dynamic-theme-cursor-style';
+                document.head.appendChild(styleTag);
+            }
+            styleTag.textContent = `
+                html, body { cursor: ${defaultUri}; }
+                a, button, select, label, [role="button"], .cursor-pointer, input[type="color"], input[type="checkbox"], input[type="radio"] { cursor: ${pointerUri} !important; }
+            `;
+        }
+        updateSystemCursorColor();
 
         function interactWithNexusBot() {
             NexusBot.handleUserClick();
@@ -3052,62 +3266,63 @@
             if (!text) return;
 
             const scenarioNum = inputEl && inputEl.dataset.scenarioNum ? Number(inputEl.dataset.scenarioNum) : null;
+            if (inputEl) {
+                inputEl.value = '';
+                inputEl.dataset.scenarioNum = '';
+            }
 
             isProcessing = true;
             if (sendBtn) sendBtn.disabled = true;
-            inputEl.value = '';
-            if (inputEl) inputEl.dataset.scenarioNum = '';
 
             const userEntry = appendUserMessage(text, scenarioNum);
-            const loaderCtrl = appendLoadingIndicator();
             NexusBot.setMood('thinking', t('bot_analyzing'));
+            const loader = appendLoadingIndicator();
 
             try {
-                let resultData;
+                let result;
                 try {
-                    resultData = await fetchBackendAnalysis(text);
-                } catch (fetchErr) {
-                    const isOfflineOrPreview =
-                        !window.location.protocol.startsWith('http') ||
-                        fetchErr.message === 'NO_HTTP_SERVER' ||
-                        fetchErr instanceof TypeError ||
-                        /HTTP (404|405|501|502|503)/.test(fetchErr.message || '');
-
-                    if (isOfflineOrPreview) {
-                        await new Promise(resolve => setTimeout(resolve, 600));
-                        resultData = getSimulatedDemoResponse(text, scenarioNum);
+                    result = await fetchBackendAnalysis(text);
+                } catch (netErr) {
+                    if (netErr && netErr.message === 'NO_HTTP_SERVER') {
+                        result = getSimulatedDemoResponse(text, scenarioNum);
+                        updateQuotaUI({ mode: 'offline' });
                     } else {
-                        throw fetchErr;
+                        throw netErr;
                     }
                 }
 
-                if (resultData && resultData.prompt_pt) userEntry.textPt = resultData.prompt_pt;
-                if (resultData && resultData.prompt_en) userEntry.textEn = resultData.prompt_en;
+                if (result && result.prompt_pt) userEntry.textPt = result.prompt_pt;
+                if (result && result.prompt_en) userEntry.textEn = result.prompt_en;
 
-                if (resultData && resultData.quota_info) {
-                    updateQuotaUI({ ...resultData.quota_info, mode: 'live' });
-                } else {
-                    refreshQuotaStatus(false);
+                if (result && result.quota_info) {
+                    updateQuotaUI({ ...result.quota_info, mode: 'live' });
+                    const modelInd = document.getElementById('model-indicator');
+                    if (modelInd && result.quota_info.model) {
+                        modelInd.textContent = currentLang === 'en'
+                            ? `Model: ${result.quota_info.model}`
+                            : `Modelo: ${result.quota_info.model}`;
+                    }
                 }
 
-                await loaderCtrl.completeAndLaunch();
-                appendAIRecommendation(resultData);
+                await loader.completeAndLaunch();
+                appendAIRecommendation(result);
                 persistActiveAccountState();
-                if (resultData.fora_de_escopo) {
+
+                if (result && result.fora_de_escopo) {
                     NexusBot.setMood('alert', t('bot_scope_only'));
                 } else {
                     NexusBot.setMood('success', t('bot_ready'));
                 }
-
-            } catch (error) {
-                loaderCtrl.removeImmediate();
-                appendErrorMessage(error.message);
-                NexusBot.setMood('alert', 'Falha na conexão!');
-                showToast("Erro: " + error.message);
+            } catch (err) {
+                loader.removeImmediate();
+                const errMsg = (err && err.message) ? err.message : 'Erro desconhecido ao processar solicitação.';
+                appendErrorMessage(errMsg);
+                persistActiveAccountState();
+                NexusBot.setMood('alert', 'Erro na análise!');
             } finally {
                 isProcessing = false;
-                sendBtn.disabled = false;
-                inputEl.focus();
+                if (sendBtn) sendBtn.disabled = false;
+                if (inputEl) inputEl.focus();
             }
         }
 
@@ -3115,14 +3330,17 @@
         (function bootstrapAppSession() {
             try {
                 const savedKey = localStorage.getItem(ACTIVE_SESSION_KEY);
+                const savedToken = localStorage.getItem(ACTIVE_TOKEN_KEY);
                 if (savedKey) {
                     const db = loadAccountsDB();
                     if (db[savedKey]) {
                         activeUsername = savedKey;
+                        activeAuthToken = savedToken || null;
                         updateAccountUI();
                         applyAccountPreferences(db[savedKey]);
                     } else {
                         localStorage.removeItem(ACTIVE_SESSION_KEY);
+                        localStorage.removeItem(ACTIVE_TOKEN_KEY);
                     }
                 }
             } catch (_) {}
