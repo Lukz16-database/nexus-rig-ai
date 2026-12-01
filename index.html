@@ -39,6 +39,17 @@
             --scrollbar-thumb: #3f1215;
             --scrollbar-thumb-hover: #dc2626;
             --theme-cursor-color: #ef4444;
+            --selection-bg: #dc2626;
+            --selection-text: #ffffff;
+        }
+
+        ::selection {
+            background-color: var(--selection-bg);
+            color: var(--selection-text);
+        }
+        ::-moz-selection {
+            background-color: var(--selection-bg);
+            color: var(--selection-text);
         }
 
         html, body, input, textarea, select, button {
@@ -54,6 +65,8 @@
             --scrollbar-thumb: #7dd3fc;
             --scrollbar-thumb-hover: #0284c7;
             --theme-cursor-color: #0284c7;
+            --selection-bg: #0284c7;
+            --selection-text: #ffffff;
         }
 
         html.custom-accent {
@@ -63,6 +76,16 @@
             --scrollbar-thumb: rgba(var(--accent-rgb), 0.45);
             --scrollbar-thumb-hover: var(--accent-hex);
             --theme-cursor-color: var(--accent-hex);
+            --selection-bg: var(--accent-hex);
+            --selection-text: #ffffff;
+        }
+
+        /* Escala fluida para monitores grandes (2K / Ultrawide) */
+        @media (min-width: 1536px) {
+            html { font-size: 17px; }
+        }
+        @media (min-width: 2100px) {
+            html { font-size: 18.5px; }
         }
 
         @keyframes gizmoScaleBoot {
@@ -233,15 +256,16 @@
             right: 24px;
             z-index: 40;
             user-select: none;
+            pointer-events: none;
             transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
             filter: drop-shadow(0 0 18px rgba(239, 68, 68, 0.55));
         }
 
         @media (max-width: 640px) {
             #nexus-bot-companion {
-                bottom: 14px;
-                right: 14px;
-                transform: scale(0.84);
+                bottom: 12px;
+                right: 12px;
+                transform: scale(0.76);
                 transform-origin: bottom right;
             }
         }
@@ -333,7 +357,7 @@
         html.light .typing-cursor::after { color: #0284c7; }
         html.light #flashlight-aura { background: radial-gradient(145px circle at var(--mouse-x, -500px) var(--mouse-y, -500px), rgba(56, 189, 248, 0.24), rgba(14, 165, 233, 0.1) 45%, transparent 75%); }
         html.light .border-red-400\/30, html.light .border-red-500\/30, html.light .border-red-500\/40, html.light .border-red-500\/50, html.light .border-red-500\/60, html.light .border-red-500\/70, html.light .border-red-800\/50, html.light .border-red-800\/40, html.light .border-red-800\/60, html.light .border-red-800\/70, html.light .border-red-900\/30, html.light .border-red-900\/40, html.light .border-red-900\/50 { border-color: rgba(14, 165, 233, 0.45); }
-        html.light #lang-btn-pt.bg-zinc-800, html.light #lang-btn-en.bg-zinc-800 { background-color: #ffffff; color: #0c4a6e; }
+        html.light #lang-btn-pt.bg-zinc-800, html.light #lang-btn-en.bg-zinc-800, html.light #lang-btn-es.bg-zinc-800 { background-color: #ffffff; color: #0c4a6e; }
         html.light #send-btn, html.light #send-btn span, html.light #send-btn svg, html.light header .bg-gradient-to-br svg { color: #ffffff; }
         html.light #toast { background-color: #ffffff; color: #0c4a6e; }
         html.light #nexus-bot-companion { filter: drop-shadow(0 0 16px rgba(14, 165, 233, 0.55)); }
@@ -413,7 +437,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col cyber-grid selection:bg-red-600 selection:text-white relative overflow-x-hidden">
+<body class="min-h-screen flex flex-col cyber-grid text-white relative overflow-x-hidden">
 
     <!-- Canvas dos Barramentos de Circuito (Redstone Glow) & Aura da Lanterna -->
     <canvas id="circuit-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
@@ -421,23 +445,23 @@
 
     <!-- Navbar -->
     <header class="sticky top-0 z-50 border-b border-red-950/60 bg-black/80 backdrop-blur-md xyz-enter" style="--enter-delay: 40ms;">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 min-h-[4rem] py-2 sm:py-0 flex items-center justify-between gap-2">
             <!-- Logo -->
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-red-600 to-red-900 flex items-center justify-center shadow-lg shadow-red-600/30 border border-red-400/30">
-                    <i data-lucide="cpu" class="w-5 h-5 text-white"></i>
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-gradient-to-br from-red-600 to-red-900 flex items-center justify-center shadow-lg shadow-red-600/30 border border-red-400/30 shrink-0">
+                    <i data-lucide="cpu" class="w-4 h-4 sm:w-5 sm:h-5 text-white"></i>
                 </div>
-                <div class="flex items-center flex-wrap gap-y-1">
-                    <span class="font-bold text-lg tracking-wider text-white">NEXUS <span class="text-red-500">RIG AI</span></span>
-                    <span id="site-version-badge" class="ml-2 text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-zinc-900 text-zinc-300 border border-zinc-700/80" title="Versão atual do sistema">v1.1.4</span>
-                    <span class="hidden sm:inline-block ml-2 text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-red-950/80 text-red-400 border border-red-800/50">Groq Engine</span>
+                <div class="flex items-center flex-wrap gap-y-1 min-w-0">
+                    <span class="font-bold text-base sm:text-lg tracking-wider text-white truncate">NEXUS <span class="text-red-500">RIG AI</span></span>
+                    <span id="site-version-badge" class="ml-1.5 sm:ml-2 text-[10px] font-mono font-bold px-1.5 sm:px-2 py-0.5 rounded bg-zinc-900 text-zinc-300 border border-zinc-700/80" title="Versão atual do sistema">v1.2.0</span>
+                    <span class="hidden md:inline-block ml-2 text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-red-950/80 text-red-400 border border-red-800/50">Groq Engine</span>
                 </div>
             </div>
 
             <!-- Controles da API Groq, Tokens e Idioma -->
-            <div class="flex items-center gap-2 sm:gap-2.5">
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                 <!-- Contador de Créditos / Tokens Restantes da IA -->
-                <button type="button" id="token-quota-badge" onclick="refreshQuotaStatus(true)" class="flex items-center gap-1.5 text-[11px] font-mono px-2.5 sm:px-3 py-1.5 rounded-full bg-zinc-950 border border-zinc-800 hover:border-red-500/60 text-zinc-200 transition-all cursor-pointer" title="Créditos / Tokens restantes da IA (clique para atualizar)">
+                <button type="button" id="token-quota-badge" onclick="refreshQuotaStatus(true)" class="flex items-center gap-1 sm:gap-1.5 text-[11px] font-mono px-2 sm:px-3 py-1.5 rounded-full bg-zinc-950 border border-zinc-800 hover:border-red-500/60 text-zinc-200 transition-all cursor-pointer" title="Créditos / Tokens restantes da IA (clique para atualizar)">
                     <i data-lucide="coins" class="w-3.5 h-3.5 text-red-400 shrink-0"></i>
                     <span data-i18n="tokens_label" class="hidden md:inline text-zinc-400">Tokens:</span>
                     <span id="token-quota-value" class="font-bold text-white">--</span>
@@ -449,9 +473,9 @@
                     <i id="sound-icon" data-lucide="volume-2" class="w-4 h-4 text-red-400"></i>
                 </button>
 
-                <!-- Seletor de Idioma (PT / EN) -->
+                <!-- Seletor de Idioma (PT / EN / ES) -->
                 <div class="flex items-center rounded-full bg-zinc-950 border border-zinc-800 p-0.5 text-xs font-mono" role="group" aria-label="Language selector">
-                    <button type="button" id="lang-btn-pt" onclick="setLanguage('pt')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-800 border border-red-500/70 text-white font-bold shadow-sm transition-all cursor-pointer" title="Português (Brasil / Portugal)">
+                    <button type="button" id="lang-btn-pt" onclick="setLanguage('pt')" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-zinc-800 border border-red-500/70 text-white font-bold shadow-sm transition-all cursor-pointer" title="Português (Brasil / Portugal)">
                         <svg class="w-3.5 h-3.5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                             <rect width="24" height="24" rx="12" fill="#009c3b"/>
                             <polygon points="12,3.5 21.5,12 12,20.5 2.5,12" fill="#ffdf00"/>
@@ -460,7 +484,7 @@
                         </svg>
                         <span>PT</span>
                     </button>
-                    <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-transparent text-zinc-400 hover:text-white transition-all cursor-pointer" title="English (US / UK)">
+                    <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-full border border-transparent text-zinc-400 hover:text-white transition-all cursor-pointer" title="English (US / UK)">
                         <svg class="w-3.5 h-3.5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                             <rect width="24" height="24" rx="12" fill="#b22234"/>
                             <path d="M0 4h24M0 8h24M0 12h24M0 16h24M0 20h24" stroke="#ffffff" stroke-width="1.8"/>
@@ -473,6 +497,14 @@
                         </svg>
                         <span>EN</span>
                     </button>
+                    <button type="button" id="lang-btn-es" onclick="setLanguage('es')" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-full border border-transparent text-zinc-400 hover:text-white transition-all cursor-pointer" title="Español (España / Latinoamérica)">
+                        <svg class="w-3.5 h-3.5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect width="24" height="24" rx="12" fill="#aa151b"/>
+                            <rect y="6.5" width="24" height="11" fill="#f1bf00"/>
+                            <circle cx="8" cy="12" r="2.2" fill="#aa151b"/>
+                        </svg>
+                        <span>ES</span>
+                    </button>
                 </div>
 
                 <!-- Badge de Status da API -->
@@ -483,13 +515,13 @@
 
                 <!-- Menu de Opções -->
                 <div id="options-menu-wrapper" class="relative z-[60]">
-                    <button type="button" id="options-menu-btn" onclick="toggleOptionsMenu(event)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-950 border border-zinc-800 hover:border-red-500/60 text-xs font-mono text-zinc-200 hover:text-white transition-all cursor-pointer" title="Opções">
+                    <button type="button" id="options-menu-btn" onclick="toggleOptionsMenu(event)" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-zinc-950 border border-zinc-800 hover:border-red-500/60 text-xs font-mono text-zinc-200 hover:text-white transition-all cursor-pointer" title="Opções">
                         <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-red-400"></i>
-                        <span data-i18n="options_btn">Opções</span>
+                        <span data-i18n="options_btn" class="hidden sm:inline">Opções</span>
                     </button>
 
                     <!-- Dropdown do Menu de Opções -->
-                    <div id="options-dropdown" class="hidden absolute right-0 mt-2 w-80 max-h-[82vh] overflow-y-auto rounded-2xl bg-zinc-950/95 border border-zinc-800 shadow-2xl p-4 space-y-3.5 z-[70] backdrop-blur-md">
+                    <div id="options-dropdown" class="hidden fixed sm:absolute right-4 sm:right-0 left-4 sm:left-auto top-16 sm:top-auto mt-1 sm:mt-2 sm:w-80 max-h-[82vh] overflow-y-auto rounded-2xl bg-zinc-950/95 border border-zinc-800 shadow-2xl p-4 space-y-3.5 z-[70] backdrop-blur-md">
                         <div class="flex items-center justify-between pb-2 border-b border-zinc-800/80">
                             <span data-i18n="options_title" class="text-xs font-mono font-bold uppercase tracking-wider text-zinc-200">Opções do Sistema</span>
                             <i data-lucide="settings" class="w-3.5 h-3.5 text-red-400"></i>
@@ -549,10 +581,16 @@
                                     <select id="site-font-select" onchange="setSiteFont(this.value)" class="flex-1 min-w-0 px-2 py-1 rounded-lg bg-black/90 border border-zinc-800 focus:border-red-500 text-[11px] text-zinc-100 outline-none cursor-pointer">
                                         <option value="'Inter', sans-serif">Inter (Padrão)</option>
                                         <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+                                        <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
+                                        <option value="'Sora', sans-serif">Sora</option>
+                                        <option value="'Chakra Petch', sans-serif">Chakra Petch</option>
+                                        <option value="'Exo 2', sans-serif">Exo 2</option>
                                         <option value="'Orbitron', sans-serif">Orbitron</option>
                                         <option value="'Rajdhani', sans-serif">Rajdhani</option>
                                         <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                                        <option value="'IBM Plex Mono', monospace">IBM Plex Mono</option>
                                         <option value="'Fira Code', monospace">Fira Code</option>
+                                        <option value="'Share Tech Mono', monospace">Share Tech Mono</option>
                                     </select>
                                 </div>
                                 <div class="flex items-center justify-between gap-2">
@@ -560,10 +598,16 @@
                                     <select id="user-font-select" onchange="setUserFont(this.value)" class="flex-1 min-w-0 px-2 py-1 rounded-lg bg-black/90 border border-zinc-800 focus:border-red-500 text-[11px] text-zinc-100 outline-none cursor-pointer">
                                         <option value="'Inter', sans-serif">Inter (Padrão)</option>
                                         <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+                                        <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
+                                        <option value="'Sora', sans-serif">Sora</option>
+                                        <option value="'Chakra Petch', sans-serif">Chakra Petch</option>
+                                        <option value="'Exo 2', sans-serif">Exo 2</option>
                                         <option value="'Orbitron', sans-serif">Orbitron</option>
                                         <option value="'Rajdhani', sans-serif">Rajdhani</option>
                                         <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                                        <option value="'IBM Plex Mono', monospace">IBM Plex Mono</option>
                                         <option value="'Fira Code', monospace">Fira Code</option>
+                                        <option value="'Share Tech Mono', monospace">Share Tech Mono</option>
                                     </select>
                                 </div>
                                 <div class="flex items-center justify-between gap-2">
@@ -571,10 +615,16 @@
                                     <select id="bot-font-select" onchange="setBotFont(this.value)" class="flex-1 min-w-0 px-2 py-1 rounded-lg bg-black/90 border border-zinc-800 focus:border-red-500 text-[11px] text-zinc-100 outline-none cursor-pointer">
                                         <option value="'Inter', sans-serif">Inter (Padrão)</option>
                                         <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+                                        <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
+                                        <option value="'Sora', sans-serif">Sora</option>
+                                        <option value="'Chakra Petch', sans-serif">Chakra Petch</option>
+                                        <option value="'Exo 2', sans-serif">Exo 2</option>
                                         <option value="'Orbitron', sans-serif">Orbitron</option>
                                         <option value="'Rajdhani', sans-serif">Rajdhani</option>
                                         <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                                        <option value="'IBM Plex Mono', monospace">IBM Plex Mono</option>
                                         <option value="'Fira Code', monospace">Fira Code</option>
+                                        <option value="'Share Tech Mono', monospace">Share Tech Mono</option>
                                     </select>
                                 </div>
                             </div>
@@ -643,32 +693,32 @@
     </header>
 
     <!-- Main Content -->
-    <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
-        <div class="text-center max-w-3xl mx-auto mb-10">
+    <main class="relative z-10 flex-1 max-w-[1440px] 2xl:max-w-[1680px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10 lg:py-12 pb-28 sm:pb-12">
+        <div class="text-center max-w-4xl mx-auto mb-8 sm:mb-10 px-1">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/50 border border-red-800/40 text-red-400 text-xs font-mono mb-4 xyz-enter" style="--enter-delay: 140ms;">
                 <i data-lucide="zap" class="w-3.5 h-3.5"></i>
                 <span data-i18n="hero_badge">Inferência Ultra-Rápida via Groq LPU™</span>
             </div>
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight xyz-enter" style="--enter-delay: 240ms;">
+            <h1 class="text-2xl sm:text-5xl 2xl:text-6xl font-extrabold tracking-tight text-white mb-4 leading-tight xyz-enter" style="--enter-delay: 240ms;">
                 <span data-i18n="hero_title_1">Compatibilidade Exata &</span> <br class="hidden sm:block" />
                 <span data-i18n="hero_title_2" class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-red-400 to-rose-600">Hardware Sob Medida</span>
             </h1>
-            <p id="hero-subtitle" class="text-zinc-400 text-sm sm:text-base leading-relaxed xyz-enter" style="--enter-delay: 360ms;">
+            <p id="hero-subtitle" class="text-zinc-400 text-sm sm:text-base 2xl:text-lg leading-relaxed xyz-enter" style="--enter-delay: 360ms;">
                 Seu hub de inteligência para <span class="text-zinc-200 font-medium">compatibilidade de hardware</span>, <span class="text-zinc-200 font-medium">suporte técnico</span>, <span class="text-zinc-200 font-medium">curiosidades da história da computação</span> e <span class="text-zinc-200 font-medium">fatos de TI em geral</span>. Cruze peças e ferramentas (ex: <span class="text-zinc-200 font-medium">RAM DDR3</span> ou <span class="text-zinc-200 font-medium">Gemma 4</span>), compare preços ou explore marcos da tecnologia.
             </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div class="lg:col-span-4 space-y-4">
-                <div class="p-5 rounded-2xl bg-zinc-950/90 border border-zinc-800/90 backdrop-blur-sm xyz-enter" style="--enter-delay: 460ms;">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 2xl:gap-9 items-start">
+            <div class="lg:col-span-4 space-y-5">
+                <div class="p-4 sm:p-5 2xl:p-6 rounded-2xl bg-zinc-950/90 border border-zinc-800/90 backdrop-blur-sm xyz-enter" style="--enter-delay: 460ms;">
                     <h2 class="text-xs font-mono uppercase tracking-wider text-red-500 font-semibold mb-3 flex items-center gap-2">
                         <i data-lucide="sparkles" class="w-4 h-4"></i>
                         <span data-i18n="scenarios_title">Cenários Rápidos para Testar</span>
                     </h2>
                     <p data-i18n="scenarios_desc" class="text-xs text-zinc-400 mb-4">Clique em um cenário para enviar diretamente para a IA analisar:</p>
                     
-                    <div class="space-y-2.5">
-                        <button id="scenario-btn-1" onclick="triggerScenario(1)" class="w-full text-left p-3.5 rounded-xl bg-zinc-900/80 hover:bg-red-950/30 border border-zinc-800 hover:border-red-600/50 transition-all group cursor-pointer">
+                    <div class="space-y-3">
+                        <button id="scenario-btn-1" onclick="triggerScenario(1)" class="w-full text-left p-3.5 sm:p-4 rounded-xl bg-zinc-900/80 hover:bg-red-950/30 border border-zinc-800 hover:border-red-600/50 transition-all group cursor-pointer">
                             <div class="flex items-center justify-between mb-1">
                                 <span data-i18n="scen_1_tag" class="text-xs font-semibold text-red-400 font-mono">ANÁLISE DE HARDWARE</span>
                                 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-zinc-500 group-hover:text-red-400 transition-colors"></i>
@@ -676,7 +726,7 @@
                             <p data-i18n="scen_1_label" class="text-xs text-zinc-300 line-clamp-2">"Tenho 16GB de RAM DDR3. Quais placas-mãe e CPUs são compatíveis e quais os preços?"</p>
                         </button>
 
-                        <button id="scenario-btn-2" onclick="triggerScenario(2)" class="w-full text-left p-3.5 rounded-xl bg-zinc-900/80 hover:bg-red-950/30 border border-zinc-800 hover:border-red-600/50 transition-all group cursor-pointer">
+                        <button id="scenario-btn-2" onclick="triggerScenario(2)" class="w-full text-left p-3.5 sm:p-4 rounded-xl bg-zinc-900/80 hover:bg-red-950/30 border border-zinc-800 hover:border-red-600/50 transition-all group cursor-pointer">
                             <div class="flex items-center justify-between mb-1">
                                 <span data-i18n="scen_2_tag" class="text-xs font-semibold text-red-400 font-mono">IA LOCAL & SOFTWARE</span>
                                 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-zinc-500 group-hover:text-red-400 transition-colors"></i>
@@ -684,7 +734,7 @@
                             <p data-i18n="scen_2_label" class="text-xs text-zinc-300 line-clamp-2">"Qual a melhor placa de vídeo para rodar o Gemma 4 localmente com excelência?"</p>
                         </button>
 
-                        <button id="scenario-btn-3" onclick="triggerScenario(3)" class="w-full text-left p-3.5 rounded-xl bg-zinc-900/80 hover:bg-red-950/30 border border-zinc-800 hover:border-red-600/50 transition-all group cursor-pointer">
+                        <button id="scenario-btn-3" onclick="triggerScenario(3)" class="w-full text-left p-3.5 sm:p-4 rounded-xl bg-zinc-900/80 hover:bg-red-950/30 border border-zinc-800 hover:border-red-600/50 transition-all group cursor-pointer">
                             <div class="flex items-center justify-between mb-1">
                                 <span data-i18n="scen_3_tag" class="text-xs font-semibold text-red-400 font-mono">UPGRADE & GARGALO</span>
                                 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-zinc-500 group-hover:text-red-400 transition-colors"></i>
@@ -694,12 +744,12 @@
                     </div>
                 </div>
 
-                <div class="p-5 rounded-2xl bg-gradient-to-b from-red-950/20 to-zinc-950/95 border border-red-900/30 backdrop-blur-sm xyz-enter" style="--enter-delay: 580ms;">
+                <div class="p-4 sm:p-5 2xl:p-6 rounded-2xl bg-gradient-to-b from-red-950/20 to-zinc-950/95 border border-red-900/30 backdrop-blur-sm xyz-enter" style="--enter-delay: 580ms;">
                     <div class="flex items-center gap-2.5 mb-2">
                         <i data-lucide="shield-check" class="w-4 h-4 text-red-500"></i>
                         <h3 data-i18n="criteria_title" class="text-xs font-bold uppercase tracking-wider text-zinc-200">Critérios da Análise</h3>
                     </div>
-                    <ul class="text-xs text-zinc-400 space-y-2 mt-3">
+                    <ul class="text-xs text-zinc-400 space-y-2.5 mt-3">
                         <li class="flex items-start gap-2">
                             <span class="text-red-500 font-bold">•</span>
                             <span data-i18n="criteria_1">Verificação rigorosa de socket, barramento (DDR3/4/5) e VRAM necessária.</span>
@@ -717,12 +767,12 @@
             </div>
 
             <div class="lg:col-span-8 flex flex-col rounded-2xl bg-zinc-950/95 border border-red-900/40 glow-red overflow-hidden backdrop-blur-sm xyz-enter" style="--enter-delay: 520ms;">
-                <div class="px-5 py-3.5 bg-zinc-900/90 border-b border-zinc-800/90 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></div>
-                        <span data-i18n="terminal_header" class="text-xs font-mono font-semibold text-zinc-200">TERMINAL DE DIAGNÓSTICO // GROQ LPU</span>
+                <div class="px-4 sm:px-5 py-3.5 bg-zinc-900/90 border-b border-zinc-800/90 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping shrink-0"></div>
+                        <span data-i18n="terminal_header" class="text-xs font-mono font-semibold text-zinc-200 truncate">TERMINAL DE DIAGNÓSTICO // GROQ LPU</span>
                     </div>
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-3 shrink-0">
                         <span id="terminal-token-telemetry" class="hidden sm:inline text-[11px] font-mono text-zinc-400"></span>
                         <button onclick="clearChat()" class="text-xs text-zinc-400 hover:text-red-400 flex items-center gap-1 transition-colors cursor-pointer" title="Limpar conversa">
                             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
@@ -731,8 +781,8 @@
                     </div>
                 </div>
 
-                <div id="chat-messages" class="p-5 h-[480px] overflow-y-auto space-y-6 scroll-smooth">
-                    <div class="flex items-start gap-3.5">
+                <div id="chat-messages" class="p-4 sm:p-6 h-[420px] sm:h-[500px] 2xl:h-[580px] overflow-y-auto space-y-6 scroll-smooth">
+                    <div class="flex items-start gap-3 sm:gap-3.5">
                         <div class="w-8 h-8 rounded-lg bg-red-600/20 border border-red-500/40 flex items-center justify-center shrink-0 mt-0.5">
                             <i data-lucide="bot" class="w-4 h-4 text-red-500"></i>
                         </div>
@@ -741,7 +791,7 @@
                                 <span class="text-xs font-bold text-red-400 font-mono">NEXUS-01</span>
                                 <span data-i18n="time_now" class="text-[10px] text-zinc-500">Agora</span>
                             </div>
-                            <div id="welcome-msg-body" class="bot-msg-font p-4 rounded-2xl rounded-tl-none bg-zinc-900/90 border border-zinc-800 text-sm text-zinc-300 leading-relaxed">
+                            <div id="welcome-msg-body" class="bot-msg-font p-3.5 sm:p-4 rounded-2xl rounded-tl-none bg-zinc-900/90 border border-zinc-800 text-sm text-zinc-300 leading-relaxed">
                                 Olá! Sou o <strong class="text-white">NEXUS-01</strong>, seu arquiteto de hardware alimentado pela <strong class="text-white">API do Groq</strong>. 
                                 <br><br>
                                 Me diga qual componente você já tem (ex: <em>"Tenho uma memória RAM DDR3"</em>) ou qual software/IA quer rodar (ex: <em>"Melhor GPU para rodar o Gemma 4"</em>). Vou analisar a compatibilidade e exibir os cards de <span class="text-red-400 font-medium">Melhor Desempenho</span> e <span class="text-emerald-400 font-medium">Melhor Custo-Benefício</span> com preços estimados.
@@ -750,27 +800,27 @@
                     </div>
                 </div>
 
-                <div class="p-4 bg-zinc-900/70 border-t border-zinc-800">
-                    <form id="chat-form" onsubmit="handleSendMessage(event)" class="relative flex items-end gap-2">
+                <div class="p-3.5 sm:p-4 bg-zinc-900/70 border-t border-zinc-800">
+                    <form id="chat-form" onsubmit="handleSendMessage(event)" class="relative flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5 sm:gap-2">
                         <div class="relative flex-1">
                             <textarea 
                                 id="user-input" 
                                 rows="2" 
                                 placeholder="Ex: Quero rodar o Gemma 4 localmente ou preciso de uma placa-mãe para RAM DDR3..."
-                                class="w-full bg-black/90 text-zinc-100 placeholder-zinc-500 text-sm rounded-xl border border-zinc-800 focus:border-red-500 focus:ring-1 focus:ring-red-500/50 p-3.5 pr-12 resize-none outline-none transition-all"
+                                class="w-full bg-black/90 text-zinc-100 placeholder-zinc-500 text-sm rounded-xl border border-zinc-800 focus:border-red-500 focus:ring-1 focus:ring-red-500/50 p-3 sm:p-3.5 resize-none outline-none transition-all"
                                 onkeydown="handleKeyDown(event)"
                             ></textarea>
                         </div>
                         <button 
                             type="submit" 
                             id="send-btn"
-                            class="h-[54px] px-5 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-semibold text-sm flex items-center gap-2 shadow-lg shadow-red-900/30 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+                            class="h-[46px] sm:h-[54px] px-5 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-red-900/30 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
                         >
                             <span data-i18n="btn_analyze">Analisar</span>
                             <i data-lucide="send" class="w-4 h-4"></i>
                         </button>
                     </form>
-                    <div class="flex items-center justify-between mt-2 px-1">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 px-1">
                         <span id="enter-hint" class="text-[11px] text-zinc-500">Pressione <kbd class="px-1.5 py-0.5 text-[10px] bg-zinc-800 rounded text-zinc-300">Enter</kbd> para enviar</span>
                         <span id="model-indicator" class="text-[11px] font-mono text-zinc-500">Modelo: openai/gpt-oss-120b</span>
                     </div>
@@ -781,27 +831,28 @@
 
     <!-- Footer -->
     <footer class="relative z-10 border-t border-zinc-900 bg-black/60 py-6 mt-12 xyz-enter" style="--enter-delay: 680ms;">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <div class="max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
             <p data-i18n="footer_copy">© 2026 NEXUS RIG AI — Arquitetura de Compatibilidade & Performance.</p>
             <p class="font-mono text-zinc-600">Powered by Groq Cloud Inference (Backend Proxy)</p>
         </div>
     </footer>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 left-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-zinc-900 border border-red-500/50 text-xs text-white shadow-xl transition-all">
+    <div id="toast" class="fixed bottom-5 left-4 right-24 sm:right-auto sm:left-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-zinc-900 border border-red-500/50 text-xs text-white shadow-xl transition-all">
         <i data-lucide="info" class="w-4 h-4 text-red-400"></i>
         <span id="toast-message"></span>
     </div>
 
-    <!-- Mascote Robô Vermelho Neon (NEXUS-03) -->
-    <div id="nexus-bot-companion" onclick="interactWithNexusBot()" class="bot-sleeping cursor-pointer group flex flex-col items-end" title="NEXUS-03 em repouso — clique para acordar">
-        <div id="nexus-bot-bubble" class="mb-2 mr-1 px-3.5 py-2 rounded-xl rounded-br-none bg-zinc-950/95 border border-red-500/60 text-[11px] font-mono text-zinc-200 shadow-lg shadow-red-950/50 max-w-[260px] text-left leading-relaxed transition-all duration-300 opacity-0 scale-95 pointer-events-none group-hover:border-red-400">
+    <!-- Mascote Robô Vermelho Neon (NEXUS-03) — Interação apenas no clique direto sobre o corpo do robô -->
+    <div id="nexus-bot-companion" class="bot-sleeping flex flex-col items-end">
+        <div id="nexus-bot-bubble" class="mb-2 mr-1 px-3.5 py-2 rounded-xl rounded-br-none bg-zinc-950/95 border border-red-500/60 text-[11px] font-mono text-zinc-200 shadow-lg shadow-red-950/50 max-w-[260px] text-left leading-relaxed transition-all duration-300 opacity-0 scale-95 pointer-events-none">
             <span class="text-red-400 font-bold">NEXUS-03:</span> <span id="nexus-bot-speech"></span>
         </div>
 
-        <div id="nexus-bot-bounce-wrapper" class="relative inline-flex items-center justify-center w-[108px] h-[122px]">
+        <div id="nexus-bot-bounce-wrapper" class="relative inline-flex items-center justify-center w-[108px] h-[122px] pointer-events-none">
             <span id="bot-sleep-zzz" class="bot-zzz-anim absolute -top-2 right-2 text-[11px] font-mono font-bold text-red-400/80 select-none pointer-events-none">zZz</span>
-            <svg id="nexus-bot-svg" class="bot-float-wrapper w-[94px] h-[110px]" viewBox="0 0 120 135" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg id="nexus-bot-svg" onclick="interactWithNexusBot(event)" class="bot-float-wrapper w-[94px] h-[110px] pointer-events-auto cursor-pointer" viewBox="0 0 120 135" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <title id="nexus-bot-svg-title">NEXUS-03 em repouso — clique diretamente no robô para acordar</title>
                 <!-- Propulsor inferior -->
                 <ellipse class="bot-thruster-ring" cx="60" cy="121" rx="22" ry="6" fill="rgba(239, 68, 68, 0.18)" stroke="#ef4444" stroke-width="1.5"/>
                 <path d="M47 104 L53 116 L67 116 L73 104 Z" fill="#18181b" stroke="#ef4444" stroke-width="2"/>
@@ -860,7 +911,7 @@
             extraFontsLoaded = true;
             const link = document.createElement('link');
             link.rel = 'stylesheet';
-            link.href = 'https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Orbitron:wght@500;700;800&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap';
+            link.href = 'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Exo+2:wght@400;600;700&family=Fira+Code:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600;700&family=Orbitron:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Sora:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap';
             document.head.appendChild(link);
         }
 
@@ -1065,8 +1116,8 @@
                     iconEl.setAttribute('data-lucide', isMuted ? 'volume-x' : 'volume-2');
                     iconEl.className = isMuted ? 'w-4 h-4 text-zinc-500' : 'w-4 h-4 text-red-400';
                     btnEl.title = isMuted
-                        ? (currentLang === 'en' ? 'Sound & ambient music muted' : 'Som e música de fundo silenciados')
-                        : (currentLang === 'en' ? 'Sound & ambient music enabled' : 'Som e música de fundo ativados');
+                        ? (currentLang === 'en' ? 'Sound & ambient music muted' : (currentLang === 'es' ? 'Sonido y música ambiental silenciados' : 'Som e música de fundo silenciados'))
+                        : (currentLang === 'en' ? 'Sound & ambient music enabled' : (currentLang === 'es' ? 'Sonido y música ambiental activados' : 'Som e música de fundo ativados'));
                     lucide.createIcons();
                 }
                 if (ctx && bgmMasterGain) {
@@ -1095,7 +1146,7 @@
             NexusAudio.playButtonZap();
         }, true);
 
-        // === SISTEMA DE IDIOMAS ===
+        // === SISTEMA DE IDIOMAS (PT / EN / ES) ===
         let currentLang = 'pt';
 
         const I18N = {
@@ -1141,7 +1192,8 @@
                 comp_table_tag: 'Tabela Comparativa',
                 best_perf: 'Melhor Desempenho',
                 best_value: 'Custo-Benefício',
-                bot_title: 'Clique para ver curiosidades e fatos de informática',
+                bot_title: 'Clique diretamente no robô para ver curiosidades e fatos de informática',
+                bot_sleep_title: 'NEXUS-03 em repouso — clique diretamente no robô para acordar',
                 bot_thinking: 'Consultando fontes...',
                 bot_analyzing: 'Analisando hardware...',
                 bot_done: 'Diagnóstico concluído!',
@@ -1245,7 +1297,8 @@
                 comp_table_tag: 'Comparison Table',
                 best_perf: 'Top Performance',
                 best_value: 'Best Value',
-                bot_title: 'Click for computer science facts and trivia',
+                bot_title: 'Click directly on the robot for computer science facts and trivia',
+                bot_sleep_title: 'NEXUS-03 is sleeping — click directly on the robot to wake up',
                 bot_thinking: 'Querying sources...',
                 bot_analyzing: 'Analyzing hardware...',
                 bot_done: 'Diagnosis complete!',
@@ -1306,6 +1359,111 @@
                     "Computing History: In 1843, Ada Lovelace authored the first algorithm intended for execution by a machine (Babbage's Analytical Engine).",
                     "Liquid Cooling: Water has roughly 4x the specific heat capacity of air, soaking up sudden CPU thermal spikes smoothly."
                 ]
+            },
+            es: {
+                tokens_label: 'Tokens:',
+                status_active: 'Backend Groq Activo',
+                hero_badge: 'Inferencia Ultrarrápida vía Groq LPU™',
+                hero_title_1: 'Compatibilidad Exacta &',
+                hero_title_2: 'Hardware a Medida',
+                hero_subtitle_html: 'Tu centro de inteligencia para <span class="text-zinc-200 font-medium">compatibilidad de hardware</span>, <span class="text-zinc-200 font-medium">soporte técnico</span>, <span class="text-zinc-200 font-medium">curiosidades de la historia de la computación</span> y <span class="text-zinc-200 font-medium">datos de TI en general</span>. Cruza componentes y herramientas (ej: <span class="text-zinc-200 font-medium">RAM DDR3</span> o <span class="text-zinc-200 font-medium">Gemma 4</span>), compara precios o explora hitos tecnológicos.',
+                scenarios_title: 'Escenarios Rápidos para Probar',
+                scenarios_desc: 'Haz clic en un escenario para enviarlo directamente a la IA:',
+                scen_1_tag: 'ANÁLISIS DE HARDWARE',
+                scen_1_label: '"Tengo 16GB de RAM DDR3. ¿Qué placas base y CPUs son compatibles y cuáles son sus precios?"',
+                scen_1_prompt: 'Tengo 16GB de memoria RAM DDR3 disponibles y quiero armar una PC funcional. ¿Qué placas base y procesadores son compatibles hoy y vale la pena?',
+                scen_2_tag: 'IA LOCAL & SOFTWARE',
+                scen_2_label: '"¿Cuál es la mejor tarjeta gráfica para ejecutar Gemma 4 localmente con alta velocidad?"',
+                scen_2_prompt: 'Quiero armar un equipo enfocado en ejecutar el modelo Gemma 4 localmente con excelente fluidez y alta tasa de tokens por segundo. ¿Qué tarjeta gráfica debo elegir?',
+                scen_3_tag: 'MEJORA & CUELLO DE BOTELLA',
+                scen_3_label: '"Tengo Ryzen 5 5600 + Fuente 550W. ¿Mejor GPU para 1440p y DaVinci Resolve?"',
+                scen_3_prompt: 'Tengo un Ryzen 5 5600 y una fuente de poder de 550W. ¿Qué mejora de tarjeta gráfica ofrece la mejor relación calidad-precio para juegos en 1440p y edición en DaVinci Resolve?',
+                criteria_title: 'Criterios del Análisis',
+                criteria_1: 'Verificación estricta de socket, bus (DDR3/4/5) y VRAM necesaria.',
+                criteria_2_html: 'Datos respaldados por portales oficiales (<strong class="text-zinc-200">IBM, TechPowerUp, Pichau, KaBuM, Terabyte</strong>).',
+                criteria_3_html: 'Separación automática entre <strong class="text-zinc-200">Máximo Rendimiento</strong> y <strong class="text-zinc-200">Calidad-Precio</strong>.',
+                terminal_header: 'TERMINAL DE DIAGNÓSTICO // GROQ LPU',
+                btn_clear: 'Limpar',
+                time_now: 'Ahora',
+                welcome_html: '¡Hola! Soy <strong class="text-white">NEXUS-01</strong>, tu arquitecto de hardware impulsado por la <strong class="text-white">API de Groq</strong>.<br><br>Dime qué componente ya tienes (ej: <em>"Tengo memoria RAM DDR3"</em>) o qué software/IA quieres ejecutar (ej: <em>"Mejor GPU para ejecutar Gemma 4"</em>). Analizaré la compatibilidad y mostraré las tarjetas de <span class="text-red-400 font-medium">Máximo Rendimiento</span> y <span class="text-emerald-400 font-medium">Mejor Calidad-Precio</span> con precios estimados.',
+                clear_msg: '¡Terminal limpiada! Envía tu próxima consulta de hardware, compatibilidad o soporte técnico de TI.',
+                input_placeholder: 'Ej: Quiero ejecutar Gemma 4 localmente o necesito una placa base para RAM DDR3...',
+                btn_analyze: 'Analizar',
+                enter_hint_html: 'Presiona <kbd class="px-1.5 py-0.5 text-[10px] bg-zinc-800 rounded text-zinc-300">Enter</kbd> para enviar',
+                model_label: 'Modelo: openai/gpt-oss-120b',
+                footer_copy: '© 2026 NEXUS RIG AI — Arquitectura de Compatibilidad y Rendimiento.',
+                user_label: 'USUARIO',
+                you_label: 'Tú',
+                loading_text: 'PROCESANDO DIAGNÓSTICO...',
+                idea_ready: '¡IDEA LISTA!',
+                guardrail_sub: 'Nexus Guardrail • Bloqueo de Alcance',
+                diag_verified: 'Diagnóstico Verificado',
+                sources_label: 'Fuentes:',
+                comp_table_tag: 'Tabla Comparativa',
+                best_perf: 'Máximo Rendimiento',
+                best_value: 'Calidad-Precio',
+                bot_title: 'Haz clic directamente en el robot para ver curiosidades y datos de informática',
+                bot_sleep_title: 'NEXUS-03 en reposo — haz clic directamente en el robot para despertarlo',
+                bot_thinking: 'Consultando fuentes...',
+                bot_analyzing: 'Analizando hardware...',
+                bot_done: '¡Diagnóstico completado!',
+                bot_ready: '¡Análisis listo!',
+                bot_guardrail: '¡NEXUS-02 activado!',
+                bot_scope_only: '¡Solo hardware/TI!',
+                bot_cleared: '¡Terminal limpiada!',
+                bot_operational: 'Sistema NEXUS-03 operativo.',
+                options_btn: 'Opciones',
+                options_title: 'Opciones del Sistema',
+                theme_label: 'Apariencia (Tema)',
+                theme_dark: 'Oscuro',
+                theme_light: 'Claro',
+                accent_label: 'Color Principal',
+                accent_default: 'Predeterminado',
+                thinking_label: 'Pensamiento de N1',
+                n1_apprentice: 'Aprendiz',
+                n1_intermediate: 'Intermedio',
+                n1_professional: 'Profesional',
+                n1_apprentice_desc: 'Simplificada y fácil de entender, sin jerga técnica compleja.',
+                n1_intermediate_desc: 'Objetiva y especificada, de profesor a alumno.',
+                n1_professional_desc: 'Técnica y profunda, como un ingeniero sénior.',
+                fonts_section_label: 'Tipografía (Fuentes)',
+                site_font_label: 'Sitio General:',
+                user_font_label: 'Usuario:',
+                bot_font_label: 'Bots (N1/N2/N3):',
+                account_section_label: 'Cuenta de Usuario',
+                account_guest_badge: 'Invitado',
+                auth_tab_login: 'Iniciar Sesión',
+                auth_tab_register: 'Crear Cuenta',
+                auth_user_placeholder: 'Nombre de usuario',
+                auth_user_or_email_placeholder: 'Usuario o correo',
+                auth_email_placeholder: 'Correo electrónico (único)',
+                auth_pass_placeholder: 'Contraseña',
+                auth_btn_login: 'Entrar en la Cuenta',
+                auth_btn_register: 'Crear y Entrar',
+                account_synced_hint: 'Preferencias y chat guardados',
+                account_saved_now: '¡Cambios guardados en la cuenta!',
+                btn_logout: 'Salir',
+                btn_delete_acc: 'Eliminar',
+                delete_confirm_text: '¿Estás seguro? Todos los datos de esta cuenta se borrarán permanentemente.',
+                btn_cancel: 'Cancelar',
+                btn_confirm_delete: 'Confirmar',
+                facts: [
+                    "IBM Archives: El primer disco duro comercial (IBM 350 RAMAC, 1956) pesaba más de 1 tonelada y almacenaba 3,75 MB.",
+                    "IEEE Spectrum: El primer 'bug' real de la computación fue una polilla hallada en un relé del Harvard Mark II en 1947.",
+                    "JEDEC Standard: Activar el modo Dual-Channel duplica el ancho de banda efectivo de la memoria RAM (de 64-bit a 128-bit).",
+                    "PCI-SIG: Cada nueva generación del bus PCI Express (3.0 -> 4.0 -> 5.0) duplica la tasa de transferencia por línea (lane).",
+                    "IBM Research: Las memorias caché L1 residen dentro de cada núcleo de la CPU y responden en aproximadamente 1 nanosegundo.",
+                    "Groq LPU™: A diferencia de las GPUs tradicionales, la LPU usa memoria SRAM on-chip determinista para generar cientos de tokens por segundo.",
+                    "Cuantización de IA: Ejecutar un modelo LLM en 4-bit (Q4_K_M) reduce el uso de VRAM en casi un 70% conservando más del 97% de calidad lógica.",
+                    "Ley de Moore y Litografía: Un solo chip moderno de 3nm alberga más de 100 mil millones de transistores en un área menor que una uña.",
+                    "NVMe vs SATA: Un SSD NVMe PCIe 4.0 x4 alcanza hasta 7.400 MB/s — más de 13 veces más rápido que el límite de 550 MB/s de SATA III.",
+                    "Eficiencia 80 Plus: Las fuentes de alimentación alcanzan su máxima eficiencia energética operando entre el 40% y el 60% de carga nominal.",
+                    "Arquitectura GPU: Las tarjetas gráficas poseen miles de núcleos paralelos optimizados para cálculos matriciales simultáneos en gráficos e IA.",
+                    "Pasta Térmica (TIM): La pasta térmica no enfría la CPU por sí sola; elimina microburbujas de aire para conducir calor hacia el disipador.",
+                    "Memoria ECC: Los servidores y estaciones de trabajo usan RAM ECC para detectar y corregir inversiones de bits causadas incluso por rayos cósmicos.",
+                    "Historia de la Computación: Ada Lovelace escribió en 1843 el primer algoritmo destinado a ser procesado por una máquina (la Máquina Analítica de Babbage).",
+                    "Refrigeración Líquida: El agua tiene una capacidad calorífica específica unas 4 veces mayor que el aire, absorbiendo picos térmicos de la CPU."
+                ]
             }
         };
 
@@ -1314,20 +1472,16 @@
         }
 
         function setLanguage(lang, skipPersist = false) {
-            currentLang = lang === 'en' ? 'en' : 'pt';
-            document.documentElement.lang = currentLang === 'en' ? 'en-US' : 'pt-BR';
+            currentLang = (lang === 'en' || lang === 'es') ? lang : 'pt';
+            document.documentElement.lang = currentLang === 'en' ? 'en-US' : (currentLang === 'es' ? 'es-ES' : 'pt-BR');
 
-            const btnPt = document.getElementById('lang-btn-pt');
-            const btnEn = document.getElementById('lang-btn-en');
-            if (btnPt && btnEn) {
-                if (currentLang === 'pt') {
-                    btnPt.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-800 border border-red-500/70 text-white font-bold shadow-sm transition-all cursor-pointer';
-                    btnEn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-transparent text-zinc-400 hover:text-white transition-all cursor-pointer';
-                } else {
-                    btnEn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-800 border border-red-500/70 text-white font-bold shadow-sm transition-all cursor-pointer';
-                    btnPt.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-transparent text-zinc-400 hover:text-white transition-all cursor-pointer';
-                }
-            }
+            const activeBtnClass = 'inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-zinc-800 border border-red-500/70 text-white font-bold shadow-sm transition-all cursor-pointer';
+            const inactiveBtnClass = 'inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-full border border-transparent text-zinc-400 hover:text-white transition-all cursor-pointer';
+
+            ['pt', 'en', 'es'].forEach((code) => {
+                const btn = document.getElementById(`lang-btn-${code}`);
+                if (btn) btn.className = code === currentLang ? activeBtnClass : inactiveBtnClass;
+            });
 
             document.querySelectorAll('[data-i18n]').forEach((el) => {
                 const key = el.getAttribute('data-i18n');
@@ -1405,9 +1559,9 @@
                 } else if (lastQuotaInfo.mode === 'offline') {
                     valEl.textContent = 'Demo';
                 } else if (lastQuotaInfo.mode === 'unconfigured') {
-                    valEl.textContent = 'Sem Key';
+                    valEl.textContent = currentLang === 'en' ? 'No Key' : (currentLang === 'es' ? 'Sin Key' : 'Sem Key');
                 } else {
-                    valEl.textContent = 'Ativo';
+                    valEl.textContent = currentLang === 'en' ? 'Active' : (currentLang === 'es' ? 'Activo' : 'Ativo');
                 }
             }
 
@@ -1421,11 +1575,11 @@
             if (badgeEl) {
                 const ratio = (remTok !== null && limTok) ? (Number(remTok) / Number(limTok)) : 1;
                 if (ratio < 0.15) {
-                    badgeEl.className = 'flex items-center gap-1.5 text-[11px] font-mono px-2.5 sm:px-3 py-1.5 rounded-full bg-red-950/70 border border-red-500 text-red-300 transition-all cursor-pointer';
+                    badgeEl.className = 'flex items-center gap-1 sm:gap-1.5 text-[11px] font-mono px-2 sm:px-3 py-1.5 rounded-full bg-red-950/70 border border-red-500 text-red-300 transition-all cursor-pointer';
                 } else if (ratio < 0.4) {
-                    badgeEl.className = 'flex items-center gap-1.5 text-[11px] font-mono px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-950/40 border border-amber-500/60 text-amber-200 transition-all cursor-pointer';
+                    badgeEl.className = 'flex items-center gap-1 sm:gap-1.5 text-[11px] font-mono px-2 sm:px-3 py-1.5 rounded-full bg-amber-950/40 border border-amber-500/60 text-amber-200 transition-all cursor-pointer';
                 } else {
-                    badgeEl.className = 'flex items-center gap-1.5 text-[11px] font-mono px-2.5 sm:px-3 py-1.5 rounded-full bg-zinc-950 border border-zinc-800 hover:border-red-500/60 text-zinc-200 transition-all cursor-pointer';
+                    badgeEl.className = 'flex items-center gap-1 sm:gap-1.5 text-[11px] font-mono px-2 sm:px-3 py-1.5 rounded-full bg-zinc-950 border border-zinc-800 hover:border-red-500/60 text-zinc-200 transition-all cursor-pointer';
                 }
             }
 
@@ -1435,7 +1589,9 @@
                     const resetTag = resetTok ? ` • ↻ ${resetTok}` : '';
                     termTelEl.textContent = currentLang === 'en'
                         ? `Quota: ${formatCompactNumber(remTok)} tok${usedTag}${resetTag}`
-                        : `Cota: ${formatCompactNumber(remTok)} tok${usedTag}${resetTag}`;
+                        : (currentLang === 'es'
+                            ? `Cuota: ${formatCompactNumber(remTok)} tok${usedTag}${resetTag}`
+                            : `Cota: ${formatCompactNumber(remTok)} tok${usedTag}${resetTag}`);
                 } else {
                     termTelEl.textContent = '';
                 }
@@ -1457,12 +1613,16 @@
                         if (mode === 'unconfigured') {
                             showToast(currentLang === 'en'
                                 ? 'GROQ_API_KEY not configured on server.'
-                                : 'Variável GROQ_API_KEY não configurada no servidor.');
+                                : (currentLang === 'es'
+                                    ? 'Variable GROQ_API_KEY no configurada en el servidor.'
+                                    : 'Variável GROQ_API_KEY não configurada no servidor.'));
                         } else {
-                            const rem = qData.remaining_tokens ?? 'Ativo';
+                            const rem = qData.remaining_tokens ?? (currentLang === 'en' ? 'Active' : (currentLang === 'es' ? 'Activo' : 'Ativo'));
                             showToast(currentLang === 'en'
                                 ? `AI Quota synced: ${rem} tokens remaining.`
-                                : `Cota da IA atualizada: ${rem} tokens restantes.`);
+                                : (currentLang === 'es'
+                                    ? `Cuota de IA sincronizada: ${rem} tokens restantes.`
+                                    : `Cota da IA atualizada: ${rem} tokens restantes.`));
                         }
                     }
                 } else {
@@ -1610,6 +1770,12 @@
             return currentThemeMode === 'light' ? { r: 14, g: 165, b: 233 } : { r: 239, g: 68, b: 68 };
         }
 
+        function getContrastingTextForHex(hex) {
+            const { r, g, b } = hexToRgbObj(hex);
+            const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+            return luminance > 0.65 ? '#09090b' : '#ffffff';
+        }
+
         function setAccentColor(color, skipPersist = false) {
             const htmlEl = document.documentElement;
             const picker = document.getElementById('custom-accent-picker');
@@ -1621,6 +1787,8 @@
                 htmlEl.style.removeProperty('--accent-rgb');
                 htmlEl.style.removeProperty('--accent-light');
                 htmlEl.style.removeProperty('--accent-dark');
+                htmlEl.style.removeProperty('--selection-bg');
+                htmlEl.style.removeProperty('--selection-text');
                 if (picker) picker.value = currentThemeMode === 'light' ? '#0ea5e9' : '#ef4444';
             } else {
                 currentAccentColor = color;
@@ -1630,6 +1798,8 @@
                 htmlEl.style.setProperty('--accent-rgb', `${r}, ${g}, ${b}`);
                 htmlEl.style.setProperty('--accent-light', shadeHexColor(color, 0.3));
                 htmlEl.style.setProperty('--accent-dark', shadeHexColor(color, -0.32));
+                htmlEl.style.setProperty('--selection-bg', color);
+                htmlEl.style.setProperty('--selection-text', getContrastingTextForHex(color));
                 if (picker && /^#[0-9a-fA-F]{6}$/.test(color)) picker.value = color;
             }
 
@@ -1920,7 +2090,9 @@
             if (rawUser.length < 3 || pass.length < 4) {
                 showAuthFeedback(currentLang === 'en'
                     ? 'Username (min 3) and password (min 4) required.'
-                    : 'Usuário (mín. 3) e senha (mín. 4) são obrigatórios.');
+                    : (currentLang === 'es'
+                        ? 'Se requiere usuario (mín. 3) y contraseña (mín. 4).'
+                        : 'Usuário (mín. 3) e senha (mín. 4) são obrigatórios.'));
                 return;
             }
 
@@ -1943,7 +2115,11 @@
                 if (authMode === 'register') {
                     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
                     if (!rawEmail || !emailRegex.test(rawEmail)) {
-                        showAuthFeedback(currentLang === 'en' ? 'Please enter a valid email address.' : 'Insira um endereço de e-mail válido.');
+                        showAuthFeedback(currentLang === 'en'
+                            ? 'Please enter a valid email address.'
+                            : (currentLang === 'es'
+                                ? 'Ingresa una dirección de correo electrónico válida.'
+                                : 'Insira um endereço de e-mail válido.'));
                         return;
                     }
 
@@ -1967,11 +2143,19 @@
                         localStorage.setItem(ACTIVE_SESSION_KEY, cloudKey);
                         if (activeAuthToken) localStorage.setItem(ACTIVE_TOKEN_KEY, activeAuthToken);
                     } else if (cloudRes.status === 409) {
-                        showAuthFeedback(currentLang === 'en' ? 'Username or email already registered.' : 'Este usuário ou e-mail já está cadastrado.');
+                        showAuthFeedback(currentLang === 'en'
+                            ? 'Username or email already registered.'
+                            : (currentLang === 'es'
+                                ? 'Este usuario o correo ya está registrado.'
+                                : 'Este usuário ou e-mail já está cadastrado.'));
                         return;
                     } else if (cloudRes.status === 503) {
                         if (db[key]) {
-                            showAuthFeedback(currentLang === 'en' ? 'This username already exists. Try signing in.' : 'Este nome de usuário já existe. Tente entrar.');
+                            showAuthFeedback(currentLang === 'en'
+                                ? 'This username already exists. Try signing in.'
+                                : (currentLang === 'es'
+                                    ? 'Este nombre de usuario ya existe. Intenta iniciar sesión.'
+                                    : 'Este nome de usuário já existe. Tente entrar.'));
                             return;
                         }
                         db[key] = {
@@ -1995,7 +2179,11 @@
                     passInput.value = '';
                     updateAccountUI();
                     if (typeof renderChatHistory === 'function') renderChatHistory();
-                    showToast(currentLang === 'en' ? `Account "${rawUser}" created!` : `Conta "${rawUser}" criada com sucesso!`);
+                    showToast(currentLang === 'en'
+                        ? `Account "${rawUser}" created!`
+                        : (currentLang === 'es'
+                            ? `¡Cuenta "${rawUser}" creada con éxito!`
+                            : `Conta "${rawUser}" criada com sucesso!`));
                 } else {
                     const cloudRes = await callAuthEndpoint('/auth/login', {
                         identifier: rawUser,
@@ -2021,12 +2209,20 @@
                         updateAccountUI();
                         applyAccountPreferences(mergedAcc);
                         if (typeof renderChatHistory === 'function') renderChatHistory();
-                        showToast(currentLang === 'en' ? `Welcome back, ${mergedAcc.displayName}!` : `Bem-vindo de volta, ${mergedAcc.displayName}!`);
+                        showToast(currentLang === 'en'
+                            ? `Welcome back, ${mergedAcc.displayName}!`
+                            : (currentLang === 'es'
+                                ? `¡Bienvenido de nuevo, ${mergedAcc.displayName}!`
+                                : `Bem-vindo de volta, ${mergedAcc.displayName}!`));
                         return;
                     }
 
                     if (cloudRes.status === 401) {
-                        showAuthFeedback(currentLang === 'en' ? 'Invalid username/email or password.' : 'Usuário/e-mail ou senha incorretos.');
+                        showAuthFeedback(currentLang === 'en'
+                            ? 'Invalid username/email or password.'
+                            : (currentLang === 'es'
+                                ? 'Usuario/correo o contraseña incorrectos.'
+                                : 'Usuário/e-mail ou senha incorretos.'));
                         return;
                     }
 
@@ -2036,7 +2232,11 @@
                     }
                     const account = matchedKey ? db[matchedKey] : null;
                     if (!account || account.password !== pass) {
-                        showAuthFeedback(currentLang === 'en' ? 'Invalid username/email or password.' : 'Usuário/e-mail ou senha incorretos.');
+                        showAuthFeedback(currentLang === 'en'
+                            ? 'Invalid username/email or password.'
+                            : (currentLang === 'es'
+                                ? 'Usuario/correo o contraseña incorrectos.'
+                                : 'Usuário/e-mail ou senha incorretos.'));
                         return;
                     }
                     activeUsername = matchedKey;
@@ -2049,7 +2249,11 @@
                     updateAccountUI();
                     applyAccountPreferences(account);
                     if (typeof renderChatHistory === 'function') renderChatHistory();
-                    showToast(currentLang === 'en' ? `Welcome back, ${account.displayName || rawUser}!` : `Bem-vindo de volta, ${account.displayName || rawUser}!`);
+                    showToast(currentLang === 'en'
+                        ? `Welcome back, ${account.displayName || rawUser}!`
+                        : (currentLang === 'es'
+                            ? `¡Bienvenido de nuevo, ${account.displayName || rawUser}!`
+                            : `Bem-vindo de volta, ${account.displayName || rawUser}!`));
                 }
             } finally {
                 if (submitBtn) submitBtn.disabled = false;
@@ -2080,7 +2284,9 @@
             updateAccountUI();
             showToast(currentLang === 'en'
                 ? `Signed out of ${prevUser}. Your account remains saved.`
-                : `Você saiu da conta ${prevUser}. Seu cadastro continua salvo.`);
+                : (currentLang === 'es'
+                    ? `Has cerrado sesión de ${prevUser}. Tu cuenta sigue guardada.`
+                    : `Você saiu da conta ${prevUser}. Seu cadastro continua salvo.`));
         }
 
         function requestDeleteAccount() {
@@ -2117,12 +2323,16 @@
 
             showToast(currentLang === 'en'
                 ? `Account "${deletedName}" permanently deleted and settings restored to default.`
-                : `Conta "${deletedName}" excluída e definições restauradas para o padrão.`);
+                : (currentLang === 'es'
+                    ? `Cuenta "${deletedName}" eliminada permanentemente y ajustes restaurados.`
+                    : `Conta "${deletedName}" excluída e definições restauradas para o padrão.`));
         }
 
         // === CONTROLADOR DO MASCOTE ROBÔ NEXUS-03 ===
         const NexusBot = (function initNexusBotCompanion() {
             const container = document.getElementById('nexus-bot-companion');
+            const botSvg = document.getElementById('nexus-bot-svg');
+            const botSvgTitle = document.getElementById('nexus-bot-svg-title');
             const bounceWrapper = document.getElementById('nexus-bot-bounce-wrapper');
             const eyesTrack = document.getElementById('bot-eyes-track');
             const eyeLeft = document.getElementById('bot-eye-left');
@@ -2154,7 +2364,7 @@
                 if (hideBubbleTimer) clearTimeout(hideBubbleTimer);
                 if (!speechEl || !bubbleEl) return;
 
-                bubbleEl.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
+                bubbleEl.classList.remove('opacity-0', 'scale-95');
                 bubbleEl.classList.add('opacity-95', 'scale-100');
                 speechEl.textContent = '';
                 speechEl.classList.add('typing-cursor');
@@ -2177,7 +2387,7 @@
                         speechEl.classList.remove('typing-cursor');
                         hideBubbleTimer = setTimeout(() => {
                             bubbleEl.classList.remove('opacity-95', 'scale-100');
-                            bubbleEl.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+                            bubbleEl.classList.add('opacity-0', 'scale-95');
                         }, holdAfterFinishMs);
                     }
                 }
@@ -2207,14 +2417,12 @@
                 const hasCustom = currentAccentColor !== 'default';
                 if (speechTypingTimer) clearTimeout(speechTypingTimer);
                 if (speechEl) speechEl.classList.remove('typing-cursor');
-                if (container) {
-                    container.classList.add('bot-sleeping');
-                    container.title = currentLang === 'en' ? 'NEXUS-03 is sleeping — click to wake up' : 'NEXUS-03 em repouso — clique para acordar';
-                }
+                if (container) container.classList.add('bot-sleeping');
+                if (botSvgTitle) botSvgTitle.textContent = t('bot_sleep_title');
                 if (sleepZzzEl) sleepZzzEl.classList.remove('hidden');
                 if (bubbleEl) {
                     bubbleEl.classList.remove('opacity-95', 'scale-100');
-                    bubbleEl.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+                    bubbleEl.classList.add('opacity-0', 'scale-95');
                 }
                 setHappyEyes(false);
                 if (eyesTrack) eyesTrack.setAttribute('transform', 'translate(0, 0)');
@@ -2245,10 +2453,8 @@
                 isSleeping = false;
                 isWakingUp = false;
                 isGreeting = false;
-                if (container) {
-                    container.classList.remove('bot-sleeping');
-                    container.title = t('bot_title');
-                }
+                if (container) container.classList.remove('bot-sleeping');
+                if (botSvgTitle) botSvgTitle.textContent = t('bot_title');
                 if (sleepZzzEl) sleepZzzEl.classList.add('hidden');
                 setNormalOpenEyes();
             }
@@ -2257,10 +2463,8 @@
                 if (isWakingUp) return;
                 isWakingUp = true;
                 isSleeping = false;
-                if (container) {
-                    container.classList.remove('bot-sleeping');
-                    container.title = t('bot_title');
-                }
+                if (container) container.classList.remove('bot-sleeping');
+                if (botSvgTitle) botSvgTitle.textContent = t('bot_title');
                 if (sleepZzzEl) sleepZzzEl.classList.add('hidden');
                 setNormalOpenEyes();
 
@@ -2272,8 +2476,8 @@
                     armRight.classList.add('bot-arm-waving');
                 }
                 const greetMsg = activeUsername
-                    ? (currentLang === 'en' ? `Hello, ${activeUsername}! 👋` : `Olá, ${activeUsername}! 👋`)
-                    : (currentLang === 'en' ? 'Hello! 👋' : 'Olá! 👋');
+                    ? (currentLang === 'en' ? `Hello, ${activeUsername}! 👋` : (currentLang === 'es' ? `¡Hola, ${activeUsername}! 👋` : `Olá, ${activeUsername}! 👋`))
+                    : (currentLang === 'en' ? 'Hello! 👋' : (currentLang === 'es' ? '¡Hola! 👋' : 'Olá! 👋'));
                 typeSpeechText(greetMsg, 38, 4500);
                 await new Promise(r => setTimeout(r, 2000));
                 if (armRight) armRight.classList.remove('bot-arm-waving');
@@ -2295,8 +2499,9 @@
 
             let cachedBotCenter = { x: window.innerWidth - 78, y: window.innerHeight - 85 };
             function updateCachedBotCenter() {
-                if (!container) return;
-                const rect = container.getBoundingClientRect();
+                const targetRectEl = botSvg || container;
+                if (!targetRectEl) return;
+                const rect = targetRectEl.getBoundingClientRect();
                 cachedBotCenter.x = rect.left + rect.width / 2;
                 cachedBotCenter.y = rect.top + rect.height * 0.45;
             }
@@ -2402,10 +2607,10 @@
                 },
                 syncLanguage() {
                     if (isSleeping) {
-                        if (container) container.title = currentLang === 'en' ? 'NEXUS-03 is sleeping — click to wake up' : 'NEXUS-03 em repouso — clique para acordar';
+                        if (botSvgTitle) botSvgTitle.textContent = t('bot_sleep_title');
                         return;
                     }
-                    if (container) container.title = t('bot_title');
+                    if (botSvgTitle) botSvgTitle.textContent = t('bot_title');
                     if (currentFactIdx >= 0 && speechEl && I18N[currentLang].facts[currentFactIdx]) {
                         if (speechTypingTimer) clearTimeout(speechTypingTimer);
                         speechEl.classList.remove('typing-cursor');
@@ -2577,11 +2782,11 @@
                 : (currentThemeMode === 'light' ? '#0284c7' : '#ef4444');
             const strokeHex = currentThemeMode === 'light' ? '#0f172a' : '#ffffff';
 
-            const defaultSvg = `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M4 2L20 12.5L12.2 14.3L9.2 21.5L4 2Z' fill='${fillHex}' stroke='${strokeHex}' stroke-width='1.6' stroke-linejoin='round'/></svg>`;
-            const pointerSvg = `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M9 2v9.2l-2.6-2.2c-.8-.7-2-.6-2.7.2-.6.7-.6 1.8.1 2.5l6.4 7.1c.9 1 2.2 1.6 3.6 1.6h3.2c2.5 0 4.5-2 4.5-4.5v-5.2c0-1.1-.9-2-2-2-.4 0-.8.1-1.1.3-.3-.9-1.1-1.5-2.1-1.5-.4 0-.8.1-1.1.3-.3-.9-1.1-1.5-2.1-1.5-.4 0-.8.1-1.1.3V2c0-1.1-.9-2-2-2s-2 .9-2 2z' fill='${fillHex}' stroke='${strokeHex}' stroke-width='1.4' stroke-linejoin='round'/></svg>`;
+            const defaultSvg = `<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'><path d='M5 3L21 13.5L13.2 15.3L10.2 22.5L5 3Z' fill='${fillHex}' stroke='${strokeHex}' stroke-width='1.6' stroke-linejoin='round'/></svg>`;
+            const pointerSvg = `<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M10.5 3.5c-1.1 0-2 .9-2 2v8.8l-2.3-2c-.8-.7-2-.6-2.7.2-.6.7-.6 1.8.1 2.5l6.2 6.9c.9 1 2.2 1.6 3.6 1.6h3.2c2.5 0 4.5-2 4.5-4.5v-5c0-1.1-.9-2-2-2-.4 0-.8.1-1.1.3-.3-.9-1.1-1.5-2.1-1.5-.4 0-.8.1-1.1.3-.3-.9-1.1-1.5-2.1-1.5-.4 0-.8.1-1.1.3V5.5c0-1.1-.9-2-2-2z' fill='${fillHex}' stroke='${strokeHex}' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>`;
 
-            const defaultUri = `url("data:image/svg+xml,${encodeURIComponent(defaultSvg)}") 4 2, auto`;
-            const pointerUri = `url("data:image/svg+xml,${encodeURIComponent(pointerSvg)}") 9 2, pointer`;
+            const defaultUri = `url("data:image/svg+xml,${encodeURIComponent(defaultSvg)}") 5 3, auto`;
+            const pointerUri = `url("data:image/svg+xml,${encodeURIComponent(pointerSvg)}") 10 3, pointer`;
 
             let styleTag = document.getElementById('dynamic-theme-cursor-style');
             if (!styleTag) {
@@ -2591,12 +2796,13 @@
             }
             styleTag.textContent = `
                 html, body { cursor: ${defaultUri}; }
-                a, button, select, label, [role="button"], .cursor-pointer, input[type="color"], input[type="checkbox"], input[type="radio"] { cursor: ${pointerUri} !important; }
+                a, button, select, label, [role="button"], .cursor-pointer, #nexus-bot-svg, input[type="color"], input[type="checkbox"], input[type="radio"] { cursor: ${pointerUri} !important; }
             `;
         }
         updateSystemCursorColor();
 
-        function interactWithNexusBot() {
+        function interactWithNexusBot(e) {
+            if (e) e.stopPropagation();
             NexusBot.handleUserClick();
             const input = document.getElementById('user-input');
             if (input) input.focus();
@@ -2672,7 +2878,7 @@
         function renderWelcomeOrClearedBanner(chat) {
             if (chatClearedState) {
                 chat.innerHTML = `
-                    <div class="flex items-start gap-3.5">
+                    <div class="flex items-start gap-3 sm:gap-3.5">
                         <div class="w-8 h-8 rounded-lg bg-red-600/20 border border-red-500/40 flex items-center justify-center shrink-0 mt-0.5">
                             <i data-lucide="bot" class="w-4 h-4 text-red-500"></i>
                         </div>
@@ -2681,7 +2887,7 @@
                                 <span class="text-xs font-bold text-red-400 font-mono">NEXUS-01</span>
                                 <span class="text-[10px] text-zinc-500">${escapeHTML(t('time_now'))}</span>
                             </div>
-                            <div class="bot-msg-font p-4 rounded-2xl rounded-tl-none bg-zinc-900/90 border border-zinc-800 text-sm text-zinc-300 leading-relaxed">
+                            <div class="bot-msg-font p-3.5 sm:p-4 rounded-2xl rounded-tl-none bg-zinc-900/90 border border-zinc-800 text-sm text-zinc-300 leading-relaxed">
                                 ${escapeHTML(t('clear_msg'))}
                             </div>
                         </div>
@@ -2689,7 +2895,7 @@
                 `;
             } else {
                 chat.innerHTML = `
-                    <div class="flex items-start gap-3.5">
+                    <div class="flex items-start gap-3 sm:gap-3.5">
                         <div class="w-8 h-8 rounded-lg bg-red-600/20 border border-red-500/40 flex items-center justify-center shrink-0 mt-0.5">
                             <i data-lucide="bot" class="w-4 h-4 text-red-500"></i>
                         </div>
@@ -2698,7 +2904,7 @@
                                 <span class="text-xs font-bold text-red-400 font-mono">NEXUS-01</span>
                                 <span class="text-[10px] text-zinc-500">${escapeHTML(t('time_now'))}</span>
                             </div>
-                            <div id="welcome-msg-body" class="bot-msg-font p-4 rounded-2xl rounded-tl-none bg-zinc-900/90 border border-zinc-800 text-sm text-zinc-300 leading-relaxed">
+                            <div id="welcome-msg-body" class="bot-msg-font p-3.5 sm:p-4 rounded-2xl rounded-tl-none bg-zinc-900/90 border border-zinc-800 text-sm text-zinc-300 leading-relaxed">
                                 ${t('welcome_html')}
                             </div>
                         </div>
@@ -2715,7 +2921,9 @@
                 if (item.role === 'user') {
                     const displayUserText = item.scenarioNum
                         ? I18N[currentLang][`scen_${item.scenarioNum}_prompt`]
-                        : (currentLang === 'en' ? (item.textEn || item.text) : (item.textPt || item.text));
+                        : (currentLang === 'en'
+                            ? (item.textEn || item.text)
+                            : (currentLang === 'es' ? (item.textEs || item.text) : (item.textPt || item.text)));
                     renderUserMessageDOM(chat, displayUserText);
                 } else if (item.role === 'ai') {
                     renderAIRecommendationDOM(chat, item.data, false);
@@ -2749,7 +2957,7 @@
 
         function renderUserMessageDOM(chat, text) {
             const msgDiv = document.createElement('div');
-            msgDiv.className = 'flex items-start justify-end gap-3.5';
+            msgDiv.className = 'flex items-start justify-end gap-3 sm:gap-3.5';
             const senderLabel = getActiveChatUserLabel();
             msgDiv.innerHTML = `
                 <div class="max-w-[85%] min-w-0 space-y-1.5 text-right">
@@ -2757,7 +2965,7 @@
                         <span class="text-[10px] text-zinc-500">${escapeHTML(t('you_label'))}</span>
                         <span class="text-xs font-bold text-zinc-300 font-mono">${escapeHTML(senderLabel)}</span>
                     </div>
-                    <div class="user-msg-font p-4 rounded-2xl rounded-tr-none bg-red-950/40 border border-red-800/50 text-sm text-zinc-100 text-left leading-relaxed">
+                    <div class="user-msg-font p-3.5 sm:p-4 rounded-2xl rounded-tr-none bg-red-950/40 border border-red-800/50 text-sm text-zinc-100 text-left leading-relaxed">
                         ${escapeHTML(text).replace(/\n/g, '<br>')}
                     </div>
                 </div>
@@ -2775,6 +2983,7 @@
                 text,
                 textPt: currentLang === 'pt' ? text : null,
                 textEn: currentLang === 'en' ? text : null,
+                textEs: currentLang === 'es' ? text : null,
                 scenarioNum
             };
             chatHistory.push(entry);
@@ -2789,12 +2998,12 @@
             const loaderId = 'loader-' + Date.now();
             const loaderDiv = document.createElement('div');
             loaderDiv.id = loaderId;
-            loaderDiv.className = 'flex items-start gap-3.5';
+            loaderDiv.className = 'flex items-start gap-3 sm:gap-3.5';
             loaderDiv.innerHTML = `
                 <div class="w-8 h-8 rounded-lg bg-red-600/20 border border-red-500/40 flex items-center justify-center shrink-0 mt-0.5">
                     <i data-lucide="cpu" class="w-4 h-4 text-red-500 animate-spin"></i>
                 </div>
-                <div class="flex-1 max-w-md p-4 rounded-2xl rounded-tl-none bg-zinc-900/90 border border-red-900/50">
+                <div class="flex-1 max-w-md p-3.5 sm:p-4 rounded-2xl rounded-tl-none bg-zinc-900/90 border border-red-900/50">
                     <div id="${loaderId}-bar-stage" class="space-y-2">
                         <div class="flex items-center justify-between text-[11px] font-mono">
                             <span class="text-red-400 font-bold tracking-wider">${escapeHTML(t('loading_text'))}</span>
@@ -2980,6 +3189,42 @@
                                 }
                             }
                         ]
+                    },
+                    es: {
+                        diagnostico: "Las memorias RAM DDR3 funcionan exclusivamente con plataformas anteriores, siendo Intel LGA 1150 (Haswell) o AMD AM3+ las opciones más estables. Para reutilizar tus 16GB DDR3 sin gastar mucho, una placa base H81 o B85 junto con un Core i7 de 4.ª generación brinda gran fluidez para tareas diarias y juegos ligeros.",
+                        alerta_tecnico: "Asegúrate de que tus módulos sean DDR3 de escritorio (DIMM de 240 pines) y no DDR3L de portátil (SO-DIMM), y verifica el soporte de 8GB por ranura.",
+                        recomendacoes_por_componente: [
+                            {
+                                categoria: "Placa Base (Socket LGA 1150)",
+                                melhor_desempenho: {
+                                    nome: "ASUS B85M-E o Gigabyte GA-B85M-D3PH",
+                                    especificacoes: "Chipset Intel B85 • 4x Ranuras DDR3 hasta 32GB (1600MHz) • PCIe 3.0 x16",
+                                    preco_estimado: "$55 - $75 (R$ 320 - R$ 420)",
+                                    motivo: "Cuenta con 4 ranuras de RAM, fases de alimentación más sólidas y puertos USB 3.0 y SATA III nativos."
+                                },
+                                melhor_custo_beneficio: {
+                                    nome: "Placa Base Intel H81M Micro-ATX",
+                                    especificacoes: "Chipset Intel H81 • 2x Ranuras DDR3 hasta 16GB (1600MHz) • Micro-ATX",
+                                    preco_estimado: "$35 - $48 (R$ 190 - R$ 260)",
+                                    motivo: "La opción más económica para aprovechar un kit 2x8GB DDR3."
+                                }
+                            },
+                            {
+                                categoria: "Procesador (CPU Compatible)",
+                                melhor_desempenho: {
+                                    nome: "Intel Core i7-4790 (o Xeon E3-1270 v3)",
+                                    especificacoes: "4 Núcleos / 8 Hilos • Hasta 4.0 GHz • TDP 84W • LGA 1150",
+                                    preco_estimado: "$60 - $85 (R$ 350 - R$ 480)",
+                                    motivo: "Máximo rendimiento posible en la plataforma DDR3 sin necesidad de overclock."
+                                },
+                                melhor_custo_beneficio: {
+                                    nome: "Intel Core i5-4590",
+                                    especificacoes: "4 Núcleos / 4 Hilos • Hasta 3.7 GHz • TDP 84W • LGA 1150",
+                                    preco_estimado: "$25 - $38 (R$ 140 - R$ 210)",
+                                    motivo: "Costo muy bajo para oficina, navegación y multitarea cotidiana."
+                                }
+                            }
+                        ]
                     }
                 };
             }
@@ -3030,6 +3275,27 @@
                                     especificacoes: "16GB GDDR6 • 128-bit • Native CUDA / FlashAttention Support",
                                     preco_estimado: "$450 - $520 (R$ 3.100 - R$ 3.550)",
                                     motivo: "Provides 16GB of VRAM with full CUDA ecosystem compatibility at the lowest entry price."
+                                }
+                            }
+                        ]
+                    },
+                    es: {
+                        diagnostico: "Para ejecutar modelos LLM locales como Gemma 4 a alta velocidad (tokens/segundo), el factor más crítico es la capacidad de VRAM (para alojar los pesos cuantizados sin usar RAM del sistema) junto al ancho de banda de memoria y núcleos Tensor/CUDA.",
+                        alerta_tecnico: "Los modelos medianos/grandes cuantizados en 4-bit requieren al menos 12GB a 16GB de VRAM para mantener ventanas de contexto amplias sin caídas de velocidad.",
+                        recomendacoes_por_componente: [
+                            {
+                                categoria: "Tarjeta Gráfica para IA Local (GPU)",
+                                melhor_desempenho: {
+                                    nome: "NVIDIA GeForce RTX 4090 24GB (o RTX 3090 24GB)",
+                                    especificacoes: "24GB GDDR6X • 384-bit (1.008 GB/s) • Tensor Cores 4.ª Gen",
+                                    preco_estimado: "$1,750 - $2,100 (R$ 11.500 - R$ 13.800)",
+                                    motivo: "Sus 24GB de VRAM permiten cargar variantes mayores de Gemma 4 y contextos extensos íntegramente en la GPU."
+                                },
+                                melhor_custo_beneficio: {
+                                    nome: "NVIDIA GeForce RTX 4060 Ti 16GB",
+                                    especificacoes: "16GB GDDR6 • 128-bit • Soporte nativo CUDA / FlashAttention",
+                                    preco_estimado: "$450 - $520 (R$ 3.100 - R$ 3.550)",
+                                    motivo: "Ofrece 16GB de VRAM con compatibilidad total en el ecosistema CUDA/llama.cpp al menor precio moderno."
                                 }
                             }
                         ]
@@ -3086,6 +3352,27 @@
                                 }
                             }
                         ]
+                    },
+                    es: {
+                        diagnostico: "El Ryzen 5 5600 acompaña sin cuellos de botella graves a tarjetas gráficas de gama media-alta en 1440p. Con una fuente de 550W, conviene priorizar GPUs modernas de alta eficiencia energética (TBP inferior a 220W) y códecs completos para DaVinci Resolve.",
+                        alerta_tecnico: "Con una fuente de 550W, evita tarjetas con picos transitorios mayores a 250W y verifica contar con los cables PCIe de 8 pines necesarios.",
+                        recomendacoes_por_componente: [
+                            {
+                                categoria: "Tarjeta Gráfica (1440p + DaVinci Resolve)",
+                                melhor_desempenho: {
+                                    nome: "NVIDIA GeForce RTX 4070 SUPER 12GB",
+                                    especificacoes: "12GB GDDR6X • TGP 220W • Doble Codificador NVENC AV1",
+                                    preco_estimado: "$590 - $650 (R$ 4.100 - R$ 4.650)",
+                                    motivo: "Consume solo ~220W, mueve 1440p Ultra con holgura y acelera líneas de tiempo H.264/HEVC/AV1 en DaVinci Resolve."
+                                },
+                                melhor_custo_beneficio: {
+                                    nome: "NVIDIA GeForce RTX 4060 Ti 8GB",
+                                    especificacoes: "8GB GDDR6 • TGP 160W • Codificador NVENC 8.ª Gen",
+                                    preco_estimado: "$370 - $410 (R$ 2.450 - R$ 2.850)",
+                                    motivo: "Consumo muy bajo (160W, seguro para fuentes de 550W) con gran aceleración en etalonaje y reproducción de DaVinci."
+                                }
+                            }
+                        ]
                     }
                 };
             }
@@ -3135,6 +3422,27 @@
                                 especificacoes: "12GB GDDR6 • 192-bit • PCIe 4.0",
                                 preco_estimado: "$420 - $470 (R$ 2.850 - R$ 3.250)",
                                 motivo: "Delivers strong rasterization performance per dollar with solid thermals."
+                            }
+                        }
+                    ]
+                },
+                es: {
+                    diagnostico: `Diagnóstico técnico local para: "${promptText}". Para respuestas dinámicas sobre cualquier configuración personalizada vía Groq LPU, ejecuta "python server.py" y abre http://localhost:8000.`,
+                    alerta_tecnico: "Modo de vista previa estática activo (sin backend Python conectado en esta URL).",
+                    recomendacoes_por_componente: [
+                        {
+                            categoria: "Tarjeta Gráfica (GPU)",
+                            melhor_desempenho: {
+                                nome: "NVIDIA GeForce RTX 4070 Ti SUPER 16GB",
+                                especificacoes: "16GB GDDR6X • 256-bit • PCIe 4.0",
+                                preco_estimado: "$820 - $920 (R$ 5.600 - R$ 6.300)",
+                                motivo: "Excelente margen de VRAM para juegos en QHD/4K e inferencia local de modelos LLM."
+                            },
+                            melhor_custo_beneficio: {
+                                nome: "AMD Radeon RX 7700 XT 12GB",
+                                especificacoes: "12GB GDDR6 • 192-bit • PCIe 4.0",
+                                preco_estimado: "$420 - $470 (R$ 2.850 - R$ 3.250)",
+                                motivo: "Ofrece gran rendimiento bruto por dólar invertido con excelente equilibrio térmico."
                             }
                         }
                     ]
@@ -3209,7 +3517,7 @@
         function renderAIRecommendationDOM(chat, rawData, animateTyping = false) {
             const data = resolveLocalizedPayload(rawData);
             const wrapper = document.createElement('div');
-            wrapper.className = 'flex items-start gap-3.5';
+            wrapper.className = 'flex items-start gap-3 sm:gap-3.5';
 
             if (data.fora_de_escopo) {
                 const refusalText = data.motivo_recusa || '';
@@ -3222,7 +3530,7 @@
                             <span class="text-xs font-bold text-amber-400 font-mono">NEXUS-02</span>
                             <span class="text-[10px] text-zinc-500">${escapeHTML(t('guardrail_sub'))}</span>
                         </div>
-                        <div class="bot-msg-font n2-typing-target p-4 rounded-2xl rounded-tl-none bg-amber-950/25 border border-amber-700/50 text-sm text-amber-200 leading-relaxed">
+                        <div class="bot-msg-font n2-typing-target p-3.5 sm:p-4 rounded-2xl rounded-tl-none bg-amber-950/25 border border-amber-700/50 text-sm text-amber-200 leading-relaxed">
                             ${animateTyping ? '' : escapeHTML(refusalText).replace(/\n/g, '<br>')}
                         </div>
                     </div>
@@ -3320,7 +3628,7 @@
                         <span class="text-xs font-bold text-red-400 font-mono">NEXUS-01</span>
                         <span class="text-[10px] text-zinc-500">${escapeHTML(t('diag_verified'))}</span>
                     </div>
-                    <div class="bot-msg-font p-4 rounded-2xl rounded-tl-none bg-zinc-900/90 border border-zinc-800 text-sm text-zinc-200 leading-relaxed space-y-3">
+                    <div class="bot-msg-font p-3.5 sm:p-4 rounded-2xl rounded-tl-none bg-zinc-900/90 border border-zinc-800 text-sm text-zinc-200 leading-relaxed space-y-3">
                         <p class="n1-typing-target">${animateTyping ? '' : escapeHTML(data.diagnostico).replace(/\n/g, '<br>')}</p>
                         <div class="n1-extras space-y-3 ${animateTyping ? 'hidden' : ''}">
                             ${alertaHTML}
@@ -3357,12 +3665,12 @@
 
         function renderErrorMessageDOM(chat, message) {
             const errDiv = document.createElement('div');
-            errDiv.className = 'flex items-start gap-3.5';
+            errDiv.className = 'flex items-start gap-3 sm:gap-3.5';
             errDiv.innerHTML = `
                 <div class="w-8 h-8 rounded-lg bg-red-900/40 border border-red-500/50 flex items-center justify-center shrink-0 mt-0.5">
                     <i data-lucide="x-circle" class="w-4 h-4 text-red-500"></i>
                 </div>
-                <div class="flex-1 min-w-0 p-4 rounded-2xl rounded-tl-none bg-red-950/30 border border-red-800/60 text-xs text-red-300 font-mono">
+                <div class="flex-1 min-w-0 p-3.5 sm:p-4 rounded-2xl rounded-tl-none bg-red-950/30 border border-red-800/60 text-xs text-red-300 font-mono">
                     ${escapeHTML(message)}
                 </div>
             `;
@@ -3414,6 +3722,7 @@
 
                 if (result && result.prompt_pt) userEntry.textPt = result.prompt_pt;
                 if (result && result.prompt_en) userEntry.textEn = result.prompt_en;
+                if (result && result.prompt_es) userEntry.textEs = result.prompt_es;
 
                 if (result && result.quota_info) {
                     updateQuotaUI({ ...result.quota_info, mode: 'live' });
@@ -3439,7 +3748,7 @@
                 const errMsg = (err && err.message) ? err.message : 'Erro desconhecido ao processar solicitação.';
                 appendErrorMessage(errMsg);
                 persistActiveAccountState();
-                NexusBot.setMood('alert', 'Erro na análise!');
+                NexusBot.setMood('alert', currentLang === 'es' ? '¡Error en el análisis!' : (currentLang === 'en' ? 'Analysis error!' : 'Erro na análise!'));
             } finally {
                 isProcessing = false;
                 if (sendBtn) sendBtn.disabled = false;
