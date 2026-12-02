@@ -1508,6 +1508,7 @@
             if (typeof updateN1ThinkingUI === 'function') updateN1ThinkingUI();
             if (typeof NexusBot !== 'undefined' && NexusBot.syncLanguage) NexusBot.syncLanguage();
             if (typeof renderChatHistory === 'function') renderChatHistory();
+            if (typeof translateMissingHistoryForLang === 'function') translateMissingHistoryForLang(currentLang);
             if (!skipPersist && typeof persistActiveAccountState === 'function') persistActiveAccountState();
         }
 
@@ -2919,20 +2920,97 @@
             renderWelcomeOrClearedBanner(chat);
             for (const item of chatHistory) {
                 if (item.role === 'user') {
+                    const langProp = currentLang === 'en' ? 'textEn' : (currentLang === 'es' ? 'textEs' : 'textPt');
                     const displayUserText = item.scenarioNum
                         ? I18N[currentLang][`scen_${item.scenarioNum}_prompt`]
-                        : (currentLang === 'en'
-                            ? (item.textEn || item.text)
-                            : (currentLang === 'es' ? (item.textEs || item.text) : (item.textPt || item.text)));
+                        : (item[langProp] || item.text);
                     renderUserMessageDOM(chat, displayUserText);
                 } else if (item.role === 'ai') {
                     renderAIRecommendationDOM(chat, item.data, false);
                 } else if (item.role === 'error') {
-                    renderErrorMessageDOM(chat, item.message);
+                    const errLangProp = currentLang === 'en' ? 'messageEn' : (currentLang === 'es' ? 'messageEs' : 'messagePt');
+                    renderErrorMessageDOM(chat, item[errLangProp] || item.message);
                 }
             }
             lucide.createIcons();
             chat.scrollTop = chat.scrollHeight;
+        }
+
+        let activeHistoryTranslationSeq = 0;
+        async function translateMissingHistoryForLang(targetLang) {
+            if (!Array.isArray(chatHistory) || chatHistory.length === 0) return;
+            if (!window.location.protocol.startsWith('http')) return;
+
+            const langProp = targetLang === 'en' ? 'textEn' : (targetLang === 'es' ? 'textEs' : 'textPt');
+            const errProp = targetLang === 'en' ? 'messageEn' : (targetLang === 'es' ? 'messageEs' : 'messagePt');
+            const itemsToTranslate = [];
+
+            chatHistory.forEach((item, index) => {
+                if (item.role === 'user' && !item.scenarioNum && !item[langProp]) {
+                    itemsToTranslate.push({ index, role: 'user', text: item.text });
+                } else if (item.role === 'ai' && item.data) {
+                    const hasLangBlock = item.data[targetLang] && typeof item.data[targetLang] === 'object' &&
+                        (item.data[targetLang].diagnostico || item.data[targetLang].motivo_recusa);
+                    if (!hasLangBlock) {
+                        const sourceBlock = item.data.pt || item.data.en || item.data.es || item.data;
+                        itemsToTranslate.push({
+                            index,
+                            role: 'ai',
+                            payload: {
+                                motivo_recusa: sourceBlock.motivo_recusa || null,
+                                diagnostico: sourceBlock.diagnostico || null,
+                                alerta_tecnico: sourceBlock.alerta_tecnico || null,
+                                recomendacoes_por_componente: sourceBlock.recomendacoes_por_componente || []
+                            }
+                        });
+                    }
+                } else if (item.role === 'error' && !item[errProp]) {
+                    itemsToTranslate.push({ index, role: 'error', text: item.message });
+                }
+            });
+
+            if (itemsToTranslate.length === 0) return;
+
+            const seq = ++activeHistoryTranslationSeq;
+            try {
+                let resp = await fetch('/api/translate_history', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ target_lang: targetLang, items: itemsToTranslate })
+                });
+                if (resp.status === 404) {
+                    resp = await fetch('/translate_history', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ target_lang: targetLang, items: itemsToTranslate })
+                    });
+                }
+                if (!resp.ok || seq !== activeHistoryTranslationSeq) return;
+
+                const data = await resp.json();
+                const translations = Array.isArray(data.translations) ? data.translations : [];
+                let updated = false;
+
+                for (const tr of translations) {
+                    const entry = chatHistory[tr.index];
+                    if (!entry) continue;
+                    if (entry.role === 'user' && tr.text) {
+                        entry[langProp] = tr.text;
+                        updated = true;
+                    } else if (entry.role === 'ai' && tr.payload && entry.data) {
+                        entry.data[targetLang] = tr.payload;
+                        updated = true;
+                    } else if (entry.role === 'error' && tr.text) {
+                        entry[errProp] = tr.text;
+                        updated = true;
+                    }
+                }
+
+                if (updated && currentLang === targetLang) {
+                    renderChatHistory();
+                    if (typeof persistActiveAccountState === 'function') persistActiveAccountState();
+                }
+            } catch (_) {}
         }
 
         function clearChat() {
