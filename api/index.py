@@ -60,6 +60,11 @@ class AnalyzeRequest(BaseModel):
     thinking_mode: str | None = "intermediate"
 
 
+class TranslateHistoryRequest(BaseModel):
+    target_lang: str
+    items: list[dict]
+
+
 class AuthRegisterRequest(BaseModel):
     username: str
     email: str
@@ -154,9 +159,13 @@ SYSTEM_PROMPT = """Você é o NEXUS RIG AI, um engenheiro especialista estritame
 === DIRETRIZES INVIOLÁVEIS DE SEGURANÇA, VERACIDADE E ESCOPO ===
 1. ESCOPO ESTRITO: Você APENAS analisa hardware de computadores, suporte técnico/infraestrutura de TI, diagnóstico de problemas de PC, compatibilidade entre peças (RAM, GPU, CPU, Placa-Mãe, Fonte, Armazenamento, Refrigeração), requisitos de sistema para softwares/jogos/IA, e informações, curiosidades históricas ou fatos de TI e computação em geral.
 2. IDIOMA ATIVO ESTRITO DA SESSÃO:
-   - O campo [IDIOMA_ATIVO] informa o idioma selecionado na interface ("pt" = Português, "en" = Inglês, "es" = Espanhol).
-   - Seja totalmente tolerante a erros ortográficos, falta de acentos, digitação rápida e abreviações (ex: "qro", "plca", "processadr", "wht", "wich", "mtherboard", "tarjeta", "grafca"). NUNCA recuse uma mensagem por erros de gramática ou digitação.
-   - Bloqueie APENAS se a mensagem estiver claramente escrita em um idioma diferente do [IDIOMA_ATIVO] (ex: frase completa em Português quando [IDIOMA_ATIVO] for "en" ou "es", ou frase completa em Inglês quando [IDIOMA_ATIVO] for "pt" ou "es"). Nesse caso, marque "fora_de_escopo": true e explique educadamente no campo "motivo_recusa" ("pt", "en" e "es") que o NEXUS-01 opera apenas no idioma selecionado no topo da tela.
+   - O campo [IDIOMA_ATIVO] informa o idioma selecionado na interface:
+     * "pt" = Português (aceite perguntas em Português).
+     * "en" = English / Inglês (aceite perguntas em Inglês).
+     * "es" = Español / Espanhol (aceite perguntas em Espanhol, como "¿Cuál es la mejor GPU...", "Tengo 16GB de RAM...", "Hola", etc.).
+   - Seja totalmente tolerante a erros ortográficos, falta de acentos, digitação rápida e abreviações em qualquer um dos 3 idiomas (ex: "qro", "plca", "wht", "wich", "tarjeta", "grafca", "procesador", "placa madre"). NUNCA recuse uma mensagem por erros de gramática ou digitação.
+   - Bloqueie APENAS se a mensagem estiver claramente escrita em um idioma DIFERENTE do [IDIOMA_ATIVO] (por exemplo: escrever em Português quando [IDIOMA_ATIVO] for "es" ou "en"; escrever em Espanhol quando [IDIOMA_ATIVO] for "pt" ou "en"; escrever em Inglês quando [IDIOMA_ATIVO] for "pt" ou "es").
+   - Se precisar bloquear por idioma diferente, marque "fora_de_escopo": true, preencha "prompt_pt", "prompt_en" e "prompt_es" com a tradução da mensagem do usuário nos 3 idiomas, e explique educadamente em "pt.motivo_recusa", "en.motivo_recusa" e "es.motivo_recusa" que o NEXUS-01 opera apenas no idioma selecionado no topo da tela.
 2.1. PERFIL DE PENSAMENTO DO NEXUS-01 ([MODO_PENSAMENTO]) — OBRIGATÓRIO ADAPTAR O TOM E A PROFUNDIDADE:
    - Se [MODO_PENSAMENTO] == "apprentice" (Aprendiz):
      * PROIBIDO usar jargões técnicos sem tradução imediata (não jogue siglas como VRM, TDP, PCIe lanes, barramento ou largura de banda sem explicar com palavras simples).
@@ -761,12 +770,11 @@ async def analyze_hardware(request: AnalyzeRequest):
         raw_content = groq_data["choices"][0]["message"]["content"]
         parsed_result = extract_json_payload(raw_content)
 
-        if not parsed_result.get("fora_de_escopo"):
-            if not parsed_result.get("fontes_consultadas"):
-                parsed_result["fontes_consultadas"] = default_sources
-            parsed_result.setdefault("prompt_pt", prompt)
-            parsed_result.setdefault("prompt_en", prompt)
-            parsed_result.setdefault("prompt_es", prompt)
+        if not parsed_result.get("fontes_consultadas") and not parsed_result.get("fora_de_escopo"):
+            parsed_result["fontes_consultadas"] = default_sources
+        parsed_result.setdefault("prompt_pt", prompt)
+        parsed_result.setdefault("prompt_en", prompt)
+        parsed_result.setdefault("prompt_es", prompt)
 
         parsed_result["quota_info"] = quota_telemetry
         return parsed_result
@@ -779,3 +787,58 @@ async def analyze_hardware(request: AnalyzeRequest):
             status_code=500,
             detail=f"Falha interna ao processar a análise: {str(exc)}",
         )
+
+
+@app.post("/api/translate_history")
+@app.post("/translate_history")
+async def translate_history(request: TranslateHistoryRequest):
+    """Traduz itens passados do histórico (usuário, N1 e N2) para o idioma selecionado."""
+    api_key = DEFAULT_GROQ_API_KEY
+    if not api_key:
+        raise HTTPException(status_code=500, detail="GROQ_API_KEY não configurada.")
+
+    target_lang = (request.target_lang or "pt").strip().lower()
+    if target_lang not in ("pt", "en", "es"):
+        target_lang = "pt"
+
+    if not request.items:
+        return {"translations": []}
+
+    lang_names = {"pt": "Português", "en": "English", "es": "Español"}
+    target_name = lang_names[target_lang]
+
+    translate_sys = (
+        f"You are a precise technical IT/hardware translator. Translate every entry in the provided JSON list "
+        f"into {target_name} ({target_lang}), preserving technical terms, model names, prices, and exact JSON keys. "
+        f"Return ONLY valid JSON with the structure: {{\"translations\": [...]}} matching the input list order and 'index'."
+    )
+
+    try:
+        client = get_http_client()
+        models_to_try = await resolve_available_models(client, api_key)
+        for model_id in models_to_try[:3]:
+            payload = {
+                "model": model_id,
+                "messages": [
+                    {"role": "system", "content": translate_sys},
+                    {"role": "user", "content": json.dumps({"target_lang": target_lang, "items": request.items}, ensure_ascii=False)},
+                ],
+                "temperature": 0.1,
+                "max_tokens": 4096,
+                "response_format": {"type": "json_object"},
+            }
+            resp = await client.post(
+                GROQ_API_URL,
+                headers={
+                    "Authorization": f"Bearer {api_key}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+            )
+            if resp.status_code == 200:
+                parsed = extract_json_payload(resp.json()["choices"][0]["message"]["content"])
+                return {"translations": parsed.get("translations", [])}
+    except Exception:
+        traceback.print_exc()
+
+    return {"translations": []}
