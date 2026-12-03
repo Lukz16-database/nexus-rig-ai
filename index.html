@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NEXUS RIG AI — Consultor Inteligente de Hardware & IA</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Cg transform='translate(32 32)'%3E%3Cg fill='%23ef4444'%3E%3Crect x='-4' y='-24' width='8' height='10' rx='2'/%3E%3Crect x='-4' y='14' width='8' height='10' rx='2'/%3E%3Crect x='-24' y='-4' width='10' height='8' rx='2'/%3E%3Crect x='14' y='-4' width='10' height='8' rx='2'/%3E%3Crect x='-4' y='-24' width='8' height='10' rx='2' transform='rotate(45)'/%3E%3Crect x='-4' y='14' width='8' height='10' rx='2' transform='rotate(45)'/%3E%3Crect x='-24' y='-4' width='10' height='8' rx='2' transform='rotate(45)'/%3E%3Crect x='14' y='-4' width='10' height='8' rx='2' transform='rotate(45)'/%3E%3C/g%3E%3Ccircle r='15' fill='%23ef4444'/%3E%3Ccircle r='7' fill='%2309090b'/%3E%3C/g%3E%3C/svg%3E" />
+    <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Cg transform='translate(32 32)'%3E%3Cg fill='%23ef4444'%3E%3Crect x='-4' y='-24' width='8' height='10' rx='2'/%3E%3Crect x='-4' y='14' width='8' height='10' rx='2'/%3E%3Crect x='-24' y='-4' width='10' height='8' rx='2'/%3E%3Crect x='14' y='-4' width='10' height='8' rx='2'/%3E%3Crect x='-4' y='-24' width='8' height='10' rx='2' transform='rotate(45)'/%3E%3Crect x='-4' y='14' width='8' height='10' rx='2' transform='rotate(45)'/%3E%3Crect x='-24' y='-4' width='10' height='8' rx='2' transform='rotate(45)'/%3E%3Crect x='14' y='-4' width='10' height='8' rx='2' transform='rotate(45)'/%3E%3C/g%3E%3Ccircle r='15' fill='%23ef4444'/%3E%3Ccircle r='7' fill='%2309090b'/%3E%3C/g%3E%3C/svg%3E" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -710,41 +710,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 2xl:gap-9 items-start">
             <div class="lg:col-span-4 space-y-5">
-                <div class="p-4 sm:p-5 2xl:p-6 rounded-2xl bg-zinc-950/90 border border-zinc-800/90 backdrop-blur-sm xyz-enter" style="--enter-delay: 460ms;">
-                    <h2 class="text-xs font-mono uppercase tracking-wider text-red-500 font-semibold mb-3 flex items-center gap-2">
-                        <i data-lucide="sparkles" class="w-4 h-4"></i>
-                        <span data-i18n="scenarios_title">Cenários Rápidos para Testar</span>
-                    </h2>
-                    <p data-i18n="scenarios_desc" class="text-xs text-zinc-400 mb-4">Clique em um cenário para enviar diretamente para a IA analisar:</p>
-                    
-                    <div class="space-y-3">
-                        <button id="scenario-btn-1" onclick="triggerScenario(1)" class="w-full text-left p-3.5 sm:p-4 rounded-xl bg-zinc-900/80 hover:bg-red-950/30 border border-zinc-800 hover:border-red-600/50 transition-all group cursor-pointer">
-                            <div class="flex items-center justify-between mb-1">
-                                <span data-i18n="scen_1_tag" class="text-xs font-semibold text-red-400 font-mono">ANÁLISE DE HARDWARE</span>
-                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-zinc-500 group-hover:text-red-400 transition-colors"></i>
-                            </div>
-                            <p data-i18n="scen_1_label" class="text-xs text-zinc-300 line-clamp-2">"Tenho 16GB de RAM DDR3. Quais placas-mãe e CPUs são compatíveis e quais os preços?"</p>
-                        </button>
-
-                        <button id="scenario-btn-2" onclick="triggerScenario(2)" class="w-full text-left p-3.5 sm:p-4 rounded-xl bg-zinc-900/80 hover:bg-red-950/30 border border-zinc-800 hover:border-red-600/50 transition-all group cursor-pointer">
-                            <div class="flex items-center justify-between mb-1">
-                                <span data-i18n="scen_2_tag" class="text-xs font-semibold text-red-400 font-mono">IA LOCAL & SOFTWARE</span>
-                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-zinc-500 group-hover:text-red-400 transition-colors"></i>
-                            </div>
-                            <p data-i18n="scen_2_label" class="text-xs text-zinc-300 line-clamp-2">"Qual a melhor placa de vídeo para rodar o Gemma 4 localmente com excelência?"</p>
-                        </button>
-
-                        <button id="scenario-btn-3" onclick="triggerScenario(3)" class="w-full text-left p-3.5 sm:p-4 rounded-xl bg-zinc-900/80 hover:bg-red-950/30 border border-zinc-800 hover:border-red-600/50 transition-all group cursor-pointer">
-                            <div class="flex items-center justify-between mb-1">
-                                <span data-i18n="scen_3_tag" class="text-xs font-semibold text-red-400 font-mono">UPGRADE & GARGALO</span>
-                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-zinc-500 group-hover:text-red-400 transition-colors"></i>
-                            </div>
-                            <p data-i18n="scen_3_label" class="text-xs text-zinc-300 line-clamp-2">"Tenho Ryzen 5 5600 + Fonte 550W. Melhor GPU para 1440p e DaVinci Resolve?"</p>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="p-4 sm:p-5 2xl:p-6 rounded-2xl bg-gradient-to-b from-red-950/20 to-zinc-950/95 border border-red-900/30 backdrop-blur-sm xyz-enter" style="--enter-delay: 580ms;">
+                <div class="p-4 sm:p-5 2xl:p-6 rounded-2xl bg-gradient-to-b from-red-950/20 to-zinc-950/95 border border-red-900/30 backdrop-blur-sm xyz-enter" style="--enter-delay: 460ms;">
                     <div class="flex items-center gap-2.5 mb-2">
                         <i data-lucide="shield-check" class="w-4 h-4 text-red-500"></i>
                         <h3 data-i18n="criteria_title" class="text-xs font-bold uppercase tracking-wider text-zinc-200">Critérios da Análise</h3>
@@ -1157,17 +1123,6 @@
                 hero_title_1: 'Compatibilidade Exata &',
                 hero_title_2: 'Hardware Sob Medida',
                 hero_subtitle_html: 'Seu hub de inteligência para <span class="text-zinc-200 font-medium">compatibilidade de hardware</span>, <span class="text-zinc-200 font-medium">suporte técnico</span>, <span class="text-zinc-200 font-medium">curiosidades da história da computação</span> e <span class="text-zinc-200 font-medium">fatos de TI em geral</span>. Cruze peças e ferramentas (ex: <span class="text-zinc-200 font-medium">RAM DDR3</span> ou <span class="text-zinc-200 font-medium">Gemma 4</span>), compare preços ou explore marcos da tecnologia.',
-                scenarios_title: 'Cenários Rápidos para Testar',
-                scenarios_desc: 'Clique em um cenário para enviar diretamente para a IA analisar:',
-                scen_1_tag: 'ANÁLISE DE HARDWARE',
-                scen_1_label: '"Tenho 16GB de RAM DDR3. Quais placas-mãe e CPUs são compatíveis e quais os preços?"',
-                scen_1_prompt: 'Tenho 16GB de memória RAM DDR3 sobrando e quero montar um PC funcional. Quais placas-mãe e processadores são compatíveis hoje e vale a pena?',
-                scen_2_tag: 'IA LOCAL & SOFTWARE',
-                scen_2_label: '"Qual a melhor placa de vídeo para rodar o Gemma 4 localmente com excelência?"',
-                scen_2_prompt: 'Quero montar um setup focado em rodar o modelo Gemma 4 localmente com excelência e alta taxa de tokens/segundo. Qual placa de vídeo devo escolher?',
-                scen_3_tag: 'UPGRADE & GARGALO',
-                scen_3_label: '"Tenho Ryzen 5 5600 + Fonte 550W. Melhor GPU para 1440p e DaVinci Resolve?"',
-                scen_3_prompt: 'Tenho um Ryzen 5 5600 e uma fonte de 550W. Qual upgrade de placa de vídeo entrega o melhor custo-benefício para jogos em 1440p e edição no DaVinci Resolve?',
                 criteria_title: 'Critérios da Análise',
                 criteria_1: 'Verificação rigorosa de socket, barramento (DDR3/4/5) e VRAM necessária.',
                 criteria_2_html: 'Dados ancorados em portais oficiais (<strong class="text-zinc-200">IBM, Pichau, KaBuM, Terabyte, TechPowerUp</strong>).',
@@ -1262,17 +1217,6 @@
                 hero_title_1: 'Exact Compatibility &',
                 hero_title_2: 'Tailored Hardware',
                 hero_subtitle_html: 'Your intelligence hub for <span class="text-zinc-200 font-medium">hardware compatibility</span>, <span class="text-zinc-200 font-medium">IT support</span>, <span class="text-zinc-200 font-medium">computing history trivia</span>, and <span class="text-zinc-200 font-medium">general IT facts</span>. Cross-check parts and tools (e.g., <span class="text-zinc-200 font-medium">DDR3 RAM</span> or <span class="text-zinc-200 font-medium">Gemma 4</span>), compare prices, or explore tech milestones.',
-                scenarios_title: 'Quick Scenarios to Test',
-                scenarios_desc: 'Click a scenario to send it directly to the AI for analysis:',
-                scen_1_tag: 'HARDWARE ANALYSIS',
-                scen_1_label: '"I have 16GB of DDR3 RAM. Which motherboards and CPUs are compatible and what are the prices?"',
-                scen_1_prompt: 'I have 16GB of spare DDR3 RAM and want to build a functional PC. Which motherboards and processors are compatible today and is it worth it?',
-                scen_2_tag: 'LOCAL AI & SOFTWARE',
-                scen_2_label: '"What is the best GPU to run Gemma 4 locally with high token/s throughput?"',
-                scen_2_prompt: 'I want to build a setup focused on running the Gemma 4 model locally with high tokens/second throughput. Which graphics card should I choose?',
-                scen_3_tag: 'UPGRADE & BOTTLENECK',
-                scen_3_label: '"I have a Ryzen 5 5600 + 550W PSU. Best GPU for 1440p gaming and DaVinci Resolve?"',
-                scen_3_prompt: 'I have a Ryzen 5 5600 and a 550W power supply. Which GPU upgrade delivers the best value for 1440p gaming and DaVinci Resolve editing?',
                 criteria_title: 'Analysis Criteria',
                 criteria_1: 'Strict verification of socket, bus type (DDR3/4/5), and required VRAM.',
                 criteria_2_html: 'Data anchored on trusted portals (<strong class="text-zinc-200">IBM, TechPowerUp, Tom\'s Hardware, Newegg, Amazon</strong>).',
@@ -1367,17 +1311,6 @@
                 hero_title_1: 'Compatibilidad Exacta &',
                 hero_title_2: 'Hardware a Medida',
                 hero_subtitle_html: 'Tu centro de inteligencia para <span class="text-zinc-200 font-medium">compatibilidad de hardware</span>, <span class="text-zinc-200 font-medium">soporte técnico</span>, <span class="text-zinc-200 font-medium">curiosidades de la historia de la computación</span> y <span class="text-zinc-200 font-medium">datos de TI en general</span>. Cruza componentes y herramientas (ej: <span class="text-zinc-200 font-medium">RAM DDR3</span> o <span class="text-zinc-200 font-medium">Gemma 4</span>), compara precios o explora hitos tecnológicos.',
-                scenarios_title: 'Escenarios Rápidos para Probar',
-                scenarios_desc: 'Haz clic en un escenario para enviarlo directamente a la IA:',
-                scen_1_tag: 'ANÁLISIS DE HARDWARE',
-                scen_1_label: '"Tengo 16GB de RAM DDR3. ¿Qué placas base y CPUs son compatibles y cuáles son sus precios?"',
-                scen_1_prompt: 'Tengo 16GB de memoria RAM DDR3 disponibles y quiero armar una PC funcional. ¿Qué placas base y procesadores son compatibles hoy y vale la pena?',
-                scen_2_tag: 'IA LOCAL & SOFTWARE',
-                scen_2_label: '"¿Cuál es la mejor tarjeta gráfica para ejecutar Gemma 4 localmente con alta velocidad?"',
-                scen_2_prompt: 'Quiero armar un equipo enfocado en ejecutar el modelo Gemma 4 localmente con excelente fluidez y alta tasa de tokens por segundo. ¿Qué tarjeta gráfica debo elegir?',
-                scen_3_tag: 'MEJORA & CUELLO DE BOTELLA',
-                scen_3_label: '"Tengo Ryzen 5 5600 + Fuente 550W. ¿Mejor GPU para 1440p y DaVinci Resolve?"',
-                scen_3_prompt: 'Tengo un Ryzen 5 5600 y una fuente de poder de 550W. ¿Qué mejora de tarjeta gráfica ofrece la mejor relación calidad-precio para juegos en 1440p y edición en DaVinci Resolve?',
                 criteria_title: 'Criterios del Análisis',
                 criteria_1: 'Verificación estricta de socket, bus (DDR3/4/5) y VRAM necesaria.',
                 criteria_2_html: 'Datos respaldados por portales oficiales (<strong class="text-zinc-200">IBM, TechPowerUp, Pichau, KaBuM, Terabyte</strong>).',
@@ -1510,11 +1443,6 @@
             if (typeof renderChatHistory === 'function') renderChatHistory();
             if (typeof translateMissingHistoryForLang === 'function') translateMissingHistoryForLang(currentLang);
             if (!skipPersist && typeof persistActiveAccountState === 'function') persistActiveAccountState();
-        }
-
-        function triggerScenario(num) {
-            const promptKey = `scen_${num}_prompt`;
-            usePrompt(t(promptKey), num);
         }
 
         // === CONTADOR DE CRÉDITOS / TOKENS ===
@@ -1732,6 +1660,7 @@
             }
             if (typeof NexusBot !== 'undefined' && NexusBot.syncTheme) NexusBot.syncTheme();
             if (typeof updateSystemCursorColor === 'function') updateSystemCursorColor();
+            if (typeof updateDynamicFavicon === 'function') updateDynamicFavicon();
             if (!skipPersist && typeof persistActiveAccountState === 'function') persistActiveAccountState();
         }
 
@@ -1806,6 +1735,7 @@
 
             if (typeof NexusBot !== 'undefined' && NexusBot.syncTheme) NexusBot.syncTheme();
             if (typeof updateSystemCursorColor === 'function') updateSystemCursorColor();
+            if (typeof updateDynamicFavicon === 'function') updateDynamicFavicon();
             if (!skipPersist && typeof persistActiveAccountState === 'function') persistActiveAccountState();
         }
 
@@ -2801,6 +2731,22 @@
             `;
         }
         updateSystemCursorColor();
+
+        // === FAVICON DINÂMICO (FUNDO TEMA CLARO/ESCURO + ENGRENAGEM NA COR PRINCIPAL) ===
+        function updateDynamicFavicon() {
+            const faviconEl = document.getElementById('site-favicon');
+            if (!faviconEl) return;
+
+            const bgHex = currentThemeMode === 'light' ? '#f0f7ff' : '#09090b';
+            const borderHex = currentThemeMode === 'light' ? '#bae6fd' : '#27272a';
+            const gearHex = currentAccentColor !== 'default'
+                ? currentAccentColor
+                : (currentThemeMode === 'light' ? '#0ea5e9' : '#ef4444');
+
+            const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='${bgHex}' stroke='${borderHex}' stroke-width='2'/><g transform='translate(32 32)'><g fill='${gearHex}'><rect x='-4' y='-24' width='8' height='10' rx='2'/><rect x='-4' y='14' width='8' height='10' rx='2'/><rect x='-24' y='-4' width='10' height='8' rx='2'/><rect x='14' y='-4' width='10' height='8' rx='2'/><rect x='-4' y='-24' width='8' height='10' rx='2' transform='rotate(45)'/><rect x='-4' y='14' width='8' height='10' rx='2' transform='rotate(45)'/><rect x='-24' y='-4' width='10' height='8' rx='2' transform='rotate(45)'/><rect x='14' y='-4' width='10' height='8' rx='2' transform='rotate(45)'/></g><circle r='15' fill='${gearHex}'/><circle r='7' fill='${bgHex}'/></g></svg>`;
+            faviconEl.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+        }
+        updateDynamicFavicon();
 
         function interactWithNexusBot(e) {
             if (e) e.stopPropagation();
